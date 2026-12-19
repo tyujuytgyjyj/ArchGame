@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "id": "oil_refinery",
+  "display_name": "Coastal Oil Refinery",
+  "description": "1 km industrial refinery with a 10-tank flammable fuel farm, pipe racks, 3 distillation towers, flare stack, and sea jetty.",
+  "size_meters": 1024,
+  "difficulty": "Hard",
+  "generator": "mapgen_refinery 1.0",
+  "seed": 2082,
+  "spawn_pos": [
+    10.0,
+    5.0,
+    130.0
+  ],
+  "spawn_heading": 180.0,
+  "time_of_day": 17.8,
+  "weather": "hazy",
+  "sea_level": 0.0,
+  "has_water": true,
+  "desert_sand": false,
+  "ambient_audio": "industrial",
+  "preview_image": "preview.ppm",
+  "allowed_tools": [
+    "explosives",
+    "rocket",
+    "rifle",
+    "wrecking_ball",
+    "car_launcher",
+    "hammer"
+  ],
+  "allowed_vehicles": [
+    "humvee",
+    "bm21",
+    "yukon",
+    "savana"
+  ],
+  "allowed_aircraft": [],
+  "tips": [
+    "Igniting one fuel tank can trigger a chain boil-over across the entire tank farm via pipe racks!",
+    "Use Phase 7 Structural Realism to topple the 3 tall distillation towers.",
+    "Stealing the Refinery Ledger from the Control Building triggers the security alarm \u2014 escape to the jetty!"
+  ],
+  "pois": [
+    {
+      "name": "spawn_player",
+      "pos": [
+        10.0,
+        5.0,
+        130.0
+      ],
+      "yaw": 3.14159
+    },
+    {
+      "name": "hq_terminal",
+      "pos": [
+        24.0,
+        5.0,
+        130.0
+      ],
+      "yaw": 3.14159
+    },
+    {
+      "name": "humvee_spawn",
+      "pos": [
+        -10.0,
+        5.0,
+        132.0
+      ],
+      "yaw": 3.14159
+    },
+    {
+      "name": "vehicle_spawn",
+      "pos": [
+        38.0,
+        5.0,
+        132.0
+      ],
+      "yaw": 3.14159
+    },
+    {
+      "name": "tank_farm",
+      "pos": [
+        -104.0,
+        5.0,
+        -115.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "distillation_towers",
+      "pos": [
+        139.0,
+        5.0,
+        -126.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "control_building",
+      "pos": [
+        105.0,
+        5.0,
+        60.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "coastal_jetty",
+      "pos": [
+        -26.0,
+        5.0,
+        260.0
+      ],
+      "yaw": 0.0
+    }
+  ],
+  "medals": {
+    "gold_seconds": 165.0,
+    "silver_seconds": 300.0,
+    "bronze_seconds": 520.0
+  },
+  "objectives": [
+    {
+      "id": "refinery_tank_farm",
+      "title": "Ignite & Destroy Tank Farm",
+      "description": "Trigger chain explosions across the 10-tank farm (demolish at least 85 tonnes in the tank yard).",
+      "type": "destroy_tonnage",
+      "optional": false,
+      "target_pos": [
+        -104.0,
+        8.0,
+        -115.0
+      ],
+      "target_radius": 95.0,
+      "target_tons": 85.0,
+      "reward_money": 3200,
+      "reward_xp": 300
+    },
+    {
+      "id": "refinery_distillation",
+      "title": "Topple Distillation Towers",
+      "description": "Collapse the main distillation tower complex in the east sector.",
+      "type": "destroy_target",
+      "optional": false,
+      "target_pos": [
+        139.0,
+        14.0,
+        -126.0
+      ],
+      "target_radius": 52.0,
+      "target_building_id": 14,
+      "target_tons": 50.0,
+      "reward_money": 3500,
+      "reward_xp": 320
+    },
+    {
+      "id": "refinery_steal_ledger",
+      "title": "Steal Control Ledger & Reach Jetty",
+      "description": "Take the refinery manifest from the Control Building and escape to the coastal jetty before the alarm ends.",
+      "type": "steal_extract",
+      "optional": false,
+      "target_pos": [
+        105.0,
+        5.0,
+        82.0
+      ],
+      "target_radius": 10.0,
+      "exit_pos": [
+        -26.0,
+        5.0,
+        210.0
+      ],
+      "exit_radius": 20.0,
+      "alarm_seconds": 65.0,
+      "alarm_guards": 6,
+      "reward_money": 4000,
+      "reward_xp": 360
+    },
+    {
+      "id": "refinery_bonus_survive",
+      "title": "Bonus: Hold the Loading Docks",
+      "description": "Reach the truck loading docks to inspect the shipment manifests.",
+      "type": "reach_point",
+      "optional": true,
+      "target_pos": [
+        -135.0,
+        5.0,
+        92.0
+      ],
+      "target_radius": 18.0,
+      "reward_money": 1500,
+      "reward_xp": 150
+    }
+  ]
+}

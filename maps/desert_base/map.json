@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "id": "desert_base",
+  "display_name": "Desert Military Base",
+  "description": "1.2 km arid airbase surrounded by dunes and wadis: 4 hangars, radar dome, fuel depot, 3 ammo bunkers, and supply village.",
+  "size_meters": 1200,
+  "difficulty": "Easy",
+  "generator": "mapgen_desert 1.0",
+  "seed": 2081,
+  "spawn_pos": [
+    18.0,
+    12.0,
+    52.0
+  ],
+  "spawn_heading": 0.0,
+  "time_of_day": 15.5,
+  "weather": "desert_dust",
+  "sea_level": -50.0,
+  "has_water": false,
+  "desert_sand": true,
+  "ambient_audio": "desert",
+  "preview_image": "preview.ppm",
+  "allowed_tools": [
+    "explosives",
+    "rocket",
+    "rifle",
+    "wrecking_ball",
+    "car_launcher",
+    "hammer"
+  ],
+  "allowed_vehicles": [
+    "humvee",
+    "bm21",
+    "yukon",
+    "savana"
+  ],
+  "allowed_aircraft": [
+    "p51d",
+    "f16c",
+    "b52h"
+  ],
+  "tips": [
+    "Desert sand deforms under boots, Humvee tyres, and aircraft wheels.",
+    "Destroy the Radar Dome and Ammo Bunkers, or launch a P-51D / F-16C from the 800 m runway.",
+    "Grabbing the encrypted flight recorder triggers the base alarm \u2014 have a Humvee parked outside!"
+  ],
+  "pois": [
+    {
+      "name": "spawn_player",
+      "pos": [
+        18.0,
+        12.0,
+        52.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "hq_terminal",
+      "pos": [
+        58.0,
+        12.0,
+        92.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "humvee_spawn",
+      "pos": [
+        14.0,
+        12.0,
+        66.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "vehicle_spawn",
+      "pos": [
+        22.0,
+        12.0,
+        80.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "runway_start",
+      "pos": [
+        -180.0,
+        12.05,
+        360.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "runway_end",
+      "pos": [
+        -180.0,
+        12.05,
+        -360.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "b52_parking",
+      "pos": [
+        -180.0,
+        12.05,
+        300.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "helipad",
+      "pos": [
+        3.0,
+        12.05,
+        153.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "radar_dome",
+      "pos": [
+        147.0,
+        12.0,
+        -78.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "ammo_bunkers",
+      "pos": [
+        146.0,
+        12.0,
+        226.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "supply_village",
+      "pos": [
+        400.0,
+        12.0,
+        0.0
+      ],
+      "yaw": 0.0
+    }
+  ],
+  "medals": {
+    "gold_seconds": 150.0,
+    "silver_seconds": 270.0,
+    "bronze_seconds": 480.0
+  },
+  "objectives": [
+    {
+      "id": "desert_destroy_radar",
+      "title": "Destroy Radar Dome",
+      "description": "Demolish the north-east airbase radar dome.",
+      "type": "destroy_target",
+      "optional": false,
+      "target_pos": [
+        147.0,
+        18.0,
+        -78.0
+      ],
+      "target_radius": 24.0,
+      "target_building_id": 17,
+      "target_tons": 45.0,
+      "reward_money": 2500,
+      "reward_xp": 240
+    },
+    {
+      "id": "desert_destroy_bunkers",
+      "title": "Demolish Ammo Bunkers",
+      "description": "Breach and destroy the reinforced ammunition bunkers in the south-east compound.",
+      "type": "destroy_tonnage",
+      "optional": false,
+      "target_pos": [
+        146.0,
+        14.0,
+        226.0
+      ],
+      "target_radius": 75.0,
+      "target_tons": 60.0,
+      "reward_money": 3000,
+      "reward_xp": 280
+    },
+    {
+      "id": "desert_steal_recorder",
+      "title": "Steal Flight Recorder & Escape",
+      "description": "Retrieve the classified flight recorder near the ATC tower and escape to the supply village before the alarm expires.",
+      "type": "steal_extract",
+      "optional": false,
+      "target_pos": [
+        -2.0,
+        12.0,
+        -60.0
+      ],
+      "target_radius": 10.0,
+      "exit_pos": [
+        395.0,
+        12.0,
+        0.0
+      ],
+      "exit_radius": 22.0,
+      "alarm_seconds": 75.0,
+      "alarm_guards": 6,
+      "reward_money": 3500,
+      "reward_xp": 320
+    },
+    {
+      "id": "desert_bonus_clear_guards",
+      "title": "Bonus: Clear Perimeter Patrol",
+      "description": "Eliminate hostile guards patrolling the base barracks.",
+      "type": "clear_enemies",
+      "optional": true,
+      "target_pos": [
+        85.0,
+        12.0,
+        -140.0
+      ],
+      "target_radius": 90.0,
+      "target_count": 5,
+      "reward_money": 1800,
+      "reward_xp": 180
+    }
+  ]
+}

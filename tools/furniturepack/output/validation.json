@@ -1,0 +1,16 @@
+{
+ "assets": {
+  "variants": 666,
+  "failures": [],
+  "warnings": [],
+  "n_warnings": 0
+ },
+ "files": {
+  "errors": []
+ },
+ "presets": {
+  "count": 26,
+  "errors": []
+ },
+ "buildings": null
+}

@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "id": "proving_ground",
+  "display_name": "Proving Ground",
+  "description": "Tutorial range: movement yard, weapons range, demolition pavilion, test pool, shore pad and airstrip.",
+  "hidden": true,
+  "size_meters": 2048,
+  "difficulty": "Tutorial",
+  "generator": "mapgen_proving_ground 1.0",
+  "seed": 1101,
+  "spawn_pos": [
+    0.0,
+    6.0,
+    -330.0
+  ],
+  "spawn_heading": 0.0,
+  "time_of_day": 14.0,
+  "weather": "clear",
+  "sea_level": 0.0,
+  "has_water": true,
+  "desert_sand": false,
+  "ambient_audio": "coastal",
+  "preview_image": "preview.ppm",
+  "allowed_tools": [
+    "explosives",
+    "rocket",
+    "rifle",
+    "wrecking_ball",
+    "car_launcher",
+    "hammer",
+    "hose"
+  ],
+  "allowed_vehicles": [
+    "humvee"
+  ],
+  "allowed_aircraft": [
+    "p51d",
+    "f16c",
+    "b52h"
+  ],
+  "tips": [
+    "The proving ground: every station of the tutorial in one place."
+  ],
+  "pois": [
+    {
+      "name": "spawn_player",
+      "pos": [
+        0.0,
+        6.0,
+        -330.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "tut_yard",
+      "pos": [
+        0.0,
+        6.0,
+        -300.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "tut_range",
+      "pos": [
+        -5.0,
+        6.0,
+        -252.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "tut_pavilion",
+      "pos": [
+        86.0,
+        6.0,
+        -246.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "tut_pool",
+      "pos": [
+        -106.0,
+        6.0,
+        -244.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "tut_shore",
+      "pos": [
+        0.0,
+        1.4,
+        210.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "runway_start",
+      "pos": [
+        -940.0,
+        6.0,
+        40.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "runway_end",
+      "pos": [
+        940.0,
+        6.0,
+        40.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "b52_parking",
+      "pos": [
+        300.0,
+        6.0,
+        62.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "tut_ring_1",
+      "pos": [
+        660.0,
+        60.0,
+        230.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "tut_ring_2",
+      "pos": [
+        850.0,
+        80.0,
+        690.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "tut_ring_3",
+      "pos": [
+        -850.0,
+        75.0,
+        690.0
+      ],
+      "yaw": 0.0
+    }
+  ],
+  "medals": {
+    "gold_seconds": 900.0,
+    "silver_seconds": 1500.0,
+    "bronze_seconds": 2400.0
+  },
+  "objectives": []
+}

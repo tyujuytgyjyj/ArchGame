@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "id": "destruction_lab",
+  "display_name": "ArchGame Structural Destruction Laboratory",
+  "description": "Development test range: a 20-storey reinforced-concrete tower, six test zones (materials, structure, explosions, impacts, progressive collapse, debris) on a huge flat plain.",
+  "dev_only": true,
+  "hidden": false,
+  "size_meters": 2048,
+  "difficulty": "Laboratory",
+  "generator": "mapgen_destruction_lab 1.0",
+  "seed": 4242,
+  "spawn_pos": [
+    0.0,
+    4.0,
+    70.0
+  ],
+  "spawn_heading": 180.0,
+  "time_of_day": 12.0,
+  "weather": "clear",
+  "sea_level": -40.0,
+  "has_water": false,
+  "desert_sand": false,
+  "ambient_audio": "desert",
+  "preview_image": "preview.ppm",
+  "allowed_tools": [
+    "explosives",
+    "rocket",
+    "rifle",
+    "wrecking_ball",
+    "car_launcher",
+    "hammer",
+    "hose",
+    "extinguisher"
+  ],
+  "allowed_vehicles": [
+    "humvee",
+    "bm21",
+    "yukon",
+    "savana"
+  ],
+  "allowed_aircraft": [
+    "p51d",
+    "f16c",
+    "b52h"
+  ],
+  "tips": [
+    "Development laboratory: not part of the released game.",
+    "Zones A-F surround the tower; the roads connect them."
+  ],
+  "pois": [
+    {
+      "name": "mat_reinforced_concrete",
+      "pos": [
+        -276.0,
+        4.0,
+        -22.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "mat_concrete",
+      "pos": [
+        -252.0,
+        4.0,
+        -22.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "mat_brick",
+      "pos": [
+        -228.0,
+        4.0,
+        -22.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "mat_stone",
+      "pos": [
+        -204.0,
+        4.0,
+        -22.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "mat_steel",
+      "pos": [
+        -276.0,
+        4.0,
+        6.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "mat_aluminium",
+      "pos": [
+        -252.0,
+        4.0,
+        6.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "mat_wood",
+      "pos": [
+        -228.0,
+        4.0,
+        6.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "mat_glass",
+      "pos": [
+        -204.0,
+        4.0,
+        6.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "mat_drywall",
+      "pos": [
+        -276.0,
+        4.0,
+        34.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "mat_asphalt",
+      "pos": [
+        -252.0,
+        4.0,
+        34.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "mat_soil",
+      "pos": [
+        -228.0,
+        4.0,
+        34.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "mat_plastic",
+      "pos": [
+        -204.0,
+        4.0,
+        34.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "zone_b_structural",
+      "pos": [
+        -240.0,
+        4.0,
+        270.0
+      ],
+      "yaw": 180.0
+    },
+    {
+      "name": "blast_pad",
+      "pos": [
+        240.0,
+        4.0,
+        0.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "impact_lane_start",
+      "pos": [
+        240.0,
+        4.0,
+        -100.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "collapse_frames",
+      "pos": [
+        -240.0,
+        4.0,
+        -120.0
+      ],
+      "yaw": 180.0
+    },
+    {
+      "name": "debris_catch_pad",
+      "pos": [
+        0.0,
+        4.0,
+        -220.0
+      ],
+      "yaw": 180.0
+    },
+    {
+      "name": "spawn_player",
+      "pos": [
+        0.0,
+        4.0,
+        70.0
+      ],
+      "yaw": 180.0
+    },
+    {
+      "name": "tower_south",
+      "pos": [
+        0.0,
+        4.0,
+        24.0
+      ],
+      "yaw": 180.0
+    },
+    {
+      "name": "tower_roof_view",
+      "pos": [
+        0.0,
+        74.0,
+        40.0
+      ],
+      "yaw": 180.0
+    },
+    {
+      "name": "zone_a",
+      "pos": [
+        -240.0,
+        4.0,
+        100.0
+      ],
+      "yaw": 180.0
+    },
+    {
+      "name": "zone_b",
+      "pos": [
+        -240.0,
+        4.0,
+        300.0
+      ],
+      "yaw": 180.0
+    },
+    {
+      "name": "zone_c",
+      "pos": [
+        240.0,
+        4.0,
+        100.0
+      ],
+      "yaw": 180.0
+    },
+    {
+      "name": "zone_d",
+      "pos": [
+        240.0,
+        4.0,
+        -100.0
+      ],
+      "yaw": 180.0
+    },
+    {
+      "name": "zone_e",
+      "pos": [
+        -240.0,
+        4.0,
+        -100.0
+      ],
+      "yaw": 180.0
+    },
+    {
+      "name": "zone_f",
+      "pos": [
+        0.0,
+        4.0,
+        -160.0
+      ],
+      "yaw": 180.0
+    }
+  ],
+  "medals": {
+    "gold_seconds": 900.0,
+    "silver_seconds": 1500.0,
+    "bronze_seconds": 2400.0
+  },
+  "objectives": []
+}

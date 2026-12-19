@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "id": "coastal_city",
+  "display_name": "Coastal City",
+  "description": "8 km coastal metropolis with downtown skyscrapers, harbor marina, river bridges, and military airbase.",
+  "size_meters": 8192,
+  "difficulty": "Medium",
+  "generator": "citygen 2.0",
+  "seed": 2026,
+  "spawn_pos": [
+    -2198.0,
+    8.0,
+    1945.0
+  ],
+  "spawn_heading": 0.0,
+  "time_of_day": 17.4,
+  "weather": "coastal_breeze",
+  "sea_level": 0.0,
+  "has_water": true,
+  "desert_sand": false,
+  "ambient_audio": "coastal",
+  "preview_image": "preview.ppm",
+  "allowed_tools": [
+    "explosives",
+    "rocket",
+    "rifle",
+    "wrecking_ball",
+    "car_launcher",
+    "hammer"
+  ],
+  "allowed_vehicles": [
+    "humvee",
+    "bm21",
+    "yukon",
+    "savana",
+    "icbm"
+  ],
+  "allowed_aircraft": [
+    "p51d",
+    "f16c",
+    "b52h"
+  ],
+  "tips": [
+    "Undercut one side of a downtown tower to topple it into neighboring structures.",
+    "Press F8 anytime for Clean View (hides smoke, dust, fire & sparks for extra FPS).",
+    "Use M to open the Tactical Strike Map for BM-21 artillery, B-52 runs, or ICBM strikes."
+  ],
+  "pois": [
+    {
+      "name": "spawn_player",
+      "pos": [
+        -2198.0,
+        8.0,
+        1945.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "hq_terminal",
+      "pos": [
+        -2185.0,
+        8.0,
+        1940.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "downtown_center",
+      "pos": [
+        -206.2,
+        6.1,
+        610.2
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "icbm_pad",
+      "pos": [
+        -2140.0,
+        8.0,
+        1250.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "marina_pier",
+      "pos": [
+        -432.0,
+        1.4,
+        2290.0
+      ],
+      "yaw": 0.0
+    }
+  ],
+  "medals": {
+    "gold_seconds": 210.0,
+    "silver_seconds": 360.0,
+    "bronze_seconds": 600.0
+  },
+  "objectives": [
+    {
+      "id": "city_demolish_tower",
+      "title": "Bring Down Downtown Block",
+      "description": "Demolish at least 120 tonnes of structures in the downtown core.",
+      "type": "destroy_tonnage",
+      "optional": false,
+      "target_pos": [
+        -206.2,
+        8.0,
+        610.2
+      ],
+      "target_radius": 260.0,
+      "target_tons": 120.0,
+      "reward_money": 3500,
+      "reward_xp": 300
+    },
+    {
+      "id": "city_clear_harbor",
+      "title": "Clear Marina Hostiles",
+      "description": "Eliminate hostile guards stationed near the coastal marina.",
+      "type": "clear_enemies",
+      "optional": false,
+      "target_pos": [
+        -432.0,
+        3.0,
+        2180.0
+      ],
+      "target_radius": 140.0,
+      "target_count": 6,
+      "reward_money": 2500,
+      "reward_xp": 220
+    },
+    {
+      "id": "city_steal_cipher",
+      "title": "Steal Harbor Cipher Drive",
+      "description": "Grab the encrypted drive at the marina pier and escape back to Airbase HQ before the alarm expires.",
+      "type": "steal_extract",
+      "optional": false,
+      "target_pos": [
+        -432.0,
+        2.0,
+        2260.0
+      ],
+      "target_radius": 12.0,
+      "exit_pos": [
+        -2185.0,
+        8.0,
+        1940.0
+      ],
+      "exit_radius": 22.0,
+      "alarm_seconds": 95.0,
+      "alarm_guards": 6,
+      "reward_money": 4000,
+      "reward_xp": 350
+    },
+    {
+      "id": "city_bonus_protect_hq",
+      "title": "Bonus: Protect Airbase HQ",
+      "description": "Keep the Airbase HQ building intact while completing all primary objectives.",
+      "type": "protect_asset",
+      "optional": true,
+      "target_pos": [
+        -2170.0,
+        8.0,
+        1940.0
+      ],
+      "target_radius": 28.0,
+      "max_damage_tons": 15.0,
+      "reward_money": 2000,
+      "reward_xp": 200
+    }
+  ]
+}

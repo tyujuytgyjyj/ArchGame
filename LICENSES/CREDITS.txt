@@ -1,0 +1,29 @@
+ArchGame ("SINK") - third-party credits
+=======================================
+
+Full details, versions and open licensing questions: docs/DEPENDENCIES_AND_LICENSES.md
+License texts: third_party/*/LICENSE*, third_party/fonts/
+
+Physics and simulation
+  Jolt Physics ............ Jorrit Rouwe, MIT        third_party/JoltPhysics/LICENSE
+  vox3D ................... Tribulla, MIT            src/destruction/vox3d/LICENSE
+  JSBSim (optional DLL) ... LGPL-2.1                 src/aero/core/COPYING
+  GeographicLib ........... Charles Karney, MIT      src/aero/core
+  karhu terrain-erosion ... license file NOT present in this tree - to be confirmed
+
+Audio / data
+  miniaudio ............... David Reid, public domain or MIT-0
+  miniz ................... RAD Game Tools, Valve Software, Rich Geldreich, MIT
+
+Fonts (SIL Open Font License 1.1, texts in third_party/fonts/)
+  Inter ................... Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
+                            Used for all interface text (baked into src/ui/OobeFont.h).
+  Anonymous Pro ........... Copyright (c) 2009, Mark Simonson, with Reserved Font Name Anonymous Pro
+                            Legacy pixel UI font (baked into src/ui/UiFont.h).
+  font8x8 ................. Daniel Hepper, public domain
+
+Graphics headers
+  D3D12 headers ........... Microsoft Corporation, MIT
+
+Music
+  No music is included in this repository. No third-party music was added.

@@ -1,0 +1,9 @@
+Lua 5.1.5 (Lua.org, PUC-Rio), MIT licence - see COPYRIGHT.
+
+Taken unmodified from the source distribution of the Python package "lupa" 2.9 on PyPI
+(lupa-2.9.tar.gz, sha256 885a3c95ff7fad998bced6c576c69fa69ce6e245239a209be4693e9c8110fd6f, verified against the
+PyPI index), directory third-party/lua51/. lupa bundles the official Lua releases; lua.org itself was not reachable
+from the build machine, so the files were not compared with the lua.org tarball byte for byte.
+
+Left out: src/lua.c, src/luac.c, src/print.c (the stand-alone interpreter and compiler).
+The game opens only the base, table, string and math libraries (no io, os, package or debug) - see src/game/Script.cpp.

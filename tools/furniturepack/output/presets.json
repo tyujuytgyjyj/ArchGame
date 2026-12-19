@@ -1,0 +1,10629 @@
+{
+ "format": "furniturepack-presets-1",
+ "units": "12.5 cm voxels, room-local, X right / Z down",
+ "yaw_convention": "engine yaw: template +x -> (cos yaw, -sin yaw)",
+ "presets": [
+  {
+   "name": "living_room_small",
+   "room_type": "living_room",
+   "size_m": [
+    4.0,
+    4.5
+   ],
+   "size_vox": [
+    32,
+    36
+   ],
+   "clear_vox": 22,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 6,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      6,
+      36
+     ],
+     "yaw_deg": 90
+    }
+   ],
+   "seed": 11,
+   "density": 0.8,
+   "items": [
+    {
+     "asset": "tv_stand_tv_55",
+     "template": "tv_stand_tv_55_v1",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      0
+     ],
+     "footprint_vox": [
+      14,
+      3
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.875,
+      0.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "sofa_3seat",
+     "template": "sofa_3seat_v1",
+     "kind": "floor",
+     "pos_vox": [
+      15,
+      29
+     ],
+     "footprint_vox": [
+      17,
+      7
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.938,
+      4.062
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "coffee_table",
+     "template": "coffee_table_v0",
+     "kind": "floor",
+     "pos_vox": [
+      17,
+      17
+     ],
+     "footprint_vox": [
+      9,
+      5
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.688,
+      2.438
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "rug_rect_s",
+     "template": "rug_rect_s_v2",
+     "kind": "floor",
+     "pos_vox": [
+      13,
+      13
+     ],
+     "footprint_vox": [
+      15,
+      10
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.562,
+      2.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "armchair",
+     "template": "armchair_v1",
+     "kind": "floor",
+     "pos_vox": [
+      14,
+      10
+     ],
+     "footprint_vox": [
+      7,
+      7
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.188,
+      1.688
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bookshelf_wide",
+     "template": "bookshelf_wide_v1",
+     "kind": "floor",
+     "pos_vox": [
+      29,
+      4
+     ],
+     "footprint_vox": [
+      3,
+      12
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.812,
+      1.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bookshelf_low",
+     "template": "bookshelf_low_v1",
+     "kind": "floor",
+     "pos_vox": [
+      18,
+      0
+     ],
+     "footprint_vox": [
+      8,
+      3
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.75,
+      0.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "plant_medium",
+     "template": "plant_medium_v1",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      30
+     ],
+     "footprint_vox": [
+      6,
+      6
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.375,
+      4.125
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "wall_picture_l",
+     "template": "wall_picture_l_v2",
+     "kind": "wall",
+     "pos_vox": [
+      0,
+      14
+     ],
+     "footprint_vox": [
+      1,
+      12
+     ],
+     "yaw_deg": 0,
+     "y_vox": 10,
+     "parent": -1,
+     "pivot_m": [
+      0.062,
+      2.5
+     ],
+     "pivot_y_m": 1.25
+    },
+    {
+     "asset": "wall_clock",
+     "template": "wall_clock_v0",
+     "kind": "wall",
+     "pos_vox": [
+      19,
+      0
+     ],
+     "footprint_vox": [
+      4,
+      1
+     ],
+     "yaw_deg": 270,
+     "y_vox": 15,
+     "parent": -1,
+     "pivot_m": [
+      2.625,
+      0.062
+     ],
+     "pivot_y_m": 1.875
+    },
+    {
+     "asset": "ceiling_light_pendant",
+     "template": "ceiling_light_pendant_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      15,
+      17
+     ],
+     "footprint_vox": [
+      3,
+      3
+     ],
+     "yaw_deg": 0,
+     "y_vox": 18,
+     "parent": -1,
+     "pivot_m": [
+      2.062,
+      2.312
+     ],
+     "pivot_y_m": 2.25
+    }
+   ],
+   "stats": {
+    "items": 11,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 100.0,
+     "doors_connected": true,
+     "n_items": 11
+    }
+   }
+  },
+  {
+   "name": "living_room_large",
+   "room_type": "living_room",
+   "size_m": [
+    6.5,
+    5.5
+   ],
+   "size_vox": [
+    52,
+    44
+   ],
+   "clear_vox": 22,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 10,
+     "width_vox": 8
+    },
+    {
+     "side": "E",
+     "offset_vox": 8,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      10,
+      44
+     ],
+     "yaw_deg": 90
+    },
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      52,
+      8
+     ],
+     "yaw_deg": 180
+    }
+   ],
+   "seed": 12,
+   "density": 1.0,
+   "items": [
+    {
+     "asset": "tv_stand_tv_55",
+     "template": "tv_stand_tv_55_v1",
+     "kind": "floor",
+     "pos_vox": [
+      38,
+      41
+     ],
+     "footprint_vox": [
+      14,
+      3
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      5.625,
+      5.312
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "sofa_2seat",
+     "template": "sofa_2seat_v1",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      0
+     ],
+     "footprint_vox": [
+      13,
+      7
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.812,
+      0.438
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "coffee_table_round",
+     "template": "coffee_table_round_v0",
+     "kind": "floor",
+     "pos_vox": [
+      3,
+      13
+     ],
+     "footprint_vox": [
+      7,
+      7
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.812,
+      2.062
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "side_table",
+     "template": "side_table_v0",
+     "kind": "floor",
+     "pos_vox": [
+      13,
+      0
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.875,
+      0.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "table_lamp",
+     "template": "table_lamp_v0",
+     "kind": "stack",
+     "pos_vox": [
+      14,
+      1
+     ],
+     "footprint_vox": [
+      2,
+      2
+     ],
+     "yaw_deg": 0,
+     "y_vox": 5,
+     "parent": 3,
+     "pivot_m": [
+      1.875,
+      0.25
+     ],
+     "pivot_y_m": 0.625
+    },
+    {
+     "asset": "armchair_wing",
+     "template": "armchair_wing_v0",
+     "kind": "floor",
+     "pos_vox": [
+      23,
+      18
+     ],
+     "footprint_vox": [
+      7,
+      7
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.312,
+      2.688
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "armchair",
+     "template": "armchair_v2",
+     "kind": "floor",
+     "pos_vox": [
+      16,
+      18
+     ],
+     "footprint_vox": [
+      7,
+      7
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.438,
+      2.688
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bookshelf_low",
+     "template": "bookshelf_low_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      36
+     ],
+     "footprint_vox": [
+      3,
+      8
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.188,
+      5.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bookshelf_tall",
+     "template": "bookshelf_tall_v2",
+     "kind": "floor",
+     "pos_vox": [
+      49,
+      0
+     ],
+     "footprint_vox": [
+      3,
+      7
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      6.312,
+      0.438
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "dining_table_6",
+     "template": "dining_table_6_v2",
+     "kind": "floor",
+     "pos_vox": [
+      9,
+      21
+     ],
+     "footprint_vox": [
+      7,
+      14
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.562,
+      3.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "dining_chair",
+     "template": "dining_chair_v0",
+     "kind": "floor",
+     "pos_vox": [
+      5,
+      23
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.875,
+      3.125
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "dining_chair",
+     "template": "dining_chair_v0",
+     "kind": "floor",
+     "pos_vox": [
+      5,
+      29
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.875,
+      3.875
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "dining_chair_padded",
+     "template": "dining_chair_padded_v1",
+     "kind": "floor",
+     "pos_vox": [
+      16,
+      29
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.25,
+      3.875
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "floor_lamp",
+     "template": "floor_lamp_v2",
+     "kind": "floor",
+     "pos_vox": [
+      39,
+      0
+     ],
+     "footprint_vox": [
+      3,
+      3
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      5.062,
+      0.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "plant_large",
+     "template": "plant_large_v0",
+     "kind": "floor",
+     "pos_vox": [
+      27,
+      36
+     ],
+     "footprint_vox": [
+      8,
+      8
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.875,
+      5.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "plant_small",
+     "template": "plant_small_v1",
+     "kind": "floor",
+     "pos_vox": [
+      22,
+      0
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.0,
+      0.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "wall_picture_s",
+     "template": "wall_picture_s_v1",
+     "kind": "wall",
+     "pos_vox": [
+      6,
+      0
+     ],
+     "footprint_vox": [
+      4,
+      1
+     ],
+     "yaw_deg": 270,
+     "y_vox": 11,
+     "parent": -1,
+     "pivot_m": [
+      1.0,
+      0.062
+     ],
+     "pivot_y_m": 1.375
+    },
+    {
+     "asset": "wall_picture_s",
+     "template": "wall_picture_s_v0",
+     "kind": "wall",
+     "pos_vox": [
+      51,
+      20
+     ],
+     "footprint_vox": [
+      1,
+      4
+     ],
+     "yaw_deg": 180,
+     "y_vox": 11,
+     "parent": -1,
+     "pivot_m": [
+      6.438,
+      2.75
+     ],
+     "pivot_y_m": 1.375
+    },
+    {
+     "asset": "wall_picture_m",
+     "template": "wall_picture_m_v1",
+     "kind": "wall",
+     "pos_vox": [
+      21,
+      0
+     ],
+     "footprint_vox": [
+      7,
+      1
+     ],
+     "yaw_deg": 270,
+     "y_vox": 11,
+     "parent": -1,
+     "pivot_m": [
+      3.062,
+      0.062
+     ],
+     "pivot_y_m": 1.375
+    },
+    {
+     "asset": "ceiling_light_pendant",
+     "template": "ceiling_light_pendant_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      25,
+      21
+     ],
+     "footprint_vox": [
+      3,
+      3
+     ],
+     "yaw_deg": 0,
+     "y_vox": 18,
+     "parent": -1,
+     "pivot_m": [
+      3.312,
+      2.812
+     ],
+     "pivot_y_m": 2.25
+    }
+   ],
+   "stats": {
+    "items": 20,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 98.8,
+     "doors_connected": true,
+     "n_items": 20
+    }
+   }
+  },
+  {
+   "name": "bedroom_single",
+   "room_type": "bedroom",
+   "size_m": [
+    3.0,
+    3.5
+   ],
+   "size_vox": [
+    24,
+    28
+   ],
+   "clear_vox": 22,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 4,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      4,
+      28
+     ],
+     "yaw_deg": 90
+    }
+   ],
+   "seed": 13,
+   "density": 0.7,
+   "items": [
+    {
+     "asset": "bed_double",
+     "template": "bed_double_v1",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      0
+     ],
+     "footprint_vox": [
+      13,
+      16
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.812,
+      1.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "nightstand",
+     "template": "nightstand_v2",
+     "kind": "floor",
+     "pos_vox": [
+      13,
+      0
+     ],
+     "footprint_vox": [
+      4,
+      3
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.875,
+      0.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "wardrobe_2door",
+     "template": "wardrobe_2door_v1",
+     "kind": "floor",
+     "pos_vox": [
+      20,
+      20
+     ],
+     "footprint_vox": [
+      4,
+      8
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.75,
+      3.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "dresser_6",
+     "template": "dresser_6_v0",
+     "kind": "floor",
+     "pos_vox": [
+      20,
+      8
+     ],
+     "footprint_vox": [
+      4,
+      10
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.75,
+      1.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "plant_medium",
+     "template": "plant_medium_v1",
+     "kind": "floor",
+     "pos_vox": [
+      18,
+      0
+     ],
+     "footprint_vox": [
+      6,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.625,
+      0.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "wall_picture_m",
+     "template": "wall_picture_m_v0",
+     "kind": "wall",
+     "pos_vox": [
+      6,
+      0
+     ],
+     "footprint_vox": [
+      7,
+      1
+     ],
+     "yaw_deg": 270,
+     "y_vox": 11,
+     "parent": -1,
+     "pivot_m": [
+      1.188,
+      0.062
+     ],
+     "pivot_y_m": 1.375
+    },
+    {
+     "asset": "wall_picture_l",
+     "template": "wall_picture_l_v0",
+     "kind": "wall",
+     "pos_vox": [
+      0,
+      11
+     ],
+     "footprint_vox": [
+      1,
+      12
+     ],
+     "yaw_deg": 0,
+     "y_vox": 10,
+     "parent": -1,
+     "pivot_m": [
+      0.062,
+      2.125
+     ],
+     "pivot_y_m": 1.25
+    },
+    {
+     "asset": "ceiling_light_pendant",
+     "template": "ceiling_light_pendant_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      11,
+      13
+     ],
+     "footprint_vox": [
+      3,
+      3
+     ],
+     "yaw_deg": 0,
+     "y_vox": 18,
+     "parent": -1,
+     "pivot_m": [
+      1.562,
+      1.812
+     ],
+     "pivot_y_m": 2.25
+    }
+   ],
+   "stats": {
+    "items": 8,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 100.0,
+     "doors_connected": true,
+     "n_items": 8
+    }
+   }
+  },
+  {
+   "name": "bedroom_double",
+   "room_type": "bedroom",
+   "size_m": [
+    4.0,
+    4.0
+   ],
+   "size_vox": [
+    32,
+    32
+   ],
+   "clear_vox": 22,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 6,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      6,
+      32
+     ],
+     "yaw_deg": 90
+    }
+   ],
+   "seed": 14,
+   "density": 0.9,
+   "items": [
+    {
+     "asset": "bed_double",
+     "template": "bed_double_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      0
+     ],
+     "footprint_vox": [
+      16,
+      13
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.0,
+      0.812
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "nightstand",
+     "template": "nightstand_v1",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      13
+     ],
+     "footprint_vox": [
+      3,
+      4
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.188,
+      1.875
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "table_lamp",
+     "template": "table_lamp_v1",
+     "kind": "stack",
+     "pos_vox": [
+      0,
+      14
+     ],
+     "footprint_vox": [
+      2,
+      2
+     ],
+     "yaw_deg": 270,
+     "y_vox": 4,
+     "parent": 1,
+     "pivot_m": [
+      0.125,
+      1.875
+     ],
+     "pivot_y_m": 0.5
+    },
+    {
+     "asset": "rug_rect_s",
+     "template": "rug_rect_s_v0",
+     "kind": "floor",
+     "pos_vox": [
+      11,
+      0
+     ],
+     "footprint_vox": [
+      15,
+      10
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.312,
+      0.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "wardrobe_3door",
+     "template": "wardrobe_3door_v1",
+     "kind": "floor",
+     "pos_vox": [
+      27,
+      11
+     ],
+     "footprint_vox": [
+      5,
+      12
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.688,
+      2.125
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "desk_home",
+     "template": "desk_home_v1",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      22
+     ],
+     "footprint_vox": [
+      5,
+      10
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.312,
+      3.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "armchair",
+     "template": "armchair_v1",
+     "kind": "floor",
+     "pos_vox": [
+      12,
+      14
+     ],
+     "footprint_vox": [
+      7,
+      7
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.938,
+      2.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "wall_picture_l",
+     "template": "wall_picture_l_v1",
+     "kind": "wall",
+     "pos_vox": [
+      6,
+      0
+     ],
+     "footprint_vox": [
+      12,
+      1
+     ],
+     "yaw_deg": 270,
+     "y_vox": 10,
+     "parent": -1,
+     "pivot_m": [
+      1.5,
+      0.062
+     ],
+     "pivot_y_m": 1.25
+    },
+    {
+     "asset": "wall_picture_s",
+     "template": "wall_picture_s_v0",
+     "kind": "wall",
+     "pos_vox": [
+      0,
+      27
+     ],
+     "footprint_vox": [
+      1,
+      4
+     ],
+     "yaw_deg": 0,
+     "y_vox": 11,
+     "parent": -1,
+     "pivot_m": [
+      0.062,
+      3.625
+     ],
+     "pivot_y_m": 1.375
+    },
+    {
+     "asset": "ceiling_light_pendant",
+     "template": "ceiling_light_pendant_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      15,
+      15
+     ],
+     "footprint_vox": [
+      3,
+      3
+     ],
+     "yaw_deg": 0,
+     "y_vox": 18,
+     "parent": -1,
+     "pivot_m": [
+      2.062,
+      2.062
+     ],
+     "pivot_y_m": 2.25
+    }
+   ],
+   "stats": {
+    "items": 10,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 100.0,
+     "doors_connected": true,
+     "n_items": 10
+    }
+   }
+  },
+  {
+   "name": "bedroom_master",
+   "room_type": "bedroom",
+   "size_m": [
+    5.0,
+    4.5
+   ],
+   "size_vox": [
+    40,
+    36
+   ],
+   "clear_vox": 22,
+   "doors": [
+    {
+     "side": "E",
+     "offset_vox": 6,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      40,
+      6
+     ],
+     "yaw_deg": 180
+    }
+   ],
+   "seed": 15,
+   "density": 1.0,
+   "items": [
+    {
+     "asset": "bed_double",
+     "template": "bed_double_v0",
+     "kind": "floor",
+     "pos_vox": [
+      24,
+      23
+     ],
+     "footprint_vox": [
+      16,
+      13
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.0,
+      3.688
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "nightstand",
+     "template": "nightstand_v0",
+     "kind": "floor",
+     "pos_vox": [
+      37,
+      19
+     ],
+     "footprint_vox": [
+      3,
+      4
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.812,
+      2.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "table_lamp",
+     "template": "table_lamp_v1",
+     "kind": "stack",
+     "pos_vox": [
+      38,
+      21
+     ],
+     "footprint_vox": [
+      2,
+      2
+     ],
+     "yaw_deg": 90,
+     "y_vox": 4,
+     "parent": 1,
+     "pivot_m": [
+      4.875,
+      2.75
+     ],
+     "pivot_y_m": 0.5
+    },
+    {
+     "asset": "rug_rect_s",
+     "template": "rug_rect_s_v0",
+     "kind": "floor",
+     "pos_vox": [
+      13,
+      23
+     ],
+     "footprint_vox": [
+      15,
+      10
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.562,
+      3.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "wardrobe_3door",
+     "template": "wardrobe_3door_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      0
+     ],
+     "footprint_vox": [
+      12,
+      5
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.75,
+      0.312
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "dresser_low",
+     "template": "dresser_low_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      32
+     ],
+     "footprint_vox": [
+      12,
+      4
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.75,
+      4.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "desk_home",
+     "template": "desk_home_v2",
+     "kind": "floor",
+     "pos_vox": [
+      13,
+      0
+     ],
+     "footprint_vox": [
+      10,
+      5
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.25,
+      0.312
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "visitor_chair",
+     "template": "visitor_chair_v1",
+     "kind": "floor",
+     "pos_vox": [
+      16,
+      5
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.25,
+      0.875
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "armchair",
+     "template": "armchair_v2",
+     "kind": "floor",
+     "pos_vox": [
+      16,
+      14
+     ],
+     "footprint_vox": [
+      7,
+      7
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.438,
+      2.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "wall_picture_s",
+     "template": "wall_picture_s_v0",
+     "kind": "wall",
+     "pos_vox": [
+      23,
+      0
+     ],
+     "footprint_vox": [
+      4,
+      1
+     ],
+     "yaw_deg": 270,
+     "y_vox": 11,
+     "parent": -1,
+     "pivot_m": [
+      3.125,
+      0.062
+     ],
+     "pivot_y_m": 1.375
+    },
+    {
+     "asset": "ceiling_light_pendant",
+     "template": "ceiling_light_pendant_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      19,
+      17
+     ],
+     "footprint_vox": [
+      3,
+      3
+     ],
+     "yaw_deg": 0,
+     "y_vox": 18,
+     "parent": -1,
+     "pivot_m": [
+      2.562,
+      2.312
+     ],
+     "pivot_y_m": 2.25
+    }
+   ],
+   "stats": {
+    "items": 11,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 100.0,
+     "doors_connected": true,
+     "n_items": 11
+    }
+   }
+  },
+  {
+   "name": "kitchen_small",
+   "room_type": "kitchen",
+   "size_m": [
+    3.0,
+    4.0
+   ],
+   "size_vox": [
+    24,
+    32
+   ],
+   "clear_vox": 22,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 4,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      4,
+      32
+     ],
+     "yaw_deg": 90
+    }
+   ],
+   "seed": 16,
+   "density": 0.8,
+   "items": [
+    {
+     "asset": "counter_base_90",
+     "template": "counter_base_90_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      0
+     ],
+     "footprint_vox": [
+      5,
+      7
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.312,
+      0.438
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "counter_base_60",
+     "template": "counter_base_60_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      7
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.312,
+      1.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "counter_base_90",
+     "template": "counter_base_90_v1",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      12
+     ],
+     "footprint_vox": [
+      5,
+      7
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.312,
+      1.938
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "dishwasher",
+     "template": "dishwasher_v0",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      19
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.312,
+      2.688
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "cabinet_wall_60",
+     "template": "cabinet_wall_60_v2",
+     "kind": "wall",
+     "pos_vox": [
+      0,
+      7
+     ],
+     "footprint_vox": [
+      3,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 11,
+     "parent": -1,
+     "pivot_m": [
+      0.188,
+      1.188
+     ],
+     "pivot_y_m": 1.375
+    },
+    {
+     "asset": "cabinet_wall_60",
+     "template": "cabinet_wall_60_v0",
+     "kind": "wall",
+     "pos_vox": [
+      0,
+      13
+     ],
+     "footprint_vox": [
+      3,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 11,
+     "parent": -1,
+     "pivot_m": [
+      0.188,
+      1.938
+     ],
+     "pivot_y_m": 1.375
+    },
+    {
+     "asset": "washing_machine",
+     "template": "washing_machine_v0",
+     "kind": "floor",
+     "pos_vox": [
+      19,
+      27
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.688,
+      3.688
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bin_recycling",
+     "template": "bin_recycling_v0",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      28
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.25,
+      3.75
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "wall_picture_s",
+     "template": "wall_picture_s_v1",
+     "kind": "wall",
+     "pos_vox": [
+      20,
+      0
+     ],
+     "footprint_vox": [
+      4,
+      1
+     ],
+     "yaw_deg": 270,
+     "y_vox": 11,
+     "parent": -1,
+     "pivot_m": [
+      2.75,
+      0.062
+     ],
+     "pivot_y_m": 1.375
+    },
+    {
+     "asset": "wall_clock",
+     "template": "wall_clock_v1",
+     "kind": "wall",
+     "pos_vox": [
+      0,
+      26
+     ],
+     "footprint_vox": [
+      1,
+      4
+     ],
+     "yaw_deg": 0,
+     "y_vox": 15,
+     "parent": -1,
+     "pivot_m": [
+      0.062,
+      3.5
+     ],
+     "pivot_y_m": 1.875
+    },
+    {
+     "asset": "ceiling_light_pendant",
+     "template": "ceiling_light_pendant_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      11,
+      15
+     ],
+     "footprint_vox": [
+      3,
+      3
+     ],
+     "yaw_deg": 0,
+     "y_vox": 18,
+     "parent": -1,
+     "pivot_m": [
+      1.562,
+      2.062
+     ],
+     "pivot_y_m": 2.25
+    }
+   ],
+   "stats": {
+    "items": 11,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 100.0,
+     "doors_connected": true,
+     "n_items": 11
+    }
+   }
+  },
+  {
+   "name": "kitchen_dining",
+   "room_type": "kitchen",
+   "size_m": [
+    5.0,
+    5.0
+   ],
+   "size_vox": [
+    40,
+    40
+   ],
+   "clear_vox": 22,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 12,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      12,
+      40
+     ],
+     "yaw_deg": 90
+    }
+   ],
+   "seed": 17,
+   "density": 1.0,
+   "items": [
+    {
+     "asset": "fridge_tall",
+     "template": "fridge_tall_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      0
+     ],
+     "footprint_vox": [
+      6,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.375,
+      0.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "counter_drawers_60",
+     "template": "counter_drawers_60_v2",
+     "kind": "floor",
+     "pos_vox": [
+      6,
+      0
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.062,
+      0.312
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "counter_stove_60",
+     "template": "counter_stove_60_v2",
+     "kind": "floor",
+     "pos_vox": [
+      11,
+      0
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.688,
+      0.312
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "counter_base_60",
+     "template": "counter_base_60_v1",
+     "kind": "floor",
+     "pos_vox": [
+      16,
+      0
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.312,
+      0.312
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "counter_sink_120",
+     "template": "counter_sink_120_v0",
+     "kind": "floor",
+     "pos_vox": [
+      21,
+      0
+     ],
+     "footprint_vox": [
+      10,
+      5
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.25,
+      0.312
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "dishwasher",
+     "template": "dishwasher_v0",
+     "kind": "floor",
+     "pos_vox": [
+      31,
+      0
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.188,
+      0.312
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "cabinet_wall_60",
+     "template": "cabinet_wall_60_v2",
+     "kind": "wall",
+     "pos_vox": [
+      6,
+      0
+     ],
+     "footprint_vox": [
+      5,
+      3
+     ],
+     "yaw_deg": 270,
+     "y_vox": 11,
+     "parent": -1,
+     "pivot_m": [
+      1.062,
+      0.188
+     ],
+     "pivot_y_m": 1.375
+    },
+    {
+     "asset": "range_hood",
+     "template": "range_hood_v1",
+     "kind": "wall",
+     "pos_vox": [
+      11,
+      0
+     ],
+     "footprint_vox": [
+      5,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 12,
+     "parent": -1,
+     "pivot_m": [
+      1.688,
+      0.25
+     ],
+     "pivot_y_m": 1.5
+    },
+    {
+     "asset": "cabinet_wall_60",
+     "template": "cabinet_wall_60_v2",
+     "kind": "wall",
+     "pos_vox": [
+      16,
+      0
+     ],
+     "footprint_vox": [
+      5,
+      3
+     ],
+     "yaw_deg": 270,
+     "y_vox": 11,
+     "parent": -1,
+     "pivot_m": [
+      2.312,
+      0.188
+     ],
+     "pivot_y_m": 1.375
+    },
+    {
+     "asset": "microwave",
+     "template": "microwave_v0",
+     "kind": "stack",
+     "pos_vox": [
+      6,
+      2
+     ],
+     "footprint_vox": [
+      4,
+      3
+     ],
+     "yaw_deg": 90,
+     "y_vox": 7,
+     "parent": 1,
+     "pivot_m": [
+      1.0,
+      0.438
+     ],
+     "pivot_y_m": 0.875
+    },
+    {
+     "asset": "dining_table_4",
+     "template": "dining_table_4_v2",
+     "kind": "floor",
+     "pos_vox": [
+      13,
+      25
+     ],
+     "footprint_vox": [
+      10,
+      7
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.25,
+      3.562
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "dining_chair",
+     "template": "dining_chair_v2",
+     "kind": "floor",
+     "pos_vox": [
+      9,
+      26
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.375,
+      3.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "dining_chair",
+     "template": "dining_chair_v1",
+     "kind": "floor",
+     "pos_vox": [
+      23,
+      26
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.125,
+      3.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "dining_chair_padded",
+     "template": "dining_chair_padded_v0",
+     "kind": "floor",
+     "pos_vox": [
+      13,
+      21
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.875,
+      2.875
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "dining_chair_padded",
+     "template": "dining_chair_padded_v0",
+     "kind": "floor",
+     "pos_vox": [
+      18,
+      21
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.5,
+      2.875
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "dryer",
+     "template": "dryer_v2",
+     "kind": "floor",
+     "pos_vox": [
+      35,
+      23
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.688,
+      3.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bin_recycling",
+     "template": "bin_recycling_v0",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      36
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.25,
+      4.75
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "radiator_panel",
+     "template": "radiator_panel_v0",
+     "kind": "wall",
+     "pos_vox": [
+      0,
+      25
+     ],
+     "footprint_vox": [
+      1,
+      8
+     ],
+     "yaw_deg": 0,
+     "y_vox": 2,
+     "parent": -1,
+     "pivot_m": [
+      0.062,
+      3.625
+     ],
+     "pivot_y_m": 0.25
+    },
+    {
+     "asset": "ceiling_light_pendant",
+     "template": "ceiling_light_pendant_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      19,
+      19
+     ],
+     "footprint_vox": [
+      3,
+      3
+     ],
+     "yaw_deg": 0,
+     "y_vox": 18,
+     "parent": -1,
+     "pivot_m": [
+      2.562,
+      2.562
+     ],
+     "pivot_y_m": 2.25
+    }
+   ],
+   "stats": {
+    "items": 19,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 100.0,
+     "doors_connected": true,
+     "n_items": 19
+    }
+   }
+  },
+  {
+   "name": "bathroom_small",
+   "room_type": "bathroom",
+   "size_m": [
+    2.0,
+    2.5
+   ],
+   "size_vox": [
+    16,
+    20
+   ],
+   "clear_vox": 22,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 4,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      4,
+      20
+     ],
+     "yaw_deg": 90
+    }
+   ],
+   "seed": 18,
+   "density": 0.8,
+   "items": [
+    {
+     "asset": "toilet",
+     "template": "toilet_v0",
+     "kind": "floor",
+     "pos_vox": [
+      10,
+      0
+     ],
+     "footprint_vox": [
+      6,
+      3
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.625,
+      0.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "vanity_sink_75",
+     "template": "vanity_sink_75_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      14
+     ],
+     "footprint_vox": [
+      4,
+      6
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.25,
+      2.125
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "mirror_bath",
+     "template": "mirror_bath_v2",
+     "kind": "wall",
+     "pos_vox": [
+      0,
+      14
+     ],
+     "footprint_vox": [
+      1,
+      6
+     ],
+     "yaw_deg": 0,
+     "y_vox": 9,
+     "parent": -1,
+     "pivot_m": [
+      0.062,
+      2.125
+     ],
+     "pivot_y_m": 1.125
+    },
+    {
+     "asset": "laundry_basket",
+     "template": "laundry_basket_v0",
+     "kind": "floor",
+     "pos_vox": [
+      12,
+      16
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.75,
+      2.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bin_small",
+     "template": "bin_small_v1",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      0
+     ],
+     "footprint_vox": [
+      3,
+      3
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.188,
+      0.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bathroom_cabinet",
+     "template": "bathroom_cabinet_v1",
+     "kind": "wall",
+     "pos_vox": [
+      15,
+      2
+     ],
+     "footprint_vox": [
+      1,
+      5
+     ],
+     "yaw_deg": 180,
+     "y_vox": 10,
+     "parent": -1,
+     "pivot_m": [
+      1.938,
+      0.562
+     ],
+     "pivot_y_m": 1.25
+    },
+    {
+     "asset": "ceiling_light_pendant",
+     "template": "ceiling_light_pendant_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      7,
+      9
+     ],
+     "footprint_vox": [
+      3,
+      3
+     ],
+     "yaw_deg": 0,
+     "y_vox": 18,
+     "parent": -1,
+     "pivot_m": [
+      1.062,
+      1.312
+     ],
+     "pivot_y_m": 2.25
+    }
+   ],
+   "stats": {
+    "items": 7,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 100.0,
+     "doors_connected": true,
+     "n_items": 7
+    }
+   }
+  },
+  {
+   "name": "bathroom_large",
+   "room_type": "bathroom",
+   "size_m": [
+    3.0,
+    3.0
+   ],
+   "size_vox": [
+    24,
+    24
+   ],
+   "clear_vox": 22,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 8,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      8,
+      24
+     ],
+     "yaw_deg": 90
+    }
+   ],
+   "seed": 19,
+   "density": 1.0,
+   "items": [
+    {
+     "asset": "toilet",
+     "template": "toilet_v2",
+     "kind": "floor",
+     "pos_vox": [
+      18,
+      0
+     ],
+     "footprint_vox": [
+      6,
+      3
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.625,
+      0.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "vanity_sink_75",
+     "template": "vanity_sink_75_v1",
+     "kind": "floor",
+     "pos_vox": [
+      20,
+      18
+     ],
+     "footprint_vox": [
+      4,
+      6
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.75,
+      2.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "mirror_bath",
+     "template": "mirror_bath_v1",
+     "kind": "wall",
+     "pos_vox": [
+      23,
+      18
+     ],
+     "footprint_vox": [
+      1,
+      6
+     ],
+     "yaw_deg": 180,
+     "y_vox": 9,
+     "parent": -1,
+     "pivot_m": [
+      2.938,
+      2.625
+     ],
+     "pivot_y_m": 1.125
+    },
+    {
+     "asset": "bathtub",
+     "template": "bathtub_v1",
+     "kind": "floor",
+     "pos_vox": [
+      10,
+      8
+     ],
+     "footprint_vox": [
+      14,
+      6
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.125,
+      1.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "washing_machine",
+     "template": "washing_machine_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      19
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.312,
+      2.688
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "laundry_basket",
+     "template": "laundry_basket_v1",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      0
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.25,
+      0.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bin_small",
+     "template": "bin_small_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      4
+     ],
+     "footprint_vox": [
+      3,
+      3
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.188,
+      0.688
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "ceiling_light_pendant",
+     "template": "ceiling_light_pendant_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      11,
+      11
+     ],
+     "footprint_vox": [
+      3,
+      3
+     ],
+     "yaw_deg": 0,
+     "y_vox": 18,
+     "parent": -1,
+     "pivot_m": [
+      1.562,
+      1.562
+     ],
+     "pivot_y_m": 2.25
+    }
+   ],
+   "stats": {
+    "items": 8,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 100.0,
+     "doors_connected": true,
+     "n_items": 8
+    }
+   }
+  },
+  {
+   "name": "office_open_small",
+   "room_type": "office_open",
+   "size_m": [
+    8.0,
+    6.0
+   ],
+   "size_vox": [
+    64,
+    48
+   ],
+   "clear_vox": 26,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 8,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      8,
+      48
+     ],
+     "yaw_deg": 90
+    }
+   ],
+   "seed": 21,
+   "density": 0.35,
+   "items": [
+    {
+     "asset": "desk_ws_dual",
+     "template": "desk_ws_dual_v1",
+     "kind": "floor",
+     "pos_vox": [
+      5,
+      13
+     ],
+     "footprint_vox": [
+      13,
+      6
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.438,
+      2.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "office_chair_basic",
+     "template": "office_chair_basic_v2",
+     "kind": "floor",
+     "pos_vox": [
+      10,
+      9
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.5,
+      1.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "desk_ws_laptop",
+     "template": "desk_ws_laptop_v1",
+     "kind": "floor",
+     "pos_vox": [
+      5,
+      19
+     ],
+     "footprint_vox": [
+      10,
+      5
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.25,
+      2.688
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "office_chair",
+     "template": "office_chair_v1",
+     "kind": "floor",
+     "pos_vox": [
+      8,
+      24
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.312,
+      3.312
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "desk_ws_dual",
+     "template": "desk_ws_dual_v0",
+     "kind": "floor",
+     "pos_vox": [
+      17,
+      19
+     ],
+     "footprint_vox": [
+      13,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.938,
+      2.75
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "office_chair",
+     "template": "office_chair_v1",
+     "kind": "floor",
+     "pos_vox": [
+      21,
+      25
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.938,
+      3.438
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "desk_single_140",
+     "template": "desk_single_140_v0",
+     "kind": "floor",
+     "pos_vox": [
+      29,
+      13
+     ],
+     "footprint_vox": [
+      11,
+      6
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.312,
+      2.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "office_chair",
+     "template": "office_chair_v0",
+     "kind": "floor",
+     "pos_vox": [
+      32,
+      8
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.312,
+      1.312
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "desk_ws_single",
+     "template": "desk_ws_single_v1",
+     "kind": "floor",
+     "pos_vox": [
+      41,
+      13
+     ],
+     "footprint_vox": [
+      11,
+      6
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      5.812,
+      2.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "office_chair_basic",
+     "template": "office_chair_basic_v2",
+     "kind": "floor",
+     "pos_vox": [
+      44,
+      9
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      5.75,
+      1.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "desk_single_140",
+     "template": "desk_single_140_v0",
+     "kind": "floor",
+     "pos_vox": [
+      41,
+      19
+     ],
+     "footprint_vox": [
+      11,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      5.812,
+      2.75
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "office_chair_basic",
+     "template": "office_chair_basic_v2",
+     "kind": "floor",
+     "pos_vox": [
+      44,
+      25
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      5.75,
+      3.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "lateral_file",
+     "template": "lateral_file_v0",
+     "kind": "floor",
+     "pos_vox": [
+      60,
+      41
+     ],
+     "footprint_vox": [
+      4,
+      7
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      7.75,
+      5.562
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "copier_floor",
+     "template": "copier_floor_v0",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      42
+     ],
+     "footprint_vox": [
+      6,
+      6
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.375,
+      5.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bin_office",
+     "template": "bin_office_v0",
+     "kind": "floor",
+     "pos_vox": [
+      61,
+      0
+     ],
+     "footprint_vox": [
+      3,
+      3
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      7.812,
+      0.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "wall_picture_s",
+     "template": "wall_picture_s_v1",
+     "kind": "wall",
+     "pos_vox": [
+      14,
+      0
+     ],
+     "footprint_vox": [
+      4,
+      1
+     ],
+     "yaw_deg": 270,
+     "y_vox": 11,
+     "parent": -1,
+     "pivot_m": [
+      2.0,
+      0.062
+     ],
+     "pivot_y_m": 1.375
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      14,
+      10
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 25,
+     "parent": -1,
+     "pivot_m": [
+      2.062,
+      1.562
+     ],
+     "pivot_y_m": 3.125
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v1",
+     "kind": "ceiling",
+     "pos_vox": [
+      14,
+      34
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 25,
+     "parent": -1,
+     "pivot_m": [
+      2.062,
+      4.562
+     ],
+     "pivot_y_m": 3.125
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      46,
+      10
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 25,
+     "parent": -1,
+     "pivot_m": [
+      6.062,
+      1.562
+     ],
+     "pivot_y_m": 3.125
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      46,
+      34
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 25,
+     "parent": -1,
+     "pivot_m": [
+      6.062,
+      4.562
+     ],
+     "pivot_y_m": 3.125
+    }
+   ],
+   "stats": {
+    "items": 20,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 100.0,
+     "doors_connected": true,
+     "n_items": 20
+    }
+   }
+  },
+  {
+   "name": "office_open_large",
+   "room_type": "office_open",
+   "size_m": [
+    12.0,
+    8.0
+   ],
+   "size_vox": [
+    96,
+    64
+   ],
+   "clear_vox": 26,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 10,
+     "width_vox": 8
+    },
+    {
+     "side": "E",
+     "offset_vox": 30,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      10,
+      64
+     ],
+     "yaw_deg": 90
+    },
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      96,
+      30
+     ],
+     "yaw_deg": 180
+    }
+   ],
+   "seed": 22,
+   "density": 0.6,
+   "items": [
+    {
+     "asset": "desk_ws_dual",
+     "template": "desk_ws_dual_v0",
+     "kind": "floor",
+     "pos_vox": [
+      5,
+      13
+     ],
+     "footprint_vox": [
+      13,
+      6
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.438,
+      2.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "office_chair",
+     "template": "office_chair_v2",
+     "kind": "floor",
+     "pos_vox": [
+      9,
+      8
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.438,
+      1.312
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "desk_single_140",
+     "template": "desk_single_140_v0",
+     "kind": "floor",
+     "pos_vox": [
+      5,
+      19
+     ],
+     "footprint_vox": [
+      11,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.312,
+      2.75
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "office_chair",
+     "template": "office_chair_v2",
+     "kind": "floor",
+     "pos_vox": [
+      8,
+      25
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.312,
+      3.438
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "desk_ws_dual",
+     "template": "desk_ws_dual_v1",
+     "kind": "floor",
+     "pos_vox": [
+      17,
+      19
+     ],
+     "footprint_vox": [
+      13,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.938,
+      2.75
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "office_chair",
+     "template": "office_chair_v1",
+     "kind": "floor",
+     "pos_vox": [
+      21,
+      25
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.938,
+      3.438
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "desk_ws_dual",
+     "template": "desk_ws_dual_v2",
+     "kind": "floor",
+     "pos_vox": [
+      29,
+      13
+     ],
+     "footprint_vox": [
+      13,
+      6
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.438,
+      2.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "office_chair_basic",
+     "template": "office_chair_basic_v2",
+     "kind": "floor",
+     "pos_vox": [
+      34,
+      9
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.5,
+      1.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "desk_ws_laptop",
+     "template": "desk_ws_laptop_v1",
+     "kind": "floor",
+     "pos_vox": [
+      41,
+      19
+     ],
+     "footprint_vox": [
+      10,
+      5
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      5.75,
+      2.688
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "office_chair_basic",
+     "template": "office_chair_basic_v0",
+     "kind": "floor",
+     "pos_vox": [
+      44,
+      24
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      5.75,
+      3.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "desk_ws_dual",
+     "template": "desk_ws_dual_v0",
+     "kind": "floor",
+     "pos_vox": [
+      53,
+      13
+     ],
+     "footprint_vox": [
+      13,
+      6
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      7.438,
+      2.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "office_chair",
+     "template": "office_chair_v2",
+     "kind": "floor",
+     "pos_vox": [
+      57,
+      8
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      7.438,
+      1.312
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "desk_ws_laptop",
+     "template": "desk_ws_laptop_v2",
+     "kind": "floor",
+     "pos_vox": [
+      53,
+      19
+     ],
+     "footprint_vox": [
+      10,
+      5
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      7.25,
+      2.688
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "office_chair_basic",
+     "template": "office_chair_basic_v1",
+     "kind": "floor",
+     "pos_vox": [
+      56,
+      24
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      7.25,
+      3.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "desk_ws_laptop",
+     "template": "desk_ws_laptop_v2",
+     "kind": "floor",
+     "pos_vox": [
+      65,
+      19
+     ],
+     "footprint_vox": [
+      10,
+      5
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      8.75,
+      2.688
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "office_chair",
+     "template": "office_chair_v1",
+     "kind": "floor",
+     "pos_vox": [
+      68,
+      24
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      8.812,
+      3.312
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "desk_ws_laptop",
+     "template": "desk_ws_laptop_v2",
+     "kind": "floor",
+     "pos_vox": [
+      77,
+      13
+     ],
+     "footprint_vox": [
+      10,
+      5
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      10.25,
+      1.938
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "office_chair",
+     "template": "office_chair_v1",
+     "kind": "floor",
+     "pos_vox": [
+      80,
+      8
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      10.312,
+      1.312
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "desk_ws_single",
+     "template": "desk_ws_single_v1",
+     "kind": "floor",
+     "pos_vox": [
+      77,
+      19
+     ],
+     "footprint_vox": [
+      11,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      10.312,
+      2.75
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "office_chair",
+     "template": "office_chair_v1",
+     "kind": "floor",
+     "pos_vox": [
+      80,
+      25
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      10.312,
+      3.438
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bookshelf_office",
+     "template": "bookshelf_office_v1",
+     "kind": "floor",
+     "pos_vox": [
+      93,
+      57
+     ],
+     "footprint_vox": [
+      3,
+      7
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      11.812,
+      7.562
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "copier_floor",
+     "template": "copier_floor_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      58
+     ],
+     "footprint_vox": [
+      6,
+      6
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.375,
+      7.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bin_office",
+     "template": "bin_office_v1",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      0
+     ],
+     "footprint_vox": [
+      3,
+      3
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.188,
+      0.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "whiteboard_wall",
+     "template": "whiteboard_wall_v2",
+     "kind": "wall",
+     "pos_vox": [
+      68,
+      0
+     ],
+     "footprint_vox": [
+      14,
+      1
+     ],
+     "yaw_deg": 270,
+     "y_vox": 7,
+     "parent": -1,
+     "pivot_m": [
+      9.375,
+      0.062
+     ],
+     "pivot_y_m": 0.875
+    },
+    {
+     "asset": "wall_picture_m",
+     "template": "wall_picture_m_v1",
+     "kind": "wall",
+     "pos_vox": [
+      0,
+      18
+     ],
+     "footprint_vox": [
+      1,
+      7
+     ],
+     "yaw_deg": 0,
+     "y_vox": 11,
+     "parent": -1,
+     "pivot_m": [
+      0.062,
+      2.688
+     ],
+     "pivot_y_m": 1.375
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      10,
+      14
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 25,
+     "parent": -1,
+     "pivot_m": [
+      1.562,
+      2.062
+     ],
+     "pivot_y_m": 3.125
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v1",
+     "kind": "ceiling",
+     "pos_vox": [
+      10,
+      46
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 25,
+     "parent": -1,
+     "pivot_m": [
+      1.562,
+      6.062
+     ],
+     "pivot_y_m": 3.125
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      34,
+      14
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 25,
+     "parent": -1,
+     "pivot_m": [
+      4.562,
+      2.062
+     ],
+     "pivot_y_m": 3.125
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v1",
+     "kind": "ceiling",
+     "pos_vox": [
+      34,
+      46
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 25,
+     "parent": -1,
+     "pivot_m": [
+      4.562,
+      6.062
+     ],
+     "pivot_y_m": 3.125
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      58,
+      14
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 25,
+     "parent": -1,
+     "pivot_m": [
+      7.562,
+      2.062
+     ],
+     "pivot_y_m": 3.125
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      58,
+      46
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 25,
+     "parent": -1,
+     "pivot_m": [
+      7.562,
+      6.062
+     ],
+     "pivot_y_m": 3.125
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      82,
+      14
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 25,
+     "parent": -1,
+     "pivot_m": [
+      10.562,
+      2.062
+     ],
+     "pivot_y_m": 3.125
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      82,
+      46
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 25,
+     "parent": -1,
+     "pivot_m": [
+      10.562,
+      6.062
+     ],
+     "pivot_y_m": 3.125
+    }
+   ],
+   "stats": {
+    "items": 33,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 100.0,
+     "doors_connected": true,
+     "n_items": 33
+    }
+   }
+  },
+  {
+   "name": "office_private",
+   "room_type": "office_private",
+   "size_m": [
+    4.0,
+    4.0
+   ],
+   "size_vox": [
+    32,
+    32
+   ],
+   "clear_vox": 26,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 8,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      8,
+      32
+     ],
+     "yaw_deg": 90
+    }
+   ],
+   "seed": 23,
+   "density": 1.0,
+   "items": [
+    {
+     "asset": "desk_ws_dual",
+     "template": "desk_ws_dual_v0",
+     "kind": "floor",
+     "pos_vox": [
+      15,
+      10
+     ],
+     "footprint_vox": [
+      6,
+      13
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.25,
+      2.062
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "desk_ws_dual",
+     "template": "desk_ws_dual_v1",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      19
+     ],
+     "footprint_vox": [
+      6,
+      13
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.375,
+      3.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bookshelf_office",
+     "template": "bookshelf_office_v1",
+     "kind": "floor",
+     "pos_vox": [
+      29,
+      0
+     ],
+     "footprint_vox": [
+      3,
+      7
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.812,
+      0.438
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "filing_cabinet_4",
+     "template": "filing_cabinet_4_v2",
+     "kind": "floor",
+     "pos_vox": [
+      28,
+      27
+     ],
+     "footprint_vox": [
+      4,
+      5
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.75,
+      3.688
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "plant_medium",
+     "template": "plant_medium_v1",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      0
+     ],
+     "footprint_vox": [
+      6,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.375,
+      0.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bin_office",
+     "template": "bin_office_v1",
+     "kind": "floor",
+     "pos_vox": [
+      23,
+      29
+     ],
+     "footprint_vox": [
+      3,
+      3
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.062,
+      3.812
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "wall_picture_l",
+     "template": "wall_picture_l_v2",
+     "kind": "wall",
+     "pos_vox": [
+      0,
+      10
+     ],
+     "footprint_vox": [
+      1,
+      12
+     ],
+     "yaw_deg": 0,
+     "y_vox": 10,
+     "parent": -1,
+     "pivot_m": [
+      0.062,
+      2.0
+     ],
+     "pivot_y_m": 1.25
+    },
+    {
+     "asset": "wall_clock",
+     "template": "wall_clock_v1",
+     "kind": "wall",
+     "pos_vox": [
+      0,
+      5
+     ],
+     "footprint_vox": [
+      1,
+      4
+     ],
+     "yaw_deg": 0,
+     "y_vox": 15,
+     "parent": -1,
+     "pivot_m": [
+      0.062,
+      0.875
+     ],
+     "pivot_y_m": 1.875
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      14,
+      14
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 25,
+     "parent": -1,
+     "pivot_m": [
+      2.062,
+      2.062
+     ],
+     "pivot_y_m": 3.125
+    }
+   ],
+   "stats": {
+    "items": 9,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 100.0,
+     "doors_connected": true,
+     "n_items": 9
+    }
+   }
+  },
+  {
+   "name": "meeting_room_8",
+   "room_type": "meeting_room",
+   "size_m": [
+    7.0,
+    5.0
+   ],
+   "size_vox": [
+    56,
+    40
+   ],
+   "clear_vox": 26,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 12,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      12,
+      40
+     ],
+     "yaw_deg": 90
+    }
+   ],
+   "seed": 24,
+   "density": 1.0,
+   "items": [
+    {
+     "asset": "meeting_table_8",
+     "template": "meeting_table_8_v2",
+     "kind": "floor",
+     "pos_vox": [
+      18,
+      15
+     ],
+     "footprint_vox": [
+      19,
+      10
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.438,
+      2.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "meeting_chair",
+     "template": "meeting_chair_v2",
+     "kind": "floor",
+     "pos_vox": [
+      14,
+      15
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.0,
+      2.125
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "meeting_chair",
+     "template": "meeting_chair_v2",
+     "kind": "floor",
+     "pos_vox": [
+      14,
+      20
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.0,
+      2.75
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "meeting_chair",
+     "template": "meeting_chair_v0",
+     "kind": "floor",
+     "pos_vox": [
+      37,
+      15
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.875,
+      2.125
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "meeting_chair",
+     "template": "meeting_chair_v0",
+     "kind": "floor",
+     "pos_vox": [
+      37,
+      20
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.875,
+      2.75
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "meeting_chair",
+     "template": "meeting_chair_v0",
+     "kind": "floor",
+     "pos_vox": [
+      19,
+      11
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.625,
+      1.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "meeting_chair",
+     "template": "meeting_chair_v0",
+     "kind": "floor",
+     "pos_vox": [
+      25,
+      11
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.375,
+      1.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "meeting_chair",
+     "template": "meeting_chair_v0",
+     "kind": "floor",
+     "pos_vox": [
+      31,
+      11
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.125,
+      1.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "meeting_chair",
+     "template": "meeting_chair_v2",
+     "kind": "floor",
+     "pos_vox": [
+      19,
+      25
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.625,
+      3.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "meeting_chair",
+     "template": "meeting_chair_v2",
+     "kind": "floor",
+     "pos_vox": [
+      25,
+      25
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.375,
+      3.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "meeting_chair",
+     "template": "meeting_chair_v2",
+     "kind": "floor",
+     "pos_vox": [
+      31,
+      25
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.125,
+      3.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "whiteboard_wall",
+     "template": "whiteboard_wall_v2",
+     "kind": "wall",
+     "pos_vox": [
+      0,
+      14
+     ],
+     "footprint_vox": [
+      1,
+      14
+     ],
+     "yaw_deg": 0,
+     "y_vox": 7,
+     "parent": -1,
+     "pivot_m": [
+      0.062,
+      2.625
+     ],
+     "pivot_y_m": 0.875
+    },
+    {
+     "asset": "wall_screen_70",
+     "template": "wall_screen_70_v2",
+     "kind": "wall",
+     "pos_vox": [
+      0,
+      0
+     ],
+     "footprint_vox": [
+      1,
+      13
+     ],
+     "yaw_deg": 0,
+     "y_vox": 8,
+     "parent": -1,
+     "pivot_m": [
+      0.062,
+      0.812
+     ],
+     "pivot_y_m": 1.0
+    },
+    {
+     "asset": "wall_picture_l",
+     "template": "wall_picture_l_v1",
+     "kind": "wall",
+     "pos_vox": [
+      5,
+      0
+     ],
+     "footprint_vox": [
+      12,
+      1
+     ],
+     "yaw_deg": 270,
+     "y_vox": 10,
+     "parent": -1,
+     "pivot_m": [
+      1.375,
+      0.062
+     ],
+     "pivot_y_m": 1.25
+    },
+    {
+     "asset": "radiator_panel",
+     "template": "radiator_panel_v2",
+     "kind": "wall",
+     "pos_vox": [
+      43,
+      39
+     ],
+     "footprint_vox": [
+      8,
+      1
+     ],
+     "yaw_deg": 90,
+     "y_vox": 2,
+     "parent": -1,
+     "pivot_m": [
+      5.875,
+      4.938
+     ],
+     "pivot_y_m": 0.25
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v1",
+     "kind": "ceiling",
+     "pos_vox": [
+      12,
+      18
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 25,
+     "parent": -1,
+     "pivot_m": [
+      1.812,
+      2.562
+     ],
+     "pivot_y_m": 3.125
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v1",
+     "kind": "ceiling",
+     "pos_vox": [
+      40,
+      18
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 25,
+     "parent": -1,
+     "pivot_m": [
+      5.312,
+      2.562
+     ],
+     "pivot_y_m": 3.125
+    },
+    {
+     "asset": "smoke_detector",
+     "template": "smoke_detector_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      28,
+      20
+     ],
+     "footprint_vox": [
+      1,
+      1
+     ],
+     "yaw_deg": 0,
+     "y_vox": 25,
+     "parent": -1,
+     "pivot_m": [
+      3.562,
+      2.562
+     ],
+     "pivot_y_m": 3.125
+    }
+   ],
+   "stats": {
+    "items": 18,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 100.0,
+     "doors_connected": true,
+     "n_items": 18
+    }
+   }
+  },
+  {
+   "name": "lobby",
+   "room_type": "lobby",
+   "size_m": [
+    8.0,
+    7.0
+   ],
+   "size_vox": [
+    64,
+    56
+   ],
+   "clear_vox": 30,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 24,
+     "width_vox": 8
+    },
+    {
+     "side": "E",
+     "offset_vox": 20,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      24,
+      56
+     ],
+     "yaw_deg": 90
+    },
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      64,
+      20
+     ],
+     "yaw_deg": 180
+    }
+   ],
+   "seed": 25,
+   "density": 1.0,
+   "items": [
+    {
+     "asset": "reception_desk",
+     "template": "reception_desk_v1",
+     "kind": "floor",
+     "pos_vox": [
+      58,
+      40
+     ],
+     "footprint_vox": [
+      6,
+      16
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      7.625,
+      6.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "lobby_couch_2",
+     "template": "lobby_couch_2_v0",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      0
+     ],
+     "footprint_vox": [
+      7,
+      12
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.438,
+      0.75
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "lobby_table",
+     "template": "lobby_table_v0",
+     "kind": "floor",
+     "pos_vox": [
+      13,
+      3
+     ],
+     "footprint_vox": [
+      6,
+      6
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.0,
+      0.75
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "lobby_armchair",
+     "template": "lobby_armchair_v1",
+     "kind": "floor",
+     "pos_vox": [
+      30,
+      24
+     ],
+     "footprint_vox": [
+      6,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.125,
+      3.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "lobby_armchair",
+     "template": "lobby_armchair_v2",
+     "kind": "floor",
+     "pos_vox": [
+      23,
+      27
+     ],
+     "footprint_vox": [
+      6,
+      6
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.25,
+      3.75
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "vending_machine",
+     "template": "vending_machine_v2",
+     "kind": "floor",
+     "pos_vox": [
+      58,
+      0
+     ],
+     "footprint_vox": [
+      6,
+      7
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      7.625,
+      0.438
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "water_cooler",
+     "template": "water_cooler_v2",
+     "kind": "floor",
+     "pos_vox": [
+      45,
+      0
+     ],
+     "footprint_vox": [
+      3,
+      3
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      5.812,
+      0.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "elevator_bench",
+     "template": "elevator_bench_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      46
+     ],
+     "footprint_vox": [
+      3,
+      10
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.188,
+      6.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "fire_extinguisher",
+     "template": "fire_extinguisher_v1",
+     "kind": "floor",
+     "pos_vox": [
+      18,
+      0
+     ],
+     "footprint_vox": [
+      2,
+      2
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.375,
+      0.125
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bin_office",
+     "template": "bin_office_v1",
+     "kind": "floor",
+     "pos_vox": [
+      44,
+      53
+     ],
+     "footprint_vox": [
+      3,
+      3
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      5.688,
+      6.812
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "wall_picture_s",
+     "template": "wall_picture_s_v2",
+     "kind": "wall",
+     "pos_vox": [
+      23,
+      0
+     ],
+     "footprint_vox": [
+      4,
+      1
+     ],
+     "yaw_deg": 270,
+     "y_vox": 11,
+     "parent": -1,
+     "pivot_m": [
+      3.125,
+      0.062
+     ],
+     "pivot_y_m": 1.375
+    },
+    {
+     "asset": "wall_clock",
+     "template": "wall_clock_v2",
+     "kind": "wall",
+     "pos_vox": [
+      0,
+      50
+     ],
+     "footprint_vox": [
+      1,
+      4
+     ],
+     "yaw_deg": 0,
+     "y_vox": 15,
+     "parent": -1,
+     "pivot_m": [
+      0.062,
+      6.5
+     ],
+     "pivot_y_m": 1.875
+    },
+    {
+     "asset": "radiator_panel",
+     "template": "radiator_panel_v2",
+     "kind": "wall",
+     "pos_vox": [
+      63,
+      32
+     ],
+     "footprint_vox": [
+      1,
+      8
+     ],
+     "yaw_deg": 180,
+     "y_vox": 2,
+     "parent": -1,
+     "pivot_m": [
+      7.938,
+      4.5
+     ],
+     "pivot_y_m": 0.25
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      14,
+      12
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 29,
+     "parent": -1,
+     "pivot_m": [
+      2.062,
+      1.812
+     ],
+     "pivot_y_m": 3.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v1",
+     "kind": "ceiling",
+     "pos_vox": [
+      14,
+      40
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 29,
+     "parent": -1,
+     "pivot_m": [
+      2.062,
+      5.312
+     ],
+     "pivot_y_m": 3.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      46,
+      12
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 29,
+     "parent": -1,
+     "pivot_m": [
+      6.062,
+      1.812
+     ],
+     "pivot_y_m": 3.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v1",
+     "kind": "ceiling",
+     "pos_vox": [
+      46,
+      40
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 29,
+     "parent": -1,
+     "pivot_m": [
+      6.062,
+      5.312
+     ],
+     "pivot_y_m": 3.625
+    }
+   ],
+   "stats": {
+    "items": 17,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 100.0,
+     "doors_connected": true,
+     "n_items": 17
+    }
+   }
+  },
+  {
+   "name": "server_room",
+   "room_type": "server_room",
+   "size_m": [
+    4.5,
+    4.0
+   ],
+   "size_vox": [
+    36,
+    32
+   ],
+   "clear_vox": 26,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 6,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      6,
+      32
+     ],
+     "yaw_deg": 90
+    }
+   ],
+   "seed": 26,
+   "density": 1.0,
+   "items": [
+    {
+     "asset": "server_rack",
+     "template": "server_rack_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      0
+     ],
+     "footprint_vox": [
+      5,
+      8
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.312,
+      0.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "server_rack",
+     "template": "server_rack_v1",
+     "kind": "floor",
+     "pos_vox": [
+      5,
+      0
+     ],
+     "footprint_vox": [
+      5,
+      8
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.938,
+      0.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "server_rack",
+     "template": "server_rack_v0",
+     "kind": "floor",
+     "pos_vox": [
+      10,
+      0
+     ],
+     "footprint_vox": [
+      5,
+      8
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.562,
+      0.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "server_rack",
+     "template": "server_rack_v0",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      24
+     ],
+     "footprint_vox": [
+      5,
+      8
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.312,
+      3.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "server_rack",
+     "template": "server_rack_v0",
+     "kind": "floor",
+     "pos_vox": [
+      14,
+      24
+     ],
+     "footprint_vox": [
+      5,
+      8
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.062,
+      3.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "server_rack",
+     "template": "server_rack_v2",
+     "kind": "floor",
+     "pos_vox": [
+      19,
+      24
+     ],
+     "footprint_vox": [
+      5,
+      8
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.688,
+      3.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "ac_split_unit",
+     "template": "ac_split_unit_v2",
+     "kind": "wall",
+     "pos_vox": [
+      0,
+      16
+     ],
+     "footprint_vox": [
+      2,
+      7
+     ],
+     "yaw_deg": 0,
+     "y_vox": 17,
+     "parent": -1,
+     "pivot_m": [
+      0.125,
+      2.438
+     ],
+     "pivot_y_m": 2.125
+    },
+    {
+     "asset": "fire_extinguisher",
+     "template": "fire_extinguisher_v0",
+     "kind": "floor",
+     "pos_vox": [
+      34,
+      30
+     ],
+     "footprint_vox": [
+      2,
+      2
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.375,
+      3.875
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "ceiling_light_tube",
+     "template": "ceiling_light_tube_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      17,
+      11
+     ],
+     "footprint_vox": [
+      2,
+      10
+     ],
+     "yaw_deg": 0,
+     "y_vox": 25,
+     "parent": -1,
+     "pivot_m": [
+      2.25,
+      2.0
+     ],
+     "pivot_y_m": 3.125
+    }
+   ],
+   "stats": {
+    "items": 9,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 100.0,
+     "doors_connected": true,
+     "n_items": 9
+    }
+   }
+  },
+  {
+   "name": "break_room",
+   "room_type": "break_room",
+   "size_m": [
+    4.0,
+    4.0
+   ],
+   "size_vox": [
+    32,
+    32
+   ],
+   "clear_vox": 26,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 6,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      6,
+      32
+     ],
+     "yaw_deg": 90
+    }
+   ],
+   "seed": 27,
+   "density": 1.0,
+   "items": [
+    {
+     "asset": "counter_base_90",
+     "template": "counter_base_90_v2",
+     "kind": "floor",
+     "pos_vox": [
+      25,
+      0
+     ],
+     "footprint_vox": [
+      7,
+      5
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.562,
+      0.312
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "cabinet_wall_60",
+     "template": "cabinet_wall_60_v1",
+     "kind": "wall",
+     "pos_vox": [
+      26,
+      0
+     ],
+     "footprint_vox": [
+      5,
+      3
+     ],
+     "yaw_deg": 270,
+     "y_vox": 11,
+     "parent": -1,
+     "pivot_m": [
+      3.562,
+      0.188
+     ],
+     "pivot_y_m": 1.375
+    },
+    {
+     "asset": "coffee_machine",
+     "template": "coffee_machine_v2",
+     "kind": "stack",
+     "pos_vox": [
+      26,
+      0
+     ],
+     "footprint_vox": [
+      4,
+      3
+     ],
+     "yaw_deg": 0,
+     "y_vox": 7,
+     "parent": 0,
+     "pivot_m": [
+      3.5,
+      0.188
+     ],
+     "pivot_y_m": 0.875
+    },
+    {
+     "asset": "fridge_small",
+     "template": "fridge_small_v1",
+     "kind": "floor",
+     "pos_vox": [
+      28,
+      28
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.75,
+      3.75
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "kitchen_table",
+     "template": "kitchen_table_v0",
+     "kind": "floor",
+     "pos_vox": [
+      20,
+      17
+     ],
+     "footprint_vox": [
+      5,
+      8
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.812,
+      2.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "dining_chair",
+     "template": "dining_chair_v0",
+     "kind": "floor",
+     "pos_vox": [
+      16,
+      19
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.25,
+      2.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "office_chair_basic",
+     "template": "office_chair_basic_v2",
+     "kind": "floor",
+     "pos_vox": [
+      20,
+      13
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.75,
+      1.875
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "dining_chair",
+     "template": "dining_chair_v0",
+     "kind": "floor",
+     "pos_vox": [
+      20,
+      25
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.75,
+      3.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "water_cooler",
+     "template": "water_cooler_v0",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      0
+     ],
+     "footprint_vox": [
+      3,
+      3
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.188,
+      0.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "wall_picture_s",
+     "template": "wall_picture_s_v1",
+     "kind": "wall",
+     "pos_vox": [
+      17,
+      0
+     ],
+     "footprint_vox": [
+      4,
+      1
+     ],
+     "yaw_deg": 270,
+     "y_vox": 11,
+     "parent": -1,
+     "pivot_m": [
+      2.375,
+      0.062
+     ],
+     "pivot_y_m": 1.375
+    },
+    {
+     "asset": "wall_clock",
+     "template": "wall_clock_v1",
+     "kind": "wall",
+     "pos_vox": [
+      31,
+      27
+     ],
+     "footprint_vox": [
+      1,
+      4
+     ],
+     "yaw_deg": 180,
+     "y_vox": 15,
+     "parent": -1,
+     "pivot_m": [
+      3.938,
+      3.625
+     ],
+     "pivot_y_m": 1.875
+    },
+    {
+     "asset": "radiator_panel",
+     "template": "radiator_panel_v0",
+     "kind": "wall",
+     "pos_vox": [
+      0,
+      23
+     ],
+     "footprint_vox": [
+      1,
+      8
+     ],
+     "yaw_deg": 0,
+     "y_vox": 2,
+     "parent": -1,
+     "pivot_m": [
+      0.062,
+      3.375
+     ],
+     "pivot_y_m": 0.25
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v1",
+     "kind": "ceiling",
+     "pos_vox": [
+      14,
+      14
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 25,
+     "parent": -1,
+     "pivot_m": [
+      2.062,
+      2.062
+     ],
+     "pivot_y_m": 3.125
+    }
+   ],
+   "stats": {
+    "items": 13,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 100.0,
+     "doors_connected": true,
+     "n_items": 13
+    }
+   }
+  },
+  {
+   "name": "storage_room",
+   "room_type": "storage",
+   "size_m": [
+    4.0,
+    3.5
+   ],
+   "size_vox": [
+    32,
+    28
+   ],
+   "clear_vox": 26,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 6,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      6,
+      28
+     ],
+     "yaw_deg": 90
+    }
+   ],
+   "seed": 28,
+   "density": 0.8,
+   "items": [
+    {
+     "asset": "shelf_steel_unit",
+     "template": "shelf_steel_unit_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      0
+     ],
+     "footprint_vox": [
+      10,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.625,
+      0.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_steel_unit",
+     "template": "shelf_steel_unit_v2",
+     "kind": "floor",
+     "pos_vox": [
+      10,
+      0
+     ],
+     "footprint_vox": [
+      10,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.875,
+      0.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_steel_unit",
+     "template": "shelf_steel_unit_v0",
+     "kind": "floor",
+     "pos_vox": [
+      20,
+      0
+     ],
+     "footprint_vox": [
+      10,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.125,
+      0.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_steel_unit",
+     "template": "shelf_steel_unit_v0",
+     "kind": "floor",
+     "pos_vox": [
+      14,
+      24
+     ],
+     "footprint_vox": [
+      10,
+      4
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.375,
+      3.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_steel_unit",
+     "template": "shelf_steel_unit_v0",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      10
+     ],
+     "footprint_vox": [
+      4,
+      10
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.25,
+      1.875
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "parts_bin_shelf",
+     "template": "parts_bin_shelf_v0",
+     "kind": "floor",
+     "pos_vox": [
+      29,
+      10
+     ],
+     "footprint_vox": [
+      3,
+      10
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.812,
+      1.875
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "crate_wood_s",
+     "template": "crate_wood_s_v1",
+     "kind": "floor",
+     "pos_vox": [
+      14,
+      14
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.0,
+      2.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "box_small",
+     "template": "box_small_v1",
+     "kind": "floor",
+     "pos_vox": [
+      11,
+      14
+     ],
+     "footprint_vox": [
+      3,
+      3
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.562,
+      1.938
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "crate_wood_s",
+     "template": "crate_wood_s_v0",
+     "kind": "floor",
+     "pos_vox": [
+      11,
+      10
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.625,
+      1.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "crate_wood_s",
+     "template": "crate_wood_s_v2",
+     "kind": "floor",
+     "pos_vox": [
+      24,
+      22
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.25,
+      3.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "ceiling_light_tube",
+     "template": "ceiling_light_tube_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      15,
+      9
+     ],
+     "footprint_vox": [
+      2,
+      10
+     ],
+     "yaw_deg": 0,
+     "y_vox": 25,
+     "parent": -1,
+     "pivot_m": [
+      2.0,
+      1.75
+     ],
+     "pivot_y_m": 3.125
+    }
+   ],
+   "stats": {
+    "items": 11,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 100.0,
+     "doors_connected": true,
+     "n_items": 11
+    }
+   }
+  },
+  {
+   "name": "shop_aisle_grocery",
+   "room_type": "shop_floor",
+   "size_m": [
+    12.0,
+    9.0
+   ],
+   "size_vox": [
+    96,
+    72
+   ],
+   "clear_vox": 22,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 40,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      40,
+      72
+     ],
+     "yaw_deg": 90
+    }
+   ],
+   "seed": 31,
+   "density": 0.9,
+   "items": [
+    {
+     "asset": "counter_cashier",
+     "template": "counter_cashier_v1",
+     "kind": "floor",
+     "pos_vox": [
+      52,
+      66
+     ],
+     "footprint_vox": [
+      12,
+      6
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      7.25,
+      8.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shopping_basket",
+     "template": "shopping_basket_v0",
+     "kind": "stack",
+     "pos_vox": [
+      54,
+      66
+     ],
+     "footprint_vox": [
+      2,
+      4
+     ],
+     "yaw_deg": 180,
+     "y_vox": 8,
+     "parent": 0,
+     "pivot_m": [
+      6.875,
+      8.5
+     ],
+     "pivot_y_m": 1.0
+    },
+    {
+     "asset": "shelf_wall_full",
+     "template": "shelf_wall_full_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      3
+     ],
+     "footprint_vox": [
+      3,
+      16
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.188,
+      1.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_wall_half",
+     "template": "shelf_wall_half_v1",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      19
+     ],
+     "footprint_vox": [
+      3,
+      16
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.188,
+      3.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_wall_full",
+     "template": "shelf_wall_full_v1",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      35
+     ],
+     "footprint_vox": [
+      3,
+      16
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.188,
+      5.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_wall_half",
+     "template": "shelf_wall_half_v0",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      51
+     ],
+     "footprint_vox": [
+      3,
+      16
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.188,
+      7.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_wall_full",
+     "template": "shelf_wall_full_v1",
+     "kind": "floor",
+     "pos_vox": [
+      3,
+      0
+     ],
+     "footprint_vox": [
+      16,
+      3
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.375,
+      0.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_wall_full",
+     "template": "shelf_wall_full_v1",
+     "kind": "floor",
+     "pos_vox": [
+      19,
+      0
+     ],
+     "footprint_vox": [
+      16,
+      3
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.375,
+      0.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_wall_half",
+     "template": "shelf_wall_half_v1",
+     "kind": "floor",
+     "pos_vox": [
+      35,
+      0
+     ],
+     "footprint_vox": [
+      16,
+      3
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      5.375,
+      0.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_wall_full",
+     "template": "shelf_wall_full_v2",
+     "kind": "floor",
+     "pos_vox": [
+      51,
+      0
+     ],
+     "footprint_vox": [
+      16,
+      3
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      7.375,
+      0.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_wall_half",
+     "template": "shelf_wall_half_v1",
+     "kind": "floor",
+     "pos_vox": [
+      67,
+      0
+     ],
+     "footprint_vox": [
+      16,
+      3
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      9.375,
+      0.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_wall_half",
+     "template": "shelf_wall_half_v2",
+     "kind": "floor",
+     "pos_vox": [
+      93,
+      3
+     ],
+     "footprint_vox": [
+      3,
+      16
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      11.812,
+      1.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_wall_half",
+     "template": "shelf_wall_half_v1",
+     "kind": "floor",
+     "pos_vox": [
+      93,
+      19
+     ],
+     "footprint_vox": [
+      3,
+      16
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      11.812,
+      3.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_wall_half",
+     "template": "shelf_wall_half_v2",
+     "kind": "floor",
+     "pos_vox": [
+      93,
+      35
+     ],
+     "footprint_vox": [
+      3,
+      16
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      11.812,
+      5.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_wall_full",
+     "template": "shelf_wall_full_v1",
+     "kind": "floor",
+     "pos_vox": [
+      93,
+      51
+     ],
+     "footprint_vox": [
+      3,
+      16
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      11.812,
+      7.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "fridge_display",
+     "template": "fridge_display_v0",
+     "kind": "floor",
+     "pos_vox": [
+      11,
+      66
+     ],
+     "footprint_vox": [
+      8,
+      6
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.875,
+      8.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "fridge_display",
+     "template": "fridge_display_v1",
+     "kind": "floor",
+     "pos_vox": [
+      19,
+      66
+     ],
+     "footprint_vox": [
+      8,
+      6
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.875,
+      8.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "fridge_display",
+     "template": "fridge_display_v1",
+     "kind": "floor",
+     "pos_vox": [
+      27,
+      66
+     ],
+     "footprint_vox": [
+      8,
+      6
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.875,
+      8.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_gondola_half",
+     "template": "shelf_gondola_half_v0",
+     "kind": "floor",
+     "pos_vox": [
+      13,
+      13
+     ],
+     "footprint_vox": [
+      16,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.625,
+      2.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_gondola_full",
+     "template": "shelf_gondola_full_v1",
+     "kind": "floor",
+     "pos_vox": [
+      30,
+      13
+     ],
+     "footprint_vox": [
+      16,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.75,
+      2.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_gondola_full",
+     "template": "shelf_gondola_full_v0",
+     "kind": "floor",
+     "pos_vox": [
+      47,
+      13
+     ],
+     "footprint_vox": [
+      16,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      6.875,
+      2.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_gondola_full",
+     "template": "shelf_gondola_full_v2",
+     "kind": "floor",
+     "pos_vox": [
+      64,
+      13
+     ],
+     "footprint_vox": [
+      16,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      9.0,
+      2.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_gondola_half",
+     "template": "shelf_gondola_half_v1",
+     "kind": "floor",
+     "pos_vox": [
+      13,
+      29
+     ],
+     "footprint_vox": [
+      16,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.625,
+      4.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_gondola_half",
+     "template": "shelf_gondola_half_v0",
+     "kind": "floor",
+     "pos_vox": [
+      30,
+      29
+     ],
+     "footprint_vox": [
+      16,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.75,
+      4.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_gondola_half",
+     "template": "shelf_gondola_half_v1",
+     "kind": "floor",
+     "pos_vox": [
+      47,
+      29
+     ],
+     "footprint_vox": [
+      16,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      6.875,
+      4.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_gondola_full",
+     "template": "shelf_gondola_full_v1",
+     "kind": "floor",
+     "pos_vox": [
+      64,
+      29
+     ],
+     "footprint_vox": [
+      16,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      9.0,
+      4.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_gondola_half",
+     "template": "shelf_gondola_half_v2",
+     "kind": "floor",
+     "pos_vox": [
+      13,
+      45
+     ],
+     "footprint_vox": [
+      16,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.625,
+      6.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_gondola_full",
+     "template": "shelf_gondola_full_v2",
+     "kind": "floor",
+     "pos_vox": [
+      30,
+      45
+     ],
+     "footprint_vox": [
+      16,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.75,
+      6.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_gondola_full",
+     "template": "shelf_gondola_full_v1",
+     "kind": "floor",
+     "pos_vox": [
+      47,
+      45
+     ],
+     "footprint_vox": [
+      16,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      6.875,
+      6.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_gondola_half",
+     "template": "shelf_gondola_half_v0",
+     "kind": "floor",
+     "pos_vox": [
+      64,
+      45
+     ],
+     "footprint_vox": [
+      16,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      9.0,
+      6.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "freezer_chest",
+     "template": "freezer_chest_v0",
+     "kind": "floor",
+     "pos_vox": [
+      70,
+      66
+     ],
+     "footprint_vox": [
+      12,
+      6
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      9.5,
+      8.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shopping_cart",
+     "template": "shopping_cart_v0",
+     "kind": "floor",
+     "pos_vox": [
+      80,
+      33
+     ],
+     "footprint_vox": [
+      4,
+      7
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      10.25,
+      4.562
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shopping_basket",
+     "template": "shopping_basket_v2",
+     "kind": "floor",
+     "pos_vox": [
+      57,
+      24
+     ],
+     "footprint_vox": [
+      4,
+      2
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      7.375,
+      3.125
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "fire_extinguisher",
+     "template": "fire_extinguisher_v0",
+     "kind": "floor",
+     "pos_vox": [
+      94,
+      70
+     ],
+     "footprint_vox": [
+      2,
+      2
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      11.875,
+      8.875
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "wall_picture_s",
+     "template": "wall_picture_s_v1",
+     "kind": "wall",
+     "pos_vox": [
+      77,
+      71
+     ],
+     "footprint_vox": [
+      4,
+      1
+     ],
+     "yaw_deg": 90,
+     "y_vox": 11,
+     "parent": -1,
+     "pivot_m": [
+      9.875,
+      8.938
+     ],
+     "pivot_y_m": 1.375
+    },
+    {
+     "asset": "wall_clock",
+     "template": "wall_clock_v1",
+     "kind": "wall",
+     "pos_vox": [
+      62,
+      71
+     ],
+     "footprint_vox": [
+      4,
+      1
+     ],
+     "yaw_deg": 90,
+     "y_vox": 15,
+     "parent": -1,
+     "pivot_m": [
+      8.0,
+      8.938
+     ],
+     "pivot_y_m": 1.875
+    },
+    {
+     "asset": "radiator_panel",
+     "template": "radiator_panel_v2",
+     "kind": "wall",
+     "pos_vox": [
+      87,
+      0
+     ],
+     "footprint_vox": [
+      8,
+      1
+     ],
+     "yaw_deg": 270,
+     "y_vox": 2,
+     "parent": -1,
+     "pivot_m": [
+      11.375,
+      0.062
+     ],
+     "pivot_y_m": 0.25
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      10,
+      10
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 21,
+     "parent": -1,
+     "pivot_m": [
+      1.562,
+      1.562
+     ],
+     "pivot_y_m": 2.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      10,
+      34
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 21,
+     "parent": -1,
+     "pivot_m": [
+      1.562,
+      4.562
+     ],
+     "pivot_y_m": 2.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      10,
+      58
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 21,
+     "parent": -1,
+     "pivot_m": [
+      1.562,
+      7.562
+     ],
+     "pivot_y_m": 2.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      34,
+      10
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 21,
+     "parent": -1,
+     "pivot_m": [
+      4.562,
+      1.562
+     ],
+     "pivot_y_m": 2.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      34,
+      34
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 21,
+     "parent": -1,
+     "pivot_m": [
+      4.562,
+      4.562
+     ],
+     "pivot_y_m": 2.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      34,
+      58
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 21,
+     "parent": -1,
+     "pivot_m": [
+      4.562,
+      7.562
+     ],
+     "pivot_y_m": 2.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      58,
+      10
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 21,
+     "parent": -1,
+     "pivot_m": [
+      7.562,
+      1.562
+     ],
+     "pivot_y_m": 2.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      58,
+      34
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 21,
+     "parent": -1,
+     "pivot_m": [
+      7.562,
+      4.562
+     ],
+     "pivot_y_m": 2.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v1",
+     "kind": "ceiling",
+     "pos_vox": [
+      58,
+      58
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 21,
+     "parent": -1,
+     "pivot_m": [
+      7.562,
+      7.562
+     ],
+     "pivot_y_m": 2.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      82,
+      10
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 21,
+     "parent": -1,
+     "pivot_m": [
+      10.562,
+      1.562
+     ],
+     "pivot_y_m": 2.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      82,
+      34
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 21,
+     "parent": -1,
+     "pivot_m": [
+      10.562,
+      4.562
+     ],
+     "pivot_y_m": 2.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      82,
+      58
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 21,
+     "parent": -1,
+     "pivot_m": [
+      10.562,
+      7.562
+     ],
+     "pivot_y_m": 2.625
+    }
+   ],
+   "stats": {
+    "items": 49,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 100.0,
+     "doors_connected": true,
+     "n_items": 49
+    }
+   }
+  },
+  {
+   "name": "shop_aisle_clothes",
+   "room_type": "shop_floor",
+   "size_m": [
+    10.0,
+    8.0
+   ],
+   "size_vox": [
+    80,
+    64
+   ],
+   "clear_vox": 22,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 30,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      30,
+      64
+     ],
+     "yaw_deg": 90
+    }
+   ],
+   "seed": 33,
+   "density": 0.9,
+   "items": [
+    {
+     "asset": "counter_cashier",
+     "template": "counter_cashier_v0",
+     "kind": "floor",
+     "pos_vox": [
+      38,
+      58
+     ],
+     "footprint_vox": [
+      12,
+      6
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      5.5,
+      7.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shopping_basket",
+     "template": "shopping_basket_v2",
+     "kind": "stack",
+     "pos_vox": [
+      40,
+      62
+     ],
+     "footprint_vox": [
+      4,
+      2
+     ],
+     "yaw_deg": 270,
+     "y_vox": 8,
+     "parent": 0,
+     "pivot_m": [
+      5.25,
+      7.875
+     ],
+     "pivot_y_m": 1.0
+    },
+    {
+     "asset": "clothing_rack_straight",
+     "template": "clothing_rack_straight_v0",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      3
+     ],
+     "footprint_vox": [
+      4,
+      10
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.25,
+      1.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shoe_shelf",
+     "template": "shoe_shelf_v0",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      13
+     ],
+     "footprint_vox": [
+      3,
+      10
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.188,
+      2.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "clothing_rack_straight",
+     "template": "clothing_rack_straight_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      23
+     ],
+     "footprint_vox": [
+      4,
+      10
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.25,
+      3.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shoe_shelf",
+     "template": "shoe_shelf_v1",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      33
+     ],
+     "footprint_vox": [
+      3,
+      10
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.188,
+      4.75
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_wall_half",
+     "template": "shelf_wall_half_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      43
+     ],
+     "footprint_vox": [
+      3,
+      16
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.188,
+      6.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_wall_half",
+     "template": "shelf_wall_half_v2",
+     "kind": "floor",
+     "pos_vox": [
+      5,
+      0
+     ],
+     "footprint_vox": [
+      16,
+      3
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.625,
+      0.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "clothing_rack_straight",
+     "template": "clothing_rack_straight_v1",
+     "kind": "floor",
+     "pos_vox": [
+      21,
+      0
+     ],
+     "footprint_vox": [
+      10,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.25,
+      0.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shoe_shelf",
+     "template": "shoe_shelf_v2",
+     "kind": "floor",
+     "pos_vox": [
+      31,
+      0
+     ],
+     "footprint_vox": [
+      10,
+      3
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.5,
+      0.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shoe_shelf",
+     "template": "shoe_shelf_v2",
+     "kind": "floor",
+     "pos_vox": [
+      41,
+      0
+     ],
+     "footprint_vox": [
+      10,
+      3
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      5.75,
+      0.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_wall_half",
+     "template": "shelf_wall_half_v1",
+     "kind": "floor",
+     "pos_vox": [
+      51,
+      0
+     ],
+     "footprint_vox": [
+      16,
+      3
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      7.375,
+      0.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shoe_shelf",
+     "template": "shoe_shelf_v0",
+     "kind": "floor",
+     "pos_vox": [
+      67,
+      0
+     ],
+     "footprint_vox": [
+      10,
+      3
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      9.0,
+      0.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shoe_shelf",
+     "template": "shoe_shelf_v1",
+     "kind": "floor",
+     "pos_vox": [
+      77,
+      3
+     ],
+     "footprint_vox": [
+      3,
+      10
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      9.812,
+      1.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_wall_half",
+     "template": "shelf_wall_half_v1",
+     "kind": "floor",
+     "pos_vox": [
+      77,
+      13
+     ],
+     "footprint_vox": [
+      3,
+      16
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      9.812,
+      2.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shoe_shelf",
+     "template": "shoe_shelf_v2",
+     "kind": "floor",
+     "pos_vox": [
+      77,
+      29
+     ],
+     "footprint_vox": [
+      3,
+      10
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      9.812,
+      4.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_wall_half",
+     "template": "shelf_wall_half_v1",
+     "kind": "floor",
+     "pos_vox": [
+      77,
+      39
+     ],
+     "footprint_vox": [
+      3,
+      16
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      9.812,
+      5.875
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "fridge_display",
+     "template": "fridge_display_v1",
+     "kind": "floor",
+     "pos_vox": [
+      11,
+      58
+     ],
+     "footprint_vox": [
+      8,
+      6
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.875,
+      7.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "fridge_display",
+     "template": "fridge_display_v1",
+     "kind": "floor",
+     "pos_vox": [
+      19,
+      58
+     ],
+     "footprint_vox": [
+      8,
+      6
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.875,
+      7.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "fridge_display",
+     "template": "fridge_display_v1",
+     "kind": "floor",
+     "pos_vox": [
+      50,
+      58
+     ],
+     "footprint_vox": [
+      8,
+      6
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      6.75,
+      7.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "clothes_table",
+     "template": "clothes_table_v1",
+     "kind": "floor",
+     "pos_vox": [
+      13,
+      13
+     ],
+     "footprint_vox": [
+      10,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.25,
+      2.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "clothing_rack_round",
+     "template": "clothing_rack_round_v0",
+     "kind": "floor",
+     "pos_vox": [
+      31,
+      13
+     ],
+     "footprint_vox": [
+      8,
+      8
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.375,
+      2.125
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "display_table_goods",
+     "template": "display_table_goods_v1",
+     "kind": "floor",
+     "pos_vox": [
+      48,
+      13
+     ],
+     "footprint_vox": [
+      8,
+      8
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      6.5,
+      2.125
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "clothes_table",
+     "template": "clothes_table_v2",
+     "kind": "floor",
+     "pos_vox": [
+      14,
+      29
+     ],
+     "footprint_vox": [
+      10,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.375,
+      4.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "clothing_rack_round",
+     "template": "clothing_rack_round_v1",
+     "kind": "floor",
+     "pos_vox": [
+      31,
+      29
+     ],
+     "footprint_vox": [
+      8,
+      8
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.375,
+      4.125
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "clothes_table",
+     "template": "clothes_table_v0",
+     "kind": "floor",
+     "pos_vox": [
+      50,
+      29
+     ],
+     "footprint_vox": [
+      10,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      6.875,
+      4.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "mannequin",
+     "template": "mannequin_v1",
+     "kind": "floor",
+     "pos_vox": [
+      41,
+      17
+     ],
+     "footprint_vox": [
+      4,
+      3
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      5.375,
+      2.312
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "mannequin",
+     "template": "mannequin_v2",
+     "kind": "floor",
+     "pos_vox": [
+      20,
+      41
+     ],
+     "footprint_vox": [
+      3,
+      4
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.688,
+      5.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "mannequin",
+     "template": "mannequin_v0",
+     "kind": "floor",
+     "pos_vox": [
+      27,
+      54
+     ],
+     "footprint_vox": [
+      3,
+      4
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.562,
+      7.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "freezer_chest",
+     "template": "freezer_chest_v2",
+     "kind": "floor",
+     "pos_vox": [
+      64,
+      58
+     ],
+     "footprint_vox": [
+      12,
+      6
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      8.75,
+      7.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shopping_basket",
+     "template": "shopping_basket_v1",
+     "kind": "floor",
+     "pos_vox": [
+      72,
+      26
+     ],
+     "footprint_vox": [
+      2,
+      4
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      9.125,
+      3.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shopping_cart",
+     "template": "shopping_cart_v1",
+     "kind": "floor",
+     "pos_vox": [
+      61,
+      34
+     ],
+     "footprint_vox": [
+      4,
+      7
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      7.875,
+      4.688
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "water_cooler",
+     "template": "water_cooler_v1",
+     "kind": "floor",
+     "pos_vox": [
+      77,
+      61
+     ],
+     "footprint_vox": [
+      3,
+      3
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      9.812,
+      7.812
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bin_office",
+     "template": "bin_office_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      61
+     ],
+     "footprint_vox": [
+      3,
+      3
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.188,
+      7.812
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "wall_picture_l",
+     "template": "wall_picture_l_v1",
+     "kind": "wall",
+     "pos_vox": [
+      68,
+      63
+     ],
+     "footprint_vox": [
+      12,
+      1
+     ],
+     "yaw_deg": 90,
+     "y_vox": 10,
+     "parent": -1,
+     "pivot_m": [
+      9.25,
+      7.938
+     ],
+     "pivot_y_m": 1.25
+    },
+    {
+     "asset": "wall_picture_m",
+     "template": "wall_picture_m_v1",
+     "kind": "wall",
+     "pos_vox": [
+      41,
+      0
+     ],
+     "footprint_vox": [
+      7,
+      1
+     ],
+     "yaw_deg": 270,
+     "y_vox": 11,
+     "parent": -1,
+     "pivot_m": [
+      5.562,
+      0.062
+     ],
+     "pivot_y_m": 1.375
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      11,
+      14
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 21,
+     "parent": -1,
+     "pivot_m": [
+      1.688,
+      2.062
+     ],
+     "pivot_y_m": 2.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v1",
+     "kind": "ceiling",
+     "pos_vox": [
+      11,
+      46
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 21,
+     "parent": -1,
+     "pivot_m": [
+      1.688,
+      6.062
+     ],
+     "pivot_y_m": 2.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      38,
+      14
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 21,
+     "parent": -1,
+     "pivot_m": [
+      5.062,
+      2.062
+     ],
+     "pivot_y_m": 2.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v1",
+     "kind": "ceiling",
+     "pos_vox": [
+      38,
+      46
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 21,
+     "parent": -1,
+     "pivot_m": [
+      5.062,
+      6.062
+     ],
+     "pivot_y_m": 2.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      64,
+      14
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 21,
+     "parent": -1,
+     "pivot_m": [
+      8.312,
+      2.062
+     ],
+     "pivot_y_m": 2.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v1",
+     "kind": "ceiling",
+     "pos_vox": [
+      64,
+      46
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 21,
+     "parent": -1,
+     "pivot_m": [
+      8.312,
+      6.062
+     ],
+     "pivot_y_m": 2.625
+    }
+   ],
+   "stats": {
+    "items": 42,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 100.0,
+     "doors_connected": true,
+     "n_items": 42
+    }
+   }
+  },
+  {
+   "name": "warehouse_rack_row",
+   "room_type": "warehouse_floor",
+   "size_m": [
+    20.0,
+    14.0
+   ],
+   "size_vox": [
+    160,
+    112
+   ],
+   "clear_vox": 60,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 60,
+     "width_vox": 8
+    },
+    {
+     "side": "E",
+     "offset_vox": 20,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      60,
+      112
+     ],
+     "yaw_deg": 90
+    },
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      160,
+      20
+     ],
+     "yaw_deg": 180
+    }
+   ],
+   "seed": 41,
+   "density": 0.35,
+   "items": [
+    {
+     "asset": "rack_bay_4",
+     "template": "rack_bay_4_v1",
+     "kind": "floor",
+     "pos_vox": [
+      16,
+      16
+     ],
+     "footprint_vox": [
+      22,
+      8
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.375,
+      2.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "rack_bay_4",
+     "template": "rack_bay_4_v1",
+     "kind": "floor",
+     "pos_vox": [
+      16,
+      24
+     ],
+     "footprint_vox": [
+      22,
+      8
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.375,
+      3.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "rack_bay_3",
+     "template": "rack_bay_3_v0",
+     "kind": "floor",
+     "pos_vox": [
+      38,
+      16
+     ],
+     "footprint_vox": [
+      22,
+      8
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      6.125,
+      2.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "rack_bay_3",
+     "template": "rack_bay_3_v0",
+     "kind": "floor",
+     "pos_vox": [
+      38,
+      24
+     ],
+     "footprint_vox": [
+      22,
+      8
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      6.125,
+      3.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "rack_bay_4",
+     "template": "rack_bay_4_v2",
+     "kind": "floor",
+     "pos_vox": [
+      60,
+      16
+     ],
+     "footprint_vox": [
+      22,
+      8
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      8.875,
+      2.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "rack_bay_4",
+     "template": "rack_bay_4_v2",
+     "kind": "floor",
+     "pos_vox": [
+      60,
+      24
+     ],
+     "footprint_vox": [
+      22,
+      8
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      8.875,
+      3.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "rack_bay_2",
+     "template": "rack_bay_2_v2",
+     "kind": "floor",
+     "pos_vox": [
+      82,
+      16
+     ],
+     "footprint_vox": [
+      22,
+      8
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      11.625,
+      2.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "rack_bay_2",
+     "template": "rack_bay_2_v2",
+     "kind": "floor",
+     "pos_vox": [
+      82,
+      24
+     ],
+     "footprint_vox": [
+      22,
+      8
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      11.625,
+      3.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "rack_bay_2",
+     "template": "rack_bay_2_v1",
+     "kind": "floor",
+     "pos_vox": [
+      104,
+      16
+     ],
+     "footprint_vox": [
+      22,
+      8
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      14.375,
+      2.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "rack_bay_2",
+     "template": "rack_bay_2_v1",
+     "kind": "floor",
+     "pos_vox": [
+      104,
+      24
+     ],
+     "footprint_vox": [
+      22,
+      8
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      14.375,
+      3.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "rack_bay_3",
+     "template": "rack_bay_3_v0",
+     "kind": "floor",
+     "pos_vox": [
+      16,
+      56
+     ],
+     "footprint_vox": [
+      22,
+      8
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.375,
+      7.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "rack_bay_3",
+     "template": "rack_bay_3_v0",
+     "kind": "floor",
+     "pos_vox": [
+      16,
+      64
+     ],
+     "footprint_vox": [
+      22,
+      8
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.375,
+      8.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "rack_bay_3",
+     "template": "rack_bay_3_v1",
+     "kind": "floor",
+     "pos_vox": [
+      38,
+      56
+     ],
+     "footprint_vox": [
+      22,
+      8
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      6.125,
+      7.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "rack_bay_3",
+     "template": "rack_bay_3_v1",
+     "kind": "floor",
+     "pos_vox": [
+      38,
+      64
+     ],
+     "footprint_vox": [
+      22,
+      8
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      6.125,
+      8.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "rack_bay_3",
+     "template": "rack_bay_3_v0",
+     "kind": "floor",
+     "pos_vox": [
+      60,
+      56
+     ],
+     "footprint_vox": [
+      22,
+      8
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      8.875,
+      7.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "rack_bay_3",
+     "template": "rack_bay_3_v0",
+     "kind": "floor",
+     "pos_vox": [
+      60,
+      64
+     ],
+     "footprint_vox": [
+      22,
+      8
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      8.875,
+      8.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "rack_bay_2",
+     "template": "rack_bay_2_v0",
+     "kind": "floor",
+     "pos_vox": [
+      82,
+      56
+     ],
+     "footprint_vox": [
+      22,
+      8
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      11.625,
+      7.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "rack_bay_2",
+     "template": "rack_bay_2_v0",
+     "kind": "floor",
+     "pos_vox": [
+      82,
+      64
+     ],
+     "footprint_vox": [
+      22,
+      8
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      11.625,
+      8.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "rack_bay_2",
+     "template": "rack_bay_2_v2",
+     "kind": "floor",
+     "pos_vox": [
+      104,
+      56
+     ],
+     "footprint_vox": [
+      22,
+      8
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      14.375,
+      7.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "rack_bay_2",
+     "template": "rack_bay_2_v2",
+     "kind": "floor",
+     "pos_vox": [
+      104,
+      64
+     ],
+     "footprint_vox": [
+      22,
+      8
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      14.375,
+      8.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "fuel_drum_pallet_4",
+     "template": "fuel_drum_pallet_4_v2",
+     "kind": "floor",
+     "pos_vox": [
+      135,
+      65
+     ],
+     "footprint_vox": [
+      10,
+      10
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      17.5,
+      8.75
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "barrel_steel",
+     "template": "barrel_steel_v2",
+     "kind": "floor",
+     "pos_vox": [
+      129,
+      24
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      16.438,
+      3.312
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "fuel_drum_pallet_4",
+     "template": "fuel_drum_pallet_4_v1",
+     "kind": "floor",
+     "pos_vox": [
+      132,
+      45
+     ],
+     "footprint_vox": [
+      10,
+      10
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      17.125,
+      6.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "pallet",
+     "template": "pallet_v1",
+     "kind": "floor",
+     "pos_vox": [
+      41,
+      84
+     ],
+     "footprint_vox": [
+      7,
+      10
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      5.562,
+      11.125
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "forklift",
+     "template": "forklift_v0",
+     "kind": "floor",
+     "pos_vox": [
+      108,
+      92
+     ],
+     "footprint_vox": [
+      20,
+      8
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      14.75,
+      12.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "pallet_jack",
+     "template": "pallet_jack_v1",
+     "kind": "floor",
+     "pos_vox": [
+      139,
+      30
+     ],
+     "footprint_vox": [
+      13,
+      4
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      18.188,
+      4.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "workbench",
+     "template": "workbench_v1",
+     "kind": "floor",
+     "pos_vox": [
+      154,
+      0
+     ],
+     "footprint_vox": [
+      6,
+      14
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      19.625,
+      0.875
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "tool_chest",
+     "template": "tool_chest_v0",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      106
+     ],
+     "footprint_vox": [
+      4,
+      6
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.25,
+      13.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "locker_bank_3",
+     "template": "locker_bank_3_v2",
+     "kind": "floor",
+     "pos_vox": [
+      151,
+      108
+     ],
+     "footprint_vox": [
+      9,
+      4
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      19.438,
+      13.75
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bin_wheelie",
+     "template": "bin_wheelie_v0",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      0
+     ],
+     "footprint_vox": [
+      6,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.375,
+      0.312
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "ceiling_light_highbay",
+     "template": "ceiling_light_highbay_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      23,
+      25
+     ],
+     "footprint_vox": [
+      6,
+      6
+     ],
+     "yaw_deg": 0,
+     "y_vox": 56,
+     "parent": -1,
+     "pivot_m": [
+      3.25,
+      3.5
+     ],
+     "pivot_y_m": 7.0
+    },
+    {
+     "asset": "ceiling_light_highbay",
+     "template": "ceiling_light_highbay_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      23,
+      81
+     ],
+     "footprint_vox": [
+      6,
+      6
+     ],
+     "yaw_deg": 0,
+     "y_vox": 56,
+     "parent": -1,
+     "pivot_m": [
+      3.25,
+      10.5
+     ],
+     "pivot_y_m": 7.0
+    },
+    {
+     "asset": "ceiling_light_highbay",
+     "template": "ceiling_light_highbay_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      77,
+      25
+     ],
+     "footprint_vox": [
+      6,
+      6
+     ],
+     "yaw_deg": 0,
+     "y_vox": 56,
+     "parent": -1,
+     "pivot_m": [
+      10.0,
+      3.5
+     ],
+     "pivot_y_m": 7.0
+    },
+    {
+     "asset": "ceiling_light_highbay",
+     "template": "ceiling_light_highbay_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      77,
+      81
+     ],
+     "footprint_vox": [
+      6,
+      6
+     ],
+     "yaw_deg": 0,
+     "y_vox": 56,
+     "parent": -1,
+     "pivot_m": [
+      10.0,
+      10.5
+     ],
+     "pivot_y_m": 7.0
+    },
+    {
+     "asset": "ceiling_light_highbay",
+     "template": "ceiling_light_highbay_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      130,
+      25
+     ],
+     "footprint_vox": [
+      6,
+      6
+     ],
+     "yaw_deg": 0,
+     "y_vox": 56,
+     "parent": -1,
+     "pivot_m": [
+      16.625,
+      3.5
+     ],
+     "pivot_y_m": 7.0
+    },
+    {
+     "asset": "ceiling_light_highbay",
+     "template": "ceiling_light_highbay_v1",
+     "kind": "ceiling",
+     "pos_vox": [
+      130,
+      81
+     ],
+     "footprint_vox": [
+      6,
+      6
+     ],
+     "yaw_deg": 0,
+     "y_vox": 56,
+     "parent": -1,
+     "pivot_m": [
+      16.625,
+      10.5
+     ],
+     "pivot_y_m": 7.0
+    }
+   ],
+   "stats": {
+    "items": 36,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 100.0,
+     "doors_connected": true,
+     "n_items": 36
+    }
+   }
+  },
+  {
+   "name": "hangar_workshop",
+   "room_type": "hangar_floor",
+   "size_m": [
+    24.0,
+    16.0
+   ],
+   "size_vox": [
+    192,
+    128
+   ],
+   "clear_vox": 80,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 80,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      80,
+      128
+     ],
+     "yaw_deg": 90
+    }
+   ],
+   "seed": 42,
+   "density": 0.5,
+   "items": [
+    {
+     "asset": "tool_chest",
+     "template": "tool_chest_v0",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      0
+     ],
+     "footprint_vox": [
+      6,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.375,
+      0.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "tool_chest",
+     "template": "tool_chest_v2",
+     "kind": "floor",
+     "pos_vox": [
+      8,
+      0
+     ],
+     "footprint_vox": [
+      6,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.375,
+      0.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "workbench",
+     "template": "workbench_v2",
+     "kind": "floor",
+     "pos_vox": [
+      16,
+      0
+     ],
+     "footprint_vox": [
+      14,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.875,
+      0.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "parts_bin_shelf",
+     "template": "parts_bin_shelf_v1",
+     "kind": "floor",
+     "pos_vox": [
+      8,
+      125
+     ],
+     "footprint_vox": [
+      10,
+      3
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.625,
+      15.812
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "workbench",
+     "template": "workbench_v0",
+     "kind": "floor",
+     "pos_vox": [
+      18,
+      122
+     ],
+     "footprint_vox": [
+      14,
+      6
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.125,
+      15.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "workbench",
+     "template": "workbench_v0",
+     "kind": "floor",
+     "pos_vox": [
+      32,
+      122
+     ],
+     "footprint_vox": [
+      14,
+      6
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.875,
+      15.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "parts_bin_shelf",
+     "template": "parts_bin_shelf_v1",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      10
+     ],
+     "footprint_vox": [
+      3,
+      10
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.188,
+      1.875
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "workbench",
+     "template": "workbench_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      21
+     ],
+     "footprint_vox": [
+      6,
+      14
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.375,
+      3.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "shelf_steel_unit",
+     "template": "shelf_steel_unit_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      36
+     ],
+     "footprint_vox": [
+      4,
+      10
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.25,
+      5.125
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "parts_bin_shelf",
+     "template": "parts_bin_shelf_v1",
+     "kind": "floor",
+     "pos_vox": [
+      189,
+      6
+     ],
+     "footprint_vox": [
+      3,
+      10
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      23.812,
+      1.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "parts_bin_shelf",
+     "template": "parts_bin_shelf_v1",
+     "kind": "floor",
+     "pos_vox": [
+      189,
+      16
+     ],
+     "footprint_vox": [
+      3,
+      10
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      23.812,
+      2.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "parts_bin_shelf",
+     "template": "parts_bin_shelf_v0",
+     "kind": "floor",
+     "pos_vox": [
+      189,
+      26
+     ],
+     "footprint_vox": [
+      3,
+      10
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      23.812,
+      3.875
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "tool_cart_aircraft",
+     "template": "tool_cart_aircraft_v0",
+     "kind": "floor",
+     "pos_vox": [
+      187,
+      121
+     ],
+     "footprint_vox": [
+      5,
+      7
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      23.688,
+      15.562
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "tow_bar",
+     "template": "tow_bar_v1",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      82
+     ],
+     "footprint_vox": [
+      2,
+      24
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.125,
+      11.75
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bin_wheelie",
+     "template": "bin_wheelie_v1",
+     "kind": "floor",
+     "pos_vox": [
+      186,
+      0
+     ],
+     "footprint_vox": [
+      6,
+      5
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      23.625,
+      0.312
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "pallet_load_2",
+     "template": "pallet_load_2_v1",
+     "kind": "floor",
+     "pos_vox": [
+      128,
+      0
+     ],
+     "footprint_vox": [
+      10,
+      7
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      16.625,
+      0.438
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "crate_wood_l",
+     "template": "crate_wood_l_v0",
+     "kind": "floor",
+     "pos_vox": [
+      167,
+      120
+     ],
+     "footprint_vox": [
+      10,
+      8
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      21.5,
+      15.5
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "ceiling_light_highbay",
+     "template": "ceiling_light_highbay_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      29,
+      29
+     ],
+     "footprint_vox": [
+      6,
+      6
+     ],
+     "yaw_deg": 0,
+     "y_vox": 76,
+     "parent": -1,
+     "pivot_m": [
+      4.0,
+      4.0
+     ],
+     "pivot_y_m": 9.5
+    },
+    {
+     "asset": "ceiling_light_highbay",
+     "template": "ceiling_light_highbay_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      29,
+      93
+     ],
+     "footprint_vox": [
+      6,
+      6
+     ],
+     "yaw_deg": 0,
+     "y_vox": 76,
+     "parent": -1,
+     "pivot_m": [
+      4.0,
+      12.0
+     ],
+     "pivot_y_m": 9.5
+    },
+    {
+     "asset": "ceiling_light_highbay",
+     "template": "ceiling_light_highbay_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      93,
+      29
+     ],
+     "footprint_vox": [
+      6,
+      6
+     ],
+     "yaw_deg": 0,
+     "y_vox": 76,
+     "parent": -1,
+     "pivot_m": [
+      12.0,
+      4.0
+     ],
+     "pivot_y_m": 9.5
+    },
+    {
+     "asset": "ceiling_light_highbay",
+     "template": "ceiling_light_highbay_v1",
+     "kind": "ceiling",
+     "pos_vox": [
+      93,
+      93
+     ],
+     "footprint_vox": [
+      6,
+      6
+     ],
+     "yaw_deg": 0,
+     "y_vox": 76,
+     "parent": -1,
+     "pivot_m": [
+      12.0,
+      12.0
+     ],
+     "pivot_y_m": 9.5
+    },
+    {
+     "asset": "ceiling_light_highbay",
+     "template": "ceiling_light_highbay_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      157,
+      29
+     ],
+     "footprint_vox": [
+      6,
+      6
+     ],
+     "yaw_deg": 0,
+     "y_vox": 76,
+     "parent": -1,
+     "pivot_m": [
+      20.0,
+      4.0
+     ],
+     "pivot_y_m": 9.5
+    },
+    {
+     "asset": "ceiling_light_highbay",
+     "template": "ceiling_light_highbay_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      157,
+      93
+     ],
+     "footprint_vox": [
+      6,
+      6
+     ],
+     "yaw_deg": 0,
+     "y_vox": 76,
+     "parent": -1,
+     "pivot_m": [
+      20.0,
+      12.0
+     ],
+     "pivot_y_m": 9.5
+    }
+   ],
+   "stats": {
+    "items": 23,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 100.0,
+     "doors_connected": true,
+     "n_items": 23
+    }
+   }
+  },
+  {
+   "name": "control_room",
+   "room_type": "control_room",
+   "size_m": [
+    8.0,
+    7.0
+   ],
+   "size_vox": [
+    64,
+    56
+   ],
+   "clear_vox": 30,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 10,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      10,
+      56
+     ],
+     "yaw_deg": 90
+    }
+   ],
+   "seed": 51,
+   "density": 0.8,
+   "items": [
+    {
+     "asset": "wall_display_big",
+     "template": "wall_display_big_v0",
+     "kind": "wall",
+     "pos_vox": [
+      15,
+      0
+     ],
+     "footprint_vox": [
+      20,
+      1
+     ],
+     "yaw_deg": 270,
+     "y_vox": 7,
+     "parent": -1,
+     "pivot_m": [
+      3.125,
+      0.062
+     ],
+     "pivot_y_m": 0.875
+    },
+    {
+     "asset": "wall_display_big",
+     "template": "wall_display_big_v0",
+     "kind": "wall",
+     "pos_vox": [
+      63,
+      25
+     ],
+     "footprint_vox": [
+      1,
+      20
+     ],
+     "yaw_deg": 180,
+     "y_vox": 7,
+     "parent": -1,
+     "pivot_m": [
+      7.938,
+      4.375
+     ],
+     "pivot_y_m": 0.875
+    },
+    {
+     "asset": "atc_console",
+     "template": "atc_console_v1",
+     "kind": "floor",
+     "pos_vox": [
+      6,
+      14
+     ],
+     "footprint_vox": [
+      19,
+      9
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.938,
+      2.312
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "ops_chair",
+     "template": "ops_chair_v2",
+     "kind": "floor",
+     "pos_vox": [
+      13,
+      23
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.938,
+      3.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "operator_desk_triple",
+     "template": "operator_desk_triple_v1",
+     "kind": "floor",
+     "pos_vox": [
+      38,
+      14
+     ],
+     "footprint_vox": [
+      16,
+      8
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      5.75,
+      2.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "ops_chair",
+     "template": "ops_chair_v2",
+     "kind": "floor",
+     "pos_vox": [
+      44,
+      22
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      5.812,
+      3.062
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "operator_desk_triple",
+     "template": "operator_desk_triple_v0",
+     "kind": "floor",
+     "pos_vox": [
+      38,
+      31
+     ],
+     "footprint_vox": [
+      16,
+      8
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      5.75,
+      4.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "ops_chair",
+     "template": "ops_chair_v2",
+     "kind": "floor",
+     "pos_vox": [
+      44,
+      39
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      5.812,
+      5.188
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "radio_rack",
+     "template": "radio_rack_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      0
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.312,
+      0.312
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "locker_single",
+     "template": "locker_single_v0",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      53
+     ],
+     "footprint_vox": [
+      4,
+      3
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.25,
+      6.812
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "map_table",
+     "template": "map_table_v0",
+     "kind": "floor",
+     "pos_vox": [
+      28,
+      24
+     ],
+     "footprint_vox": [
+      10,
+      16
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.125,
+      4.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "plant_medium",
+     "template": "plant_medium_v0",
+     "kind": "floor",
+     "pos_vox": [
+      58,
+      0
+     ],
+     "footprint_vox": [
+      6,
+      6
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      7.625,
+      0.375
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "wall_picture_m",
+     "template": "wall_picture_m_v0",
+     "kind": "wall",
+     "pos_vox": [
+      23,
+      55
+     ],
+     "footprint_vox": [
+      7,
+      1
+     ],
+     "yaw_deg": 90,
+     "y_vox": 11,
+     "parent": -1,
+     "pivot_m": [
+      3.312,
+      6.938
+     ],
+     "pivot_y_m": 1.375
+    },
+    {
+     "asset": "radiator_panel",
+     "template": "radiator_panel_v0",
+     "kind": "wall",
+     "pos_vox": [
+      63,
+      19
+     ],
+     "footprint_vox": [
+      1,
+      8
+     ],
+     "yaw_deg": 180,
+     "y_vox": 2,
+     "parent": -1,
+     "pivot_m": [
+      7.938,
+      2.875
+     ],
+     "pivot_y_m": 0.25
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v1",
+     "kind": "ceiling",
+     "pos_vox": [
+      14,
+      12
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 29,
+     "parent": -1,
+     "pivot_m": [
+      2.062,
+      1.812
+     ],
+     "pivot_y_m": 3.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v1",
+     "kind": "ceiling",
+     "pos_vox": [
+      14,
+      40
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 29,
+     "parent": -1,
+     "pivot_m": [
+      2.062,
+      5.312
+     ],
+     "pivot_y_m": 3.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      46,
+      12
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 29,
+     "parent": -1,
+     "pivot_m": [
+      6.062,
+      1.812
+     ],
+     "pivot_y_m": 3.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      46,
+      40
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 29,
+     "parent": -1,
+     "pivot_m": [
+      6.062,
+      5.312
+     ],
+     "pivot_y_m": 3.625
+    },
+    {
+     "asset": "smoke_detector",
+     "template": "smoke_detector_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      32,
+      28
+     ],
+     "footprint_vox": [
+      1,
+      1
+     ],
+     "yaw_deg": 0,
+     "y_vox": 29,
+     "parent": -1,
+     "pivot_m": [
+      4.062,
+      3.562
+     ],
+     "pivot_y_m": 3.625
+    }
+   ],
+   "stats": {
+    "items": 19,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 99.5,
+     "doors_connected": true,
+     "n_items": 19
+    }
+   }
+  },
+  {
+   "name": "briefing_room",
+   "room_type": "briefing_room",
+   "size_m": [
+    6.0,
+    5.0
+   ],
+   "size_vox": [
+    48,
+    40
+   ],
+   "clear_vox": 30,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 10,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      10,
+      40
+     ],
+     "yaw_deg": 90
+    }
+   ],
+   "seed": 52,
+   "density": 0.8,
+   "items": [
+    {
+     "asset": "briefing_table",
+     "template": "briefing_table_v1",
+     "kind": "floor",
+     "pos_vox": [
+      20,
+      19
+     ],
+     "footprint_vox": [
+      14,
+      5
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.375,
+      2.688
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "briefing_chair",
+     "template": "briefing_chair_v1",
+     "kind": "floor",
+     "pos_vox": [
+      16,
+      19
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.25,
+      2.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "briefing_chair",
+     "template": "briefing_chair_v0",
+     "kind": "floor",
+     "pos_vox": [
+      34,
+      19
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.5,
+      2.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "briefing_chair",
+     "template": "briefing_chair_v1",
+     "kind": "floor",
+     "pos_vox": [
+      22,
+      15
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.0,
+      2.125
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "briefing_chair",
+     "template": "briefing_chair_v1",
+     "kind": "floor",
+     "pos_vox": [
+      28,
+      15
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.75,
+      2.125
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "briefing_chair",
+     "template": "briefing_chair_v1",
+     "kind": "floor",
+     "pos_vox": [
+      22,
+      24
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.0,
+      3.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "briefing_chair",
+     "template": "briefing_chair_v1",
+     "kind": "floor",
+     "pos_vox": [
+      28,
+      24
+     ],
+     "footprint_vox": [
+      4,
+      4
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.75,
+      3.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "wall_display_big",
+     "template": "wall_display_big_v1",
+     "kind": "wall",
+     "pos_vox": [
+      0,
+      1
+     ],
+     "footprint_vox": [
+      1,
+      20
+     ],
+     "yaw_deg": 0,
+     "y_vox": 7,
+     "parent": -1,
+     "pivot_m": [
+      0.062,
+      1.375
+     ],
+     "pivot_y_m": 0.875
+    },
+    {
+     "asset": "flag_stand",
+     "template": "flag_stand_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      37
+     ],
+     "footprint_vox": [
+      3,
+      3
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.188,
+      4.812
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      10,
+      18
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 29,
+     "parent": -1,
+     "pivot_m": [
+      1.562,
+      2.562
+     ],
+     "pivot_y_m": 3.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v1",
+     "kind": "ceiling",
+     "pos_vox": [
+      34,
+      18
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 29,
+     "parent": -1,
+     "pivot_m": [
+      4.562,
+      2.562
+     ],
+     "pivot_y_m": 3.625
+    },
+    {
+     "asset": "smoke_detector",
+     "template": "smoke_detector_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      24,
+      20
+     ],
+     "footprint_vox": [
+      1,
+      1
+     ],
+     "yaw_deg": 0,
+     "y_vox": 29,
+     "parent": -1,
+     "pivot_m": [
+      3.062,
+      2.562
+     ],
+     "pivot_y_m": 3.625
+    }
+   ],
+   "stats": {
+    "items": 12,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 100.0,
+     "doors_connected": true,
+     "n_items": 12
+    }
+   }
+  },
+  {
+   "name": "barracks_8_beds",
+   "room_type": "barracks",
+   "size_m": [
+    8.0,
+    6.0
+   ],
+   "size_vox": [
+    64,
+    48
+   ],
+   "clear_vox": 30,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 10,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      10,
+      48
+     ],
+     "yaw_deg": 90
+    }
+   ],
+   "seed": 53,
+   "density": 0.6,
+   "items": [
+    {
+     "asset": "bed_barracks",
+     "template": "bed_barracks_v1",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      0
+     ],
+     "footprint_vox": [
+      7,
+      16
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.438,
+      1.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bunk_barracks",
+     "template": "bunk_barracks_v2",
+     "kind": "floor",
+     "pos_vox": [
+      10,
+      0
+     ],
+     "footprint_vox": [
+      8,
+      16
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.75,
+      1.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bunk_barracks",
+     "template": "bunk_barracks_v2",
+     "kind": "floor",
+     "pos_vox": [
+      21,
+      0
+     ],
+     "footprint_vox": [
+      8,
+      16
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.125,
+      1.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bunk_barracks",
+     "template": "bunk_barracks_v2",
+     "kind": "floor",
+     "pos_vox": [
+      32,
+      0
+     ],
+     "footprint_vox": [
+      8,
+      16
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.5,
+      1.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bed_barracks",
+     "template": "bed_barracks_v0",
+     "kind": "floor",
+     "pos_vox": [
+      43,
+      0
+     ],
+     "footprint_vox": [
+      7,
+      16
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      5.812,
+      1.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bed_barracks",
+     "template": "bed_barracks_v1",
+     "kind": "floor",
+     "pos_vox": [
+      53,
+      0
+     ],
+     "footprint_vox": [
+      7,
+      16
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      7.062,
+      1.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bunk_barracks",
+     "template": "bunk_barracks_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      32
+     ],
+     "footprint_vox": [
+      8,
+      16
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.5,
+      5.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bunk_barracks",
+     "template": "bunk_barracks_v0",
+     "kind": "floor",
+     "pos_vox": [
+      18,
+      32
+     ],
+     "footprint_vox": [
+      8,
+      16
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.75,
+      5.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bunk_barracks",
+     "template": "bunk_barracks_v2",
+     "kind": "floor",
+     "pos_vox": [
+      29,
+      32
+     ],
+     "footprint_vox": [
+      8,
+      16
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.125,
+      5.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bed_barracks",
+     "template": "bed_barracks_v0",
+     "kind": "floor",
+     "pos_vox": [
+      40,
+      32
+     ],
+     "footprint_vox": [
+      7,
+      16
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      5.438,
+      5.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bed_barracks",
+     "template": "bed_barracks_v0",
+     "kind": "floor",
+     "pos_vox": [
+      50,
+      32
+     ],
+     "footprint_vox": [
+      7,
+      16
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      6.688,
+      5.0
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "locker_single",
+     "template": "locker_single_v1",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      22
+     ],
+     "footprint_vox": [
+      4,
+      3
+     ],
+     "yaw_deg": 0,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.25,
+      2.938
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bench_locker",
+     "template": "bench_locker_v2",
+     "kind": "floor",
+     "pos_vox": [
+      61,
+      19
+     ],
+     "footprint_vox": [
+      3,
+      12
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      7.812,
+      3.125
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "fire_extinguisher",
+     "template": "fire_extinguisher_v1",
+     "kind": "floor",
+     "pos_vox": [
+      62,
+      0
+     ],
+     "footprint_vox": [
+      2,
+      2
+     ],
+     "yaw_deg": 180,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      7.875,
+      0.125
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      14,
+      10
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 29,
+     "parent": -1,
+     "pivot_m": [
+      2.062,
+      1.562
+     ],
+     "pivot_y_m": 3.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v1",
+     "kind": "ceiling",
+     "pos_vox": [
+      14,
+      34
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 29,
+     "parent": -1,
+     "pivot_m": [
+      2.062,
+      4.562
+     ],
+     "pivot_y_m": 3.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v0",
+     "kind": "ceiling",
+     "pos_vox": [
+      46,
+      10
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 29,
+     "parent": -1,
+     "pivot_m": [
+      6.062,
+      1.562
+     ],
+     "pivot_y_m": 3.625
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      46,
+      34
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 29,
+     "parent": -1,
+     "pivot_m": [
+      6.062,
+      4.562
+     ],
+     "pivot_y_m": 3.625
+    }
+   ],
+   "stats": {
+    "items": 18,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 95.1,
+     "doors_connected": true,
+     "n_items": 18
+    }
+   }
+  },
+  {
+   "name": "locker_room",
+   "room_type": "locker_room",
+   "size_m": [
+    5.0,
+    4.0
+   ],
+   "size_vox": [
+    40,
+    32
+   ],
+   "clear_vox": 30,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 8,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      8,
+      32
+     ],
+     "yaw_deg": 90
+    }
+   ],
+   "seed": 54,
+   "density": 0.8,
+   "items": [
+    {
+     "asset": "locker_bank_6",
+     "template": "locker_bank_6_v1",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      0
+     ],
+     "footprint_vox": [
+      18,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      1.125,
+      0.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "locker_single",
+     "template": "locker_single_v1",
+     "kind": "floor",
+     "pos_vox": [
+      18,
+      0
+     ],
+     "footprint_vox": [
+      3,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.438,
+      0.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "locker_bank_3",
+     "template": "locker_bank_3_v1",
+     "kind": "floor",
+     "pos_vox": [
+      21,
+      0
+     ],
+     "footprint_vox": [
+      9,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      3.188,
+      0.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "locker_bank_3",
+     "template": "locker_bank_3_v0",
+     "kind": "floor",
+     "pos_vox": [
+      30,
+      0
+     ],
+     "footprint_vox": [
+      9,
+      4
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.312,
+      0.25
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "locker_single",
+     "template": "locker_single_v2",
+     "kind": "floor",
+     "pos_vox": [
+      0,
+      28
+     ],
+     "footprint_vox": [
+      3,
+      4
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.188,
+      3.75
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "locker_single",
+     "template": "locker_single_v0",
+     "kind": "floor",
+     "pos_vox": [
+      4,
+      28
+     ],
+     "footprint_vox": [
+      3,
+      4
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      0.688,
+      3.75
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "locker_bank_3",
+     "template": "locker_bank_3_v2",
+     "kind": "floor",
+     "pos_vox": [
+      16,
+      28
+     ],
+     "footprint_vox": [
+      9,
+      4
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.562,
+      3.75
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bench_locker",
+     "template": "bench_locker_v2",
+     "kind": "floor",
+     "pos_vox": [
+      15,
+      14
+     ],
+     "footprint_vox": [
+      12,
+      3
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.625,
+      1.938
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bench_locker",
+     "template": "bench_locker_v0",
+     "kind": "floor",
+     "pos_vox": [
+      12,
+      17
+     ],
+     "footprint_vox": [
+      12,
+      3
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      2.25,
+      2.312
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "bin_wheelie",
+     "template": "bin_wheelie_v0",
+     "kind": "floor",
+     "pos_vox": [
+      35,
+      26
+     ],
+     "footprint_vox": [
+      5,
+      6
+     ],
+     "yaw_deg": 90,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      4.688,
+      3.625
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "ceiling_light_panel",
+     "template": "ceiling_light_panel_v1",
+     "kind": "ceiling",
+     "pos_vox": [
+      18,
+      14
+     ],
+     "footprint_vox": [
+      5,
+      5
+     ],
+     "yaw_deg": 0,
+     "y_vox": 29,
+     "parent": -1,
+     "pivot_m": [
+      2.562,
+      2.062
+     ],
+     "pivot_y_m": 3.625
+    }
+   ],
+   "stats": {
+    "items": 11,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 100.0,
+     "doors_connected": true,
+     "n_items": 11
+    }
+   }
+  },
+  {
+   "name": "corridor_short",
+   "room_type": "corridor",
+   "size_m": [
+    6.0,
+    1.5
+   ],
+   "size_vox": [
+    48,
+    12
+   ],
+   "clear_vox": 22,
+   "doors": [
+    {
+     "side": "S",
+     "offset_vox": 4,
+     "width_vox": 8
+    },
+    {
+     "side": "N",
+     "offset_vox": 28,
+     "width_vox": 8
+    }
+   ],
+   "door_placements": [
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      4,
+      12
+     ],
+     "yaw_deg": 90
+    },
+    {
+     "asset": "door_wood_panel",
+     "template": "door_wood_panel_v0",
+     "pos_vox": [
+      28,
+      -2
+     ],
+     "yaw_deg": 270
+    }
+   ],
+   "seed": 55,
+   "density": 0.8,
+   "items": [
+    {
+     "asset": "fire_extinguisher",
+     "template": "fire_extinguisher_v0",
+     "kind": "floor",
+     "pos_vox": [
+      46,
+      0
+     ],
+     "footprint_vox": [
+      2,
+      2
+     ],
+     "yaw_deg": 270,
+     "y_vox": 0,
+     "parent": -1,
+     "pivot_m": [
+      5.875,
+      0.125
+     ],
+     "pivot_y_m": 0.0
+    },
+    {
+     "asset": "wall_picture_l",
+     "template": "wall_picture_l_v1",
+     "kind": "wall",
+     "pos_vox": [
+      47,
+      0
+     ],
+     "footprint_vox": [
+      1,
+      12
+     ],
+     "yaw_deg": 180,
+     "y_vox": 10,
+     "parent": -1,
+     "pivot_m": [
+      5.938,
+      0.75
+     ],
+     "pivot_y_m": 1.25
+    },
+    {
+     "asset": "ceiling_light_tube",
+     "template": "ceiling_light_tube_v2",
+     "kind": "ceiling",
+     "pos_vox": [
+      23,
+      1
+     ],
+     "footprint_vox": [
+      2,
+      10
+     ],
+     "yaw_deg": 0,
+     "y_vox": 21,
+     "parent": -1,
+     "pivot_m": [
+      3.0,
+      0.75
+     ],
+     "pivot_y_m": 2.625
+    }
+   ],
+   "stats": {
+    "items": 3,
+    "checks": {
+     "errors": [],
+     "walkable_pct": 100.0,
+     "doors_connected": true,
+     "n_items": 3
+    }
+   }
+  }
+ ]
+}
