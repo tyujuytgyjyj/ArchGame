@@ -23,8 +23,10 @@
 #include "game/Player.h"
 #include "game/Interiors.h"
 #include "game/Doors.h"
+#include "game/BuildingEntities.h"
 #include "game/Elevator.h"
 #include "game/Script.h"
+#include "game/PortEntities.h"
 #include "game/Props.h"
 #include "game/SandField.h"
 #include "game/CoastalDebris.h"
@@ -316,15 +318,20 @@ private:
 
     Player player_;
     Props props_;
+    PortEntities portEntities_;
     Interiors interiors_;
     // phase 3: scripted interactive objects - real doors everywhere, the elevator of the laboratory tower, the [E] prompt
     std::unique_ptr<ScriptHost> scripts_;
     std::unique_ptr<DoorSystem> doors_;
-    std::unique_ptr<ElevatorSystem> elevator_;
+    BuildingEntities buildingEntities_;
+    bool pureDevPrefabsLoaded_ = false;
+    std::vector<std::unique_ptr<ElevatorSystem>> elevators_;
+    std::vector<uint32_t> elevatorBuildingIds_;
+    ElevatorSystem* nearestElevator(const Vec3& pos) const;
     float elevatorRetry_ = 0.0f;
     bool elevatorPanel_ = false;          // developer panel (Development build only)
     // the contextual prompt: what [E] would do now, faded in and out
-    struct Prompt { int kind = 0; uint32_t door = 0; int liftKind = 0, liftFloor = -1; std::string text; } prompt_;
+    struct Prompt { int kind = 0; uint32_t door = 0; int liftIdx = -1, liftKind = 0, liftFloor = -1; std::string text; } prompt_;
     std::string promptShown_;
     float promptAlpha_ = 0.0f;
     void updateMechanisms(float dt);       // per rendered frame: install, the prompt
@@ -537,7 +544,7 @@ private:
     float autoSlowMoTimer_ = 0.0f;
     Vec3 freeCamPos_{0, 15, 0};
     float freeCamYaw_ = 0.0f, freeCamPitch_ = 0.0f;
-    int akMesh_ = -1, rpgMesh_ = -1, rpgWarheadMesh_ = -1, flashMesh_ = -1;
+    int akMesh_ = -1, rpgMesh_ = -1, rpgWarheadMesh_ = -1, c4Mesh_ = -1, hammerMesh_ = -1, grenadeMesh_ = -1, flashMesh_ = -1;
     float rpgWarheadReload_ = 0.0f;
     float muzzleFlashTimer_ = 0.0f;
     bool mapOpen_ = false;

@@ -86,7 +86,11 @@ struct MapInfo {
     std::string ambientAudio = "coastal";
     std::string previewImage = "preview.ppm";
     bool hidden = false;          // not listed in Map Select (the tutorial's proving ground)
-    bool devOnly = false;         // laboratory / test content: only registered by a development build
+    bool devOnly = false;
+    bool pureVoxelTerrain = false;  // DEV: skip smooth heightmap terrain mesh; world is 100% voxels
+    bool spawnIcbm = false;         // opt-in only: spawn ICBM ONLY if true AND icbm_pos [x,y,z] is set
+    bool hasIcbmPos = false;
+    ag::Vec3 icbmPos{0, 0, 0};         // laboratory / test content: only registered by a development build
 
     std::vector<std::string> allowedTools;
     std::vector<std::string> allowedVehicles;

@@ -759,7 +759,11 @@ bool Renderer::init(HWND hwnd, int w, int h, Settings& settings, std::string& er
     if (!initWeather(err)) return false;
     if (!initMaterialTextures(err)) return false;
     refreshVideo();
+#ifdef SINK_DEV_EDITION
+    if (hwnd_) SetWindowTextA(hwnd_, devMode_ ? "SINK Development [Dev Test Mode - DX10]" : "SINK Development");
+#else
     if (hwnd_) SetWindowTextA(hwnd_, devMode_ ? "SINK [Dev Test Mode - DX10]" : "SINK");
+#endif
     logf("renderer: shaders ready in %.2fs%s", nowSeconds() - t0, fxDisabled_.empty() ? "" : " (some optional effects disabled, see above)");
     cbFrame_ = makeBuffer(sizeof(FrameCB), D3D11_BIND_CONSTANT_BUFFER, D3D11_USAGE_DYNAMIC, nullptr, D3D11_CPU_ACCESS_WRITE);
     cbPalette_ = makeBuffer(256 * 16, D3D11_BIND_CONSTANT_BUFFER, D3D11_USAGE_DEFAULT, nullptr);
@@ -1042,7 +1046,22 @@ void Renderer::setWorld(Simulation* sim, Props* props, Interiors* interiors) {
     if (rdCtx_ && rdSetPalette_) rdSetPalette_(rdCtx_, &rdPaletteCache_[0][0]);
     if (props) {
         propMeshes_.resize(props->templateCount());
-        for (int t = 0; t < props->templateCount(); ++t) poolUpload(props->mesh(t), propMeshes_[t]);
+        for (int t = 0; t < props->templateCount(); ++t) {
+            const MeshData& md = props->mesh(t);
+            poolUpload(md, propMeshes_[t]);
+            if (!md.verts.empty()) {
+                Vec3 mn((float)md.verts[0].x, (float)md.verts[0].y, (float)md.verts[0].z);
+                Vec3 mx = mn;
+                for (const MeshVertex& v : md.verts) {
+                    Vec3 p((float)v.x, (float)v.y, (float)v.z);
+                    mn = Vec3(std::min(mn.x, p.x), std::min(mn.y, p.y), std::min(mn.z, p.z));
+                    mx = Vec3(std::max(mx.x, p.x), std::max(mx.y, p.y), std::max(mx.z, p.z));
+                }
+                propMeshes_[t].bmin = mn;
+                propMeshes_[t].bmax = mx;
+                propMeshes_[t].hasBounds = true;
+            }
+        }
     }
     buildFarTerrain(sim);
     buildLod(sim);
@@ -1512,8 +1531,26 @@ void Renderer::render(const FrameData& f, const Ui& ui, Simulation* sim) {
             std::vector<PropDraw> vis;
             vis.reserve(src.size());
             for (const PropDraw& pd : src) {
-                Vec3 p(pd.model.at(0, 3), pd.model.at(1, 3), pd.model.at(2, 3));
-                if (fr.box(p - Vec3(cullRad), p + Vec3(cullRad))) vis.push_back(pd);
+                if (pd.templateId < meshes.size() && meshes[pd.templateId].hasBounds) {
+                    const MeshGpu& mg = meshes[pd.templateId];
+                    const Vec3& mn = mg.bmin;
+                    const Vec3& mx = mg.bmax;
+                    Vec3 wmin = pd.model.point(Vec3(mn.x, mn.y, mn.z));
+                    Vec3 wmax = wmin;
+                    for (int c = 1; c < 8; ++c) {
+                        Vec3 corner(
+                            (c & 1) ? mx.x : mn.x,
+                            (c & 2) ? mx.y : mn.y,
+                            (c & 4) ? mx.z : mn.z);
+                        Vec3 wp = pd.model.point(corner);
+                        wmin = Vec3(std::min(wmin.x, wp.x), std::min(wmin.y, wp.y), std::min(wmin.z, wp.z));
+                        wmax = Vec3(std::max(wmax.x, wp.x), std::max(wmax.y, wp.y), std::max(wmax.z, wp.z));
+                    }
+                    if (fr.box(wmin, wmax)) vis.push_back(pd);
+                } else {
+                    Vec3 p(pd.model.at(0, 3), pd.model.at(1, 3), pd.model.at(2, 3));
+                    if (fr.box(p - Vec3(cullRad), p + Vec3(cullRad))) vis.push_back(pd);
+                }
             }
             std::sort(vis.begin(), vis.end(), [](const PropDraw& a, const PropDraw& b) { return a.templateId < b.templateId; });
             for (size_t i = 0; i < vis.size();) {
@@ -1581,12 +1618,14 @@ void Renderer::render(const FrameData& f, const Ui& ui, Simulation* sim) {
         ID3D11RasterizerState* worldRS = f.wireframe ? rsWire_.get() : rsSolid_.get();
         ctx_->OMSetDepthStencilState(dsWrite_.get(), 0);
         ctx_->RSSetState(worldRS);
+        UINT zero = 0;
+        if (!f.pureVoxelTerrain) {
         // terrain: near tiles + far mesh (biased behind coplanar voxel building floors to prevent Z-fighting)
         ctx_->RSSetState(f.wireframe ? rsWire_.get() : rsTerrainBias_.get());
         ctx_->IASetInputLayout(shTerrain_.il.get());
         ctx_->VSSetShader(shTerrain_.vs.get(), nullptr, 0);
         ctx_->PSSetShader(shTerrain_.ps.get(), nullptr, 0);
-        UINT tstride = sizeof(TerrainVertex), zero = 0;
+        UINT tstride = sizeof(TerrainVertex);
         const float tileM = kTerrainTileCells * sim->data().terrain.spacing;
         for (auto& kv : tiles_) {
             const TileGpu& t = kv.second;
@@ -1604,6 +1643,7 @@ void Renderer::render(const FrameData& f, const Ui& ui, Simulation* sim) {
             ctx_->IASetIndexBuffer(farTerrain_.ib.get(), DXGI_FORMAT_R32_UINT, 0);
             ctx_->DrawIndexed(farTerrain_.iCount, 0, 0);
             ++drawCalls_;
+        }
         }
         ctx_->RSSetState(f.wireframe ? rsWire_.get() : rsNearTerrainBias_.get());
         drawNearTerrain();   // fine relief + deformable sand around the camera (over coarse tiles, behind voxel floors)
@@ -1672,11 +1712,13 @@ void Renderer::render(const FrameData& f, const Ui& ui, Simulation* sim) {
             ++drawCalls_;
             tris_ += count * 12;
         };
-        std::vector<CubeInstance> visCubes;
+        std::vector<CubeInstance> visCubes, visGlassCubes;
         visCubes.reserve(f.cubes.size());
         for (const CubeInstance& ci : f.cubes) {
             float r = std::max({ci.half.x, ci.half.y, ci.half.z}) * 1.8f + 0.25f;
-            if (fr.box(ci.p - Vec3(r), ci.p + Vec3(r))) visCubes.push_back(ci);
+            if (!fr.box(ci.p - Vec3(r), ci.p + Vec3(r))) continue;
+            if (((ci.color >> 24) & 0xFFu) < 250u) visGlassCubes.push_back(ci);
+            else visCubes.push_back(ci);
         }
         if (!visCubes.empty()) {
             dynamicUpload(cubeInst_, cubeInstCap_, D3D11_BIND_VERTEX_BUFFER, visCubes.data(), (UINT)(visCubes.size() * sizeof(CubeInstance)));
@@ -1801,6 +1843,15 @@ void Renderer::render(const FrameData& f, const Ui& ui, Simulation* sim) {
         ctx_->OMSetRenderTargets(1, &rtv, dsv);
         ctx_->RSSetViewports(1, &vp);
         ctx_->PSSetShaderResources(8, 4, common);
+        // ---- translucent glass cubes (smart doors, hinged door glass, sliding windows)
+        if (!visGlassCubes.empty()) {
+            ctx_->OMSetBlendState(bsAlpha_.get(), nullptr, 0xFFFFFFFF);
+            ctx_->OMSetDepthStencilState(dsRead_.get(), 0);
+            dynamicUpload(cubeInst_, cubeInstCap_, D3D11_BIND_VERTEX_BUFFER, visGlassCubes.data(), (UINT)(visGlassCubes.size() * sizeof(CubeInstance)));
+            drawCubes(visGlassCubes.size());
+            ctx_->OMSetBlendState(bsOpaque_.get(), nullptr, 0xFFFFFFFF);
+            ctx_->OMSetDepthStencilState(dsWrite_.get(), 0);
+        }
         // ---- translucent voxels (glass), far to near
         ctx_->RSSetState(worldRS);
         ctx_->OMSetBlendState(bsAlpha_.get(), nullptr, 0xFFFFFFFF);

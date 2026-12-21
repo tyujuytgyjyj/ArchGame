@@ -30,6 +30,7 @@ public:
     // Converts props hit by a blast and throws them.
     void blast(const Vec3& c, float radius, float power, Destruction& d, Physics& physics);
     int instanceFromUserData(uint64_t ud) const;
+    void moveInstance(uint32_t index, float oldX, float oldZ, float newX, float newY, float newZ, float newYaw, Physics& physics);
 
     void visible(const Vec3& cam, float radius, std::vector<PropDraw>& out) const;
     const MeshData& mesh(int tid) const { return meshes_[tid]; }
@@ -41,7 +42,9 @@ public:
     Mat4 instanceModel(uint32_t i) const;
     Vec3 instanceOrigin(uint32_t i, Quat& rot) const;   // world position of template voxel (0,0,0)
     int liveColliders() const { return (int)colliders_.size(); }
+    JPH::BodyID colliderBody(uint32_t i) const { auto it = colliders_.find(i); return it != colliders_.end() ? it->second : JPH::BodyID(); }
     int removedCount() const { return removedCount_; }
+    bool isRemoved(uint32_t i) const { return i < removed_.size() && removed_[i] != 0; }
 
 private:
     const world::World* w_ = nullptr;

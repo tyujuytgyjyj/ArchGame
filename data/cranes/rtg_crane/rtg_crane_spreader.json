@@ -1,0 +1,49 @@
+{
+  "id": "rtg_crane_spreader",
+  "category": "cranes_subpart",
+  "voxel_size": 0.0625,
+  "agvox_file": "rtg_crane_spreader.agvox",
+  "agvox_bytes": 3767,
+  "dimensions_vox": [
+    48,
+    24,
+    194
+  ],
+  "dimensions_m": [
+    3.0,
+    1.5,
+    12.125
+  ],
+  "local_bounds_vox": [
+    -24,
+    -8,
+    -96,
+    24,
+    16,
+    98
+  ],
+  "pivot_vox": [
+    24.0,
+    8.0,
+    97.0
+  ],
+  "pivot_offset_m": [
+    0.0,
+    0.0,
+    0.0625
+  ],
+  "solid_voxels": 91392,
+  "rle_bytes": 3729,
+  "palette_indices": [
+    93,
+    102,
+    184
+  ],
+  "palette_names": [
+    "steel_dark_0",
+    "steel_yellow",
+    "paint_black"
+  ],
+  "movable_parts": [],
+  "notes": ""
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "djen_djen_port",
+  "display_name": "Port de Djen Djen V7.0 (Multi-Scale Teardown)",
+  "description": "True multi-scale Teardown-architecture Port de Djen Djen (Jijel, Algeria): 0.125 m static world + standalone AGVX prefabs (0.03125 m vehicles, 0.0625 m containers/rail/cranes/tug/barge/buoys, 0.125 m EVER-STUCK & MSG ships) listed explicitly in prefabs.json with zero overlaps and zero 0.25 m geometry.",
+  "dev_only": true,
+  "pure_voxel_terrain": true,
+  "spawn_icbm": false,
+  "hidden": false,
+  "size_meters": 512,
+  "difficulty": "Sandbox",
+  "generator": "djen_djen_port 7.0",
+  "seed": 2027,
+  "spawn_pos": [
+    -96.0,
+    2.0,
+    76.0
+  ],
+  "spawn_heading": 38.0,
+  "time_of_day": 14.5,
+  "weather": "clear",
+  "sea_level": -1.5,
+  "has_water": true,
+  "desert_sand": false,
+  "ambient_audio": "city",
+  "preview_image": "preview.ppm",
+  "prefabs_manifest": "prefabs.json",
+  "allowed_tools": [
+    "explosives",
+    "rocket",
+    "rifle",
+    "wrecking_ball",
+    "car_launcher",
+    "hammer",
+    "hose",
+    "extinguisher"
+  ],
+  "allowed_vehicles": [
+    "humvee",
+    "yukon",
+    "savana"
+  ]
+}

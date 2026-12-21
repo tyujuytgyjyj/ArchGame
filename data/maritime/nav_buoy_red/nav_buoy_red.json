@@ -1,0 +1,49 @@
+{
+  "id": "nav_buoy_red",
+  "category": "maritime",
+  "voxel_size": 0.0625,
+  "agvox_file": "nav_buoy_red.agvox",
+  "agvox_bytes": 8129,
+  "dimensions_vox": [
+    32,
+    80,
+    32
+  ],
+  "dimensions_m": [
+    2.0,
+    5.0,
+    2.0
+  ],
+  "local_bounds_vox": [
+    -16,
+    -24,
+    -16,
+    16,
+    56,
+    16
+  ],
+  "pivot_vox": [
+    16.0,
+    24.0,
+    16.0
+  ],
+  "pivot_offset_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "solid_voxels": 23320,
+  "rle_bytes": 8091,
+  "palette_indices": [
+    93,
+    182,
+    196
+  ],
+  "palette_names": [
+    "steel_dark_0",
+    "paint_red",
+    "light_red_beacon"
+  ],
+  "movable_parts": [],
+  "notes": ""
+}

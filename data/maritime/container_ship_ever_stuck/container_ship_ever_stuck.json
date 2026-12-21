@@ -1,0 +1,91 @@
+{
+  "id": "container_ship_ever_stuck",
+  "category": "maritime",
+  "voxel_size": 0.125,
+  "agvox_file": "container_ship_ever_stuck.agvox",
+  "agvox_bytes": 2135645,
+  "dimensions_vox": [
+    161,
+    247,
+    842
+  ],
+  "dimensions_m": [
+    20.125,
+    30.875,
+    105.25
+  ],
+  "local_bounds_vox": [
+    -80,
+    -22,
+    -412,
+    81,
+    225,
+    430
+  ],
+  "pivot_vox": [
+    80.5,
+    22.0,
+    421.0
+  ],
+  "pivot_offset_m": [
+    0.0625,
+    0.0,
+    1.125
+  ],
+  "solid_voxels": 5911793,
+  "rle_bytes": 2135607,
+  "palette_indices": [
+    17,
+    18,
+    60,
+    85,
+    86,
+    93,
+    96,
+    100,
+    102,
+    105,
+    106,
+    111,
+    112,
+    117,
+    118,
+    119,
+    121,
+    183,
+    191,
+    193,
+    196,
+    197,
+    201,
+    213
+  ],
+  "palette_names": [
+    "brick_red_0",
+    "brick_red_1",
+    "stucco_ext_white_3",
+    "glass_clear",
+    "glass_blue",
+    "steel_dark_0",
+    "steel_grey_0",
+    "steel_rust_1",
+    "steel_yellow",
+    "sheet_grey_0",
+    "sheet_grey_1",
+    "sheet_green_0",
+    "sheet_green_1",
+    "container_blue",
+    "container_red",
+    "container_orange",
+    "container_white",
+    "paint_white",
+    "paint_orange",
+    "paint_police_navy",
+    "light_red_beacon",
+    "light_green",
+    "light_headlight",
+    "fuel_amber"
+  ],
+  "movable_parts": [],
+  "notes": "EVER-STUCK teal container ship (Y=0 waterline)"
+}

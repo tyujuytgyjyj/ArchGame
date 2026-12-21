@@ -171,26 +171,35 @@ def columns(b, cols, y0, y1, val, size=2):
 
 def stairs(b, su, sv, y0, FH, val, lane=5):
     """Switchback stair: flight 1 climbs +v on lane [su, su+lane), landing at the far end,
-    flight 2 climbs back -v on [su+lane, su+2*lane). Needs FH + 4 voxels of depth."""
+    flight 2 climbs back -v on [su+lane, su+2*lane). Full headroom carved above BOTH flights and landing."""
+    lane = max(5, int(lane))
     half = FH // 2
+    # Clear full vertical stairwell volume first so ceilings/slabs never block the climber
+    b.box(su, y0, sv, su + 2 * lane, y0 + FH + 2, sv + half + 5, 0)
+    # Flight 1 climbing +v
     for k in range(half):
         b.box(su, y0, sv + k, su + lane, y0 + k + 1, sv + k + 1, val)
+    # Mid landing connecting flight 1 to flight 2
     b.box(su, y0, sv + half, su + 2 * lane, y0 + half, sv + half + 4, val)
+    # Flight 2 climbing -v up to y0 + FH
     for k in range(FH - half):
         vv = sv + half - 1 - k
         b.box(su + lane, y0, vv, su + 2 * lane, y0 + half + k + 1, vv + 1, val)
-    # opening in the slab above flight 2 (headroom), slab top is at y0 + FH
-    b.box(su + lane, y0 + FH - 1, sv + 1, su + 2 * lane, y0 + FH, sv + half + 1, 0)
+    # Ensure ceiling slab opening stays clear above BOTH flights and landing
+    b.box(su, y0 + FH - 2, sv, su + 2 * lane, y0 + FH + 2, sv + half + 4, 0)
 
 
 def core(b, crect, y0, FH, val, door_face="F", stair=True):
-    """Reinforced elevator/stair core walls for one storey, door opening, stairs."""
+    """Reinforced elevator/stair core walls for one storey, walkable door opening, stairs."""
     b.ring(crect, y0, y0 + FH - 1, 1, val)
     u0, v0, u1, v1 = crect
     mid = (u0 + u1) // 2
-    b.face_box(door_face, crect, mid - 2, mid + 2, y0, y0 + 9, 0)
+    dh = min(FH - 1, 16)
+    hw = min(4, max(2, (u1 - u0) // 2 - 1))
+    b.face_box(door_face, crect, mid - hw, mid + hw, y0, y0 + dh, 0)
     if stair and (v1 - v0) >= FH + 6 and (u1 - u0) >= 12:
-        stairs(b, u0 + 1, v0 + 1, y0, FH, val)
+        avail_lane = max(5, ((u1 - u0) - 2) // 2)
+        stairs(b, u0 + 1, v0 + 1, y0, FH, val, lane=avail_lane)
 
 
 def partitions(b, rect, crect, y0, FH, val):
@@ -209,10 +218,10 @@ def partitions(b, rect, crect, y0, FH, val):
         b.box(a0, y0, b0, a1, yt, b1, val)
         if d == "v" and b1 - b0 > 8:
             dv = rng.randint(b0 + 2, b1 - 6)
-            b.box(a0, y0, dv, a1, y0 + 9, dv + 4, 0)
+            b.box(a0, y0, dv, a1, y0 + min(FH - 1, 16), min(b1, dv + 8), 0)
         elif d == "u" and a1 - a0 > 8:
             du = rng.randint(a0 + 2, a1 - 6)
-            b.box(du, y0, b0, du + 4, y0 + 9, b1, 0)
+            b.box(du, y0, b0, min(a1, du + 8), y0 + min(FH - 1, 16), b1, 0)
 
 
 def punched_windows(b, rect, faces, y0, bay, ww, wh, sill_h, glass, lit=None, lit_p=0.0,
@@ -295,7 +304,7 @@ def roof_features(b, rect, y, style, rng, parapet_val, kind="generic", core_rect
         cu0, cv0, cu1, cv1 = core_rect
         b.ring(core_rect, y, y + 12, 1, P["concrete_mid_1"])
         b.box(cu0, y + 12, cv0, cu1, y + 13, cv1, P["concrete_mid_2"])
-        b.face_box("F", core_rect, (cu0 + cu1) // 2 - 2, (cu0 + cu1) // 2 + 2, y, y + 9, P["steel_dark_1"])
+        b.face_box("F", core_rect, (cu0 + cu1) // 2 - 4, (cu0 + cu1) // 2 + 4, y, y + 11, 0)
     n_ac = max(1, (W * D) // 900)
     placed = 0
     tries = 0
@@ -597,8 +606,8 @@ def apartment(b):
             for u in range(bay, W - 2, bay):
                 b.box(u, y, 1, u + 1, y + FH - 1, corr[1], P["plaster_white_1"])
                 b.box(u, y, corr[3], u + 1, y + FH - 1, D - 1, P["plaster_white_1"])
-                b.box(u + 3, y, corr[1], u + 7, y + 9, corr[1] + 1, P["wood_dark_1"])
-                b.box(u + 3, y, corr[3] - 1, u + 7, y + 9, corr[3], P["wood_dark_1"])
+                b.box(u + 2, y, corr[1], u + 10, y + min(FH - 1, 16), corr[1] + 1, 0)
+                b.box(u + 2, y, corr[3] - 1, u + 10, y + min(FH - 1, 16), corr[3], 0)
         core(b, crect, y, FH, rebar, door_face="F")
     b.slab(rect, ytop, rebar)
     b.lodbox(0, G, 0, W, ytop, D, fac, 0.3)
@@ -694,14 +703,14 @@ def house(b):
         punched_windows(b, r, "FBLR", y, rng.choice((12, 14, 16)), 6, 6, 4, glass, lit, 0.3, trim)
         if f == 0:
             mid = (r[0] + r[2]) // 2
-            b.face_box("F", r, mid - 2, mid + 2, y, y + 9, P["wood_dark_1"])
+            b.face_box("F", r, mid - 4, mid + 4, y, y + min(FH - 1, 16), 0)
             b.face_box("F", r, mid - 4, mid + 4, y + 9, y + 10, trim, t=4, out=4)
         # interior partitions
         if r[2] - r[0] > 16:
             pu = (r[0] + r[2]) // 2 + 3
             b.box(pu, y, r[1] + 1, pu + 1, y + FH - 1, r[3] - 1, P["plaster_white_0"])
             dv = rng.randint(r[1] + 3, max(r[1] + 3, r[3] - 7))
-            b.box(pu, y, dv, pu + 1, y + 9, dv + 4, 0)
+            b.box(pu, y, dv, pu + 1, y + min(FH - 1, 16), dv + 8, 0)
         if f < nfl - 1 and D >= 20:
             stairs(b, r[0] + 2, r[1] + 2, y, FH, P["wood_dark_0"], lane=3)
     rt = rects[-1]
@@ -764,7 +773,7 @@ def shop(b):
     neon = P[rng.choice(["neon_cyan", "neon_pink", "neon_amber", "light_warm"])]
     b.face_box("F", rect, W // 4, W - W // 4, y + FH0 - 3, y + FH0 - 2, neon, t=1, out=2)
     b.box(2, y, D - 8, W - 2, y + FH0 - 1, D - 7, P["plaster_white_0"])     # stock room wall
-    b.box(W // 2, y, D - 8, W // 2 + 4, y + 9, D - 7, 0)
+    b.box(W // 2 - 2, y, D - 8, W // 2 + 6, y + 16, D - 7, 0)
     for f in range(1, nfl):
         y = G + FH0 + (f - 1) * FH
         b.slab(rect, y, rebar)
@@ -772,7 +781,7 @@ def shop(b):
         punched_windows(b, rect, "FBLR", y, 14, 6, 6, 4, P["glass_dark"], P["glass_lit_warm"], 0.35, trim)
         if f == 1 and W >= 16 and D >= 16:
             b.box(W // 2, y, 1, W // 2 + 1, y + FH - 1, D - 1, P["plaster_white_1"])
-            b.box(W // 2, y, D // 2, W // 2 + 1, y + 9, D // 2 + 4, 0)
+            b.box(W // 2, y, D // 2 - 2, W // 2 + 1, y + 16, D // 2 + 6, 0)
     # interior stair at the back
     for f in range(nfl - 1):
         y = G + (FH0 + (f - 1) * FH if f > 0 else 0)
@@ -860,7 +869,7 @@ def warehouse(b):
             b.slab(orect, y, P["concrete_mid_0"])
         b.box(ou1 - 1, y, 1, ou1, y + 11, ov1, P["plaster_white_1"])
         b.box(1, y, ov1 - 1, ou1, y + 11, ov1, P["plaster_white_1"])
-        b.box(ou1 - 1, y, ov1 // 2, ou1, y + 9, ov1 // 2 + 4, 0)
+        b.box(ou1 - 1, y, ov1 // 2 - 2, ou1, y + 16, ov1 // 2 + 6, 0)
         b.face_box("L", rect, 4, ov1 - 4, y + 4, y + 9, P["glass_clear"])
     b.slab(orect, G + 24, P["concrete_mid_0"])
     if ov1 > 20:
@@ -966,7 +975,7 @@ def hq(b):
         punched_windows(b, rect, "BLR", y, 12, 6, 6, 5, P["glass_teal"], P["glass_lit_cool"], 0.6)
         b.face_box("F", rect, 4, W - 4, y + 3, y + 12, P["glass_teal"])
         b.box(W // 2, y, 1, W // 2 + 1, y + FH - 1, D - 1, P["plaster_white_1"])
-        b.box(W // 2, y, D // 2, W // 2 + 1, y + 9, D // 2 + 4, 0)
+        b.box(W // 2, y, D // 2 - 2, W // 2 + 1, y + 16, D // 2 + 6, 0)
     b.face_box("F", rect, W // 2 - 4, W // 2 + 4, G, G + 11, 0)
     b.face_box("F", rect, 2, W - 2, G + 13, G + 15, P["steel_dark_0"], t=22, out=22)  # entrance canopy
     for a in (4, W - 6):

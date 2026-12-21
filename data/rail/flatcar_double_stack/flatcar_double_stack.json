@@ -1,0 +1,71 @@
+{
+  "id": "flatcar_double_stack",
+  "category": "rail",
+  "voxel_size": 0.0625,
+  "agvox_file": "flatcar_double_stack.agvox",
+  "agvox_bytes": 295796,
+  "dimensions_vox": [
+    51,
+    94,
+    292
+  ],
+  "dimensions_m": [
+    3.1875,
+    5.875,
+    18.25
+  ],
+  "local_bounds_vox": [
+    -25,
+    0,
+    -146,
+    26,
+    94,
+    146
+  ],
+  "pivot_vox": [
+    25.5,
+    0.0,
+    146.0
+  ],
+  "pivot_offset_m": [
+    0.0312,
+    0.0,
+    0.0
+  ],
+  "solid_voxels": 190322,
+  "rle_bytes": 295758,
+  "palette_indices": [
+    81,
+    93,
+    94,
+    96,
+    97,
+    98,
+    102,
+    126,
+    183,
+    185,
+    191,
+    207,
+    213,
+    228
+  ],
+  "palette_names": [
+    "granite_dark_0",
+    "steel_dark_0",
+    "steel_dark_1",
+    "steel_grey_0",
+    "steel_grey_1",
+    "steel_grey_2",
+    "steel_yellow",
+    "wood_dark_1",
+    "paint_white",
+    "paint_silver",
+    "paint_orange",
+    "marking_yellow",
+    "fuel_amber",
+    "lam_black"
+  ],
+  "movable_parts": [],
+  "notes": ""
+}

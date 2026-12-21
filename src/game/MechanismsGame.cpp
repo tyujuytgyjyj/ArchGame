@@ -1,5 +1,6 @@
-// The game's side of the interactive mechanisms: doors and the laboratory elevator are updated and drawn, the contextual [E]
-// prompt is chosen and shown, sound events are played, and the developer console drives the elevator's failure tests.
+// The game's side of the interactive mechanisms: doors and traction elevators across ALL qualifying medium & tall buildings
+// on every map are updated and drawn, the contextual [E] prompt is chosen and shown, sound events are played, and the
+// developer console drives the nearest elevator's failure tests.
 #include <algorithm>
 #include <cmath>
 #include <sstream>
@@ -9,8 +10,22 @@
 
 namespace ag {
 
+ElevatorSystem* Game::nearestElevator(const Vec3& pos) const {
+    ElevatorSystem* best = nullptr;
+    float bestD = 1e9f;
+    for (const auto& el : elevators_) {
+        if (!el) continue;
+        if (el->playerInCar()) return el.get();
+        const Vec3 c = el->carCentreForTest();
+        const float d = length(Vec3(c.x - pos.x, 0.0f, c.z - pos.z));
+        if (d < bestD) { bestD = d; best = el.get(); }
+    }
+    return best;
+}
+
 void Game::releaseMechanisms() {
-    elevator_.reset();
+    elevators_.clear();
+    elevatorBuildingIds_.clear();
     doors_.reset();
     scripts_.reset();
     prompt_ = Prompt();
@@ -30,53 +45,132 @@ void Game::playMechSound(const std::string& name, const Vec3& pos) {
         if (name == m.n) { audio_->play(m.s, pos, m.vol, m.pitch, SndCat::Effects, 6.0f); return; }
 }
 
-// Doors and the elevator move kinematic bodies: they are stepped with the physics (called by the fixed step, just before the
-// physics step that carries the bodies to the poses set here, with that step's dt). Stepping them per rendered frame would give
-// Jolt a velocity for the frame time that the next physics step then applies over its own (different) time step.
 void Game::fixedStepMechanisms(float dt) {
     if (!sim_ || !doors_) return;
     const Vec3 feet = player_.feet();
     doors_->update(dt, player_.eye(), feet, 0.3f, 1.8f);
-    if (elevator_) {
-        elevator_->update(dt, feet);
-        for (const auto& snd : elevator_->sounds) playMechSound(snd.first, snd.second);
-        elevator_->sounds.clear();
+    for (const auto& el : elevators_) {
+        if (!el) continue;
+        el->update(dt, feet);
+        for (const auto& snd : el->sounds) playMechSound(snd.first, snd.second);
+        el->sounds.clear();
     }
 }
 
 void Game::updateMechanisms(float dt) {
     if (!sim_ || !doors_) return;
     Simulation& S = *sim_;
-    // the elevator lives in the laboratory tower (the laboratory is part of the Development build only)
-    if (!elevator_ && activeMap_.id == "destruction_lab") {
+
+    // Periodically scan buildings across ALL maps and install elevators in every qualifying medium/tall building
+    // as soon as its voxel chunk region is loaded (capped at maxElevatorsPerMap() for rock-solid FPS).
+    if ((int)elevators_.size() < ElevatorSystem::maxElevatorsPerMap()) {
         elevatorRetry_ -= dt;
         if (elevatorRetry_ <= 0.0f) {
-            elevatorRetry_ = 2.0f;
-            const world::Building* tower = ElevatorSystem::findLabTower(S.data());
-            if (tower && S.voxels().regionLoadedAtVoxel((tower->aabbMin[0] + tower->aabbMax[0]) / 2, (tower->aabbMin[2] + tower->aabbMax[2]) / 2)) {
+            elevatorRetry_ = 1.5f;
+            auto hasId = [&](uint32_t id) {
+                return std::find(elevatorBuildingIds_.begin(), elevatorBuildingIds_.end(), id) != elevatorBuildingIds_.end();
+            };
+
+            // 1) Destruction Lab's main 20-storey tower uses its custom pre-built lift shaft A
+            const world::Building* labTower = (activeMap_.id == "destruction_lab") ? ElevatorSystem::findLabTower(S.data()) : nullptr;
+            if (labTower && !hasId(labTower->id) &&
+                S.voxels().regionLoadedAtVoxel((labTower->aabbMin[0] + labTower->aabbMax[0]) / 2, (labTower->aabbMin[2] + labTower->aabbMax[2]) / 2)) {
                 auto e = std::make_unique<ElevatorSystem>(S.voxels(), S.physics(), S.destruction(), *doors_, scripts_.get());
-                if (e->installLabTower(*tower)) elevator_ = std::move(e);
+                if (e->installLabTower(*labTower)) {
+                    elevatorBuildingIds_.push_back(labTower->id);
+                    elevators_.push_back(std::move(e));
+                }
+            }
+
+            // 2) Sort qualifying medium/tall buildings by floor count descending (tallest towers get elevators first)
+            std::vector<const world::Building*> cands;
+            for (const world::Building& b : S.data().buildings) {
+                if (labTower && b.id == labTower->id) continue;
+                if (hasId(b.id)) continue;
+                if (!ElevatorSystem::qualifiesForElevator(b)) continue;
+                cands.push_back(&b);
+            }
+            std::sort(cands.begin(), cands.end(), [](const world::Building* a, const world::Building* b) {
+                if (a->floors != b->floors) return a->floors > b->floors;
+                return (a->topY - a->baseY) > (b->topY - b->baseY);
+            });
+
+            int installedThisTick = 0;
+            for (const world::Building* b : cands) {
+                if ((int)elevators_.size() >= ElevatorSystem::maxElevatorsPerMap()) break;
+                if (installedThisTick >= 4) break;   // spread carving smoothly across ticks
+                const int mx = (b->aabbMin[0] + b->aabbMax[0]) / 2;
+                const int mz = (b->aabbMin[2] + b->aabbMax[2]) / 2;
+                if (!S.voxels().regionLoadedAtVoxel(mx, mz)) continue;
+                auto e = std::make_unique<ElevatorSystem>(S.voxels(), S.physics(), S.destruction(), *doors_, scripts_.get());
+                if (e->installBuilding(*b)) {
+                    elevatorBuildingIds_.push_back(b->id);
+                    elevators_.push_back(std::move(e));
+                    ++installedThisTick;
+                }
             }
         }
     }
-    // the prompt: the nearest thing in reach that [E] would act on
+
+    // Prompt: nearest interactable elevator or door in reach
     Prompt p;
     float best = 1e9f;
-    if (state_ == GameState::Playing && myPlane_ < 0) {
-        if (elevator_) {
+    const bool inAnyVehicle = portEntities_.isOccupied() || vehicles_.occupiedIndex() >= 0 || myPlane_ >= 0;
+    if (state_ == GameState::Playing && !inAnyVehicle) {
+        for (int i = 0; i < (int)elevators_.size(); ++i) {
+            ElevatorSystem* el = elevators_[(size_t)i].get();
+            if (!el) continue;
+            const Vec3 c = el->carCentreForTest();
+            if (length(Vec3(c.x - player_.eye().x, 0.0f, c.z - player_.eye().z)) > 25.0f) continue;
             ElevatorSystem::Target t;
-            if (elevator_->target(player_.eye(), camFwd_, t)) { p.kind = 2; p.liftKind = t.kind; p.liftFloor = t.floor; p.text = t.prompt; best = t.dist; }
+            if (el->target(player_.eye(), camFwd_, t) && t.dist < best) {
+                p = Prompt();
+                p.kind = 2; p.liftIdx = i; p.liftKind = t.kind; p.liftFloor = t.floor; p.text = t.prompt;
+                best = t.dist;
+            }
         }
         DoorSystem::Target d;
-        if (doors_->target(player_.eye(), camFwd_, d) && d.dist < best) { p = Prompt(); p.kind = 1; p.door = d.id; p.text = d.prompt; }
+        if (doors_->target(player_.eye(), camFwd_, d) && d.dist < best) {
+            p = Prompt(); p.kind = 1; p.door = d.id; p.text = d.prompt;
+            best = d.dist;
+        }
+        if (buildingEntities_.active()) {
+            float bd = 1e9f;
+            std::string btxt;
+            if (buildingEntities_.target(player_.eye(), camFwd_, bd, btxt) && bd < best) {
+                p = Prompt(); p.kind = 3; p.text = btxt;
+                best = bd;
+            }
+        }
     }
-    prompt_ = p;
-    if (!p.text.empty()) promptShown_ = p.text;
-    const float want = p.text.empty() ? 0.0f : 1.0f;
-    promptAlpha_ += std::clamp(want - promptAlpha_, -dt * 6.0f, dt * 8.0f);
+    if (!portEntities_.isOccupied() && vehicles_.occupiedIndex() < 0 && myPlane_ < 0) {
+        PortPrompt pp = portEntities_.updatePrompt(player_.feet(), scripts_.get());
+        if (pp.visible && !pp.occupied) {
+            p = Prompt();
+            p.kind = 4;
+            p.text = pp.action;
+        }
+    }
+    if (inAnyVehicle) {
+        prompt_ = Prompt();
+        promptShown_.clear();
+        promptAlpha_ = 0.0f;
+    } else {
+        prompt_ = p;
+        if (!p.text.empty()) promptShown_ = p.text;
+        const float want = p.text.empty() ? 0.0f : 1.0f;
+        promptAlpha_ += std::clamp(want - promptAlpha_, -dt * 6.0f, dt * 8.0f);
+    }
 }
 
 bool Game::useMechanism() {
+    if (prompt_.kind == 3 && buildingEntities_.active()) {
+        std::string msg;
+        if (buildingEntities_.interact(player_.eye(), camFwd_, scripts_.get(), msg)) {
+            hint(msg, 2.0f);
+            return true;
+        }
+    }
     if (prompt_.kind == 1 && doors_) {
         std::string msg;
         const std::string snd = doors_->interact(prompt_.door, player_.feet(), msg);
@@ -84,15 +178,16 @@ bool Game::useMechanism() {
         if (!msg.empty() && msg != "Door opened." && msg != "Door closed.") hint(msg, 1.5f);
         return true;
     }
-    if (prompt_.kind == 2 && elevator_) {
+    if (prompt_.kind == 2 && prompt_.liftIdx >= 0 && prompt_.liftIdx < (int)elevators_.size()) {
+        ElevatorSystem* el = elevators_[(size_t)prompt_.liftIdx].get();
+        if (!el) return false;
         ElevatorSystem::Target t;
         t.kind = prompt_.liftKind;
         t.floor = prompt_.liftFloor;
         std::string msg;
-        const std::string snd = elevator_->use(t, msg);
+        const std::string snd = el->use(t, msg);
         if (snd == "hatch") {
-            // out through the roof hatch and up the shaft to the nearest landing
-            player_.teleport(elevator_->hatchExit());
+            player_.teleport(el->hatchExit());
             playMechSound("door_open", player_.eye());
         } else {
             playMechSound(snd, player_.eye());
@@ -104,13 +199,13 @@ bool Game::useMechanism() {
 }
 
 void Game::drawInteractionPrompt() {
+    if (portEntities_.isOccupied() || vehicles_.occupiedIndex() >= 0 || myPlane_ >= 0) return;
     if (promptAlpha_ <= 0.01f || promptShown_.empty()) return;
     Ui& u = ui_;
     const float W = (float)u.width(), H = (float)u.height(), s = (float)u.scale();
     const int sm = std::max(1, (int)s - 1);
     const float a = std::clamp(promptAlpha_, 0.0f, 1.0f);
-    // a key cap and the action, just under the crosshair (clear of the tool bar and the toasts at the bottom)
-    const std::string key = (in_ && in_->pad.connected) ? std::string("X") : keyOf(ACT_INTERACT);   // a controller: its X button
+    const std::string key = (in_ && in_->pad.connected) ? std::string("X") : (prompt_.kind == 4 ? keyOf(ACT_ENTER_EXIT) : keyOf(ACT_INTERACT));
     const float kw = std::max(14.0f * s, u.textWidth(key, sm) + 8 * s), kh = 14 * s;
     const float tw = u.textWidth(promptShown_, (int)s);
     const float total = kw + 6 * s + tw;
@@ -122,38 +217,38 @@ void Game::drawInteractionPrompt() {
 }
 
 void Game::drawElevatorHud() {
-    if (!elevator_) return;
+    ElevatorSystem* el = nearestElevator(player_.eye());
+    if (!el) return;
     Ui& u = ui_;
     const float W = (float)u.width(), s = (float)u.scale();
     const int sm = std::max(1, (int)s - 1);
-    // inside the car: the floor indicator, as the display over the door shows it
-    if (elevator_->playerInCar()) {
-        const std::string ind = elevator_->indicatorText();
+    if (el->playerInCar()) {
+        const std::string ind = el->indicatorText();
         const float w = std::max(40 * s, u.textWidth(ind, (int)s * 2) + 16 * s);
         u.rect(std::floor((W - w) * 0.5f), 10 * s, w, 22 * s, col::alpha(ident::Bg0, 0.75f));
         u.textCentered(W * 0.5f, 13 * s, ind, col::rgba(255, 110, 40), (int)s * 2);
-        u.textCentered(W * 0.5f, 34 * s, ElevatorSystem::stateName(elevator_->state()), ident::TextDim, sm);
+        u.textCentered(W * 0.5f, 34 * s, ElevatorSystem::stateName(el->state()), ident::TextDim, sm);
     }
-    // developer panel (Development build only): ropes, machine, safety chain
     if (!elevatorPanel_ || !devEdition()) return;
     const float x = 10 * s;
     float y = 60 * s;
     const float lh = 10 * s;
     const float pw = 230 * s;
-    const auto& ropes = elevator_->ropes();
-    u.identPanel(x - 4 * s, y - 4 * s, pw, (14.0f + (float)ropes.size()) * lh + 8 * s, 0.9f);
+    const auto& ropes = el->ropes();
+    u.identPanel(x - 4 * s, y - 4 * s, pw, (15.0f + (float)ropes.size()) * lh + 8 * s, 0.9f);
     char b[200];
-    u.text(x, y, "ELEVATOR LAB  (/elevator help)", ident::AccentHi, sm, false); y += lh;
-    std::snprintf(b, sizeof(b), "state %s   floor %s   car %.2f m  %.2f m/s", ElevatorSystem::stateName(elevator_->state()), elevator_->indicatorText().c_str(), elevator_->carY(), elevator_->carSpeed());
+    std::snprintf(b, sizeof(b), "ELEVATOR LAB (%zu active)  (/elevator help)", elevators_.size());
+    u.text(x, y, b, ident::AccentHi, sm, false); y += lh;
+    std::snprintf(b, sizeof(b), "building #%u   floors %d   state %s   floor %s", el->buildingId(), el->floors(), ElevatorSystem::stateName(el->state()), el->indicatorText().c_str());
     u.text(x, y, b, ident::Text, sm, false); y += lh;
-    std::snprintf(b, sizeof(b), "car %.0f kg (load %.0f)   counterweight %.0f kg   at %.2f m", elevator_->carMass(), elevator_->carLoad(), elevator_->cwMass(), elevator_->cwY());
+    std::snprintf(b, sizeof(b), "car %.2f m  %.2f m/s   mass %.0f kg   cw %.0f kg at %.2f m", el->carY(), el->carSpeed(), el->carMass(), el->cwMass(), el->cwY());
     u.text(x, y, b, ident::Text, sm, false); y += lh;
-    std::snprintf(b, sizeof(b), "sheave %.0f rpm   motor %.0f N m   brake %.0f N m (%s%s)", elevator_->sheaveSpeed() * 9.549f, elevator_->motorTorque(), elevator_->brakeTorque(),
-                  elevator_->brakeApplied() ? "applied" : "released", elevator_->brakeEnabled() ? "" : ", DISABLED");
+    std::snprintf(b, sizeof(b), "sheave %.0f rpm   motor %.0f N m   brake %.0f N m (%s%s)", el->sheaveSpeed() * 9.549f, el->motorTorque(), el->brakeTorque(),
+                  el->brakeApplied() ? "applied" : "released", el->brakeEnabled() ? "" : ", DISABLED");
     u.text(x, y, b, ident::Text, sm, false); y += lh;
-    std::snprintf(b, sizeof(b), "governor %s   safety gear %s%s   power %s   motor %s   %s", elevator_->governorTripped() ? "TRIPPED" : "set", elevator_->safetyEngaged() ? "ENGAGED" : "free",
-                  elevator_->safetyEnabled() ? "" : " (DISABLED)", elevator_->power() ? "on" : "OFF", elevator_->motorFailed() ? "FAILED" : "ok", elevator_->slipping() ? "ROPES SLIPPING" : "");
-    u.text(x, y, b, elevator_->governorTripped() || elevator_->slipping() ? ident::Warn : ident::Text, sm, false); y += lh;
+    std::snprintf(b, sizeof(b), "governor %s   safety gear %s%s   power %s   motor %s   %s", el->governorTripped() ? "TRIPPED" : "set", el->safetyEngaged() ? "ENGAGED" : "free",
+                  el->safetyEnabled() ? "" : " (DISABLED)", el->power() ? "on" : "OFF", el->motorFailed() ? "FAILED" : "ok", el->slipping() ? "ROPES SLIPPING" : "");
+    u.text(x, y, b, el->governorTripped() || el->slipping() ? ident::Warn : ident::Text, sm, false); y += lh;
     for (size_t i = 0; i < ropes.size(); ++i) {
         const ElevatorRope& r = ropes[i];
         const float f = std::clamp(std::max(r.tCar, r.tCw) / r.breakN, 0.0f, 1.0f);
@@ -162,29 +257,29 @@ void Game::drawElevatorHud() {
         u.rect(x + 200 * s, y + 2 * s, 20 * s * f, 4 * s, f > 0.6f ? ident::Bad : ident::Accent);
         y += lh;
     }
-    std::snprintf(b, sizeof(b), "fault: %s", elevator_->faultReason().empty() ? "-" : elevator_->faultReason().c_str());
-    u.text(x, y, b, elevator_->faultReason().empty() ? ident::TextDim : ident::Bad, sm, false); y += lh;
-    std::snprintf(b, sizeof(b), "shaft %s   rails at car %s   machine %s   peak decel %.2f g   impact %.1f m/s", elevator_->shaftDamaged() ? "DAMAGED" : "ok",
-                  elevator_->railsDamagedAtCar() ? "TORN OUT" : "ok", elevator_->machineFell() ? "FELL" : "ok", elevator_->peakDecel(), elevator_->impactSpeed());
+    std::snprintf(b, sizeof(b), "fault: %s", el->faultReason().empty() ? "-" : el->faultReason().c_str());
+    u.text(x, y, b, el->faultReason().empty() ? ident::TextDim : ident::Bad, sm, false); y += lh;
+    std::snprintf(b, sizeof(b), "shaft %s   rails at car %s   machine %s   peak decel %.2f g   impact %.1f m/s", el->shaftDamaged() ? "DAMAGED" : "ok",
+                  el->railsDamagedAtCar() ? "TORN OUT" : "ok", el->machineFell() ? "FELL" : "ok", el->peakDecel(), el->impactSpeed());
     u.text(x, y, b, ident::Text, sm, false); y += lh;
-    const auto& lg = elevator_->log;
+    const auto& lg = el->log;
     for (size_t i = lg.size() > 5 ? lg.size() - 5 : 0; i < lg.size(); ++i) { u.text(x, y, lg[i], ident::TextMute, sm, false); y += lh; }
 }
 
 bool Game::elevatorCommand(const std::string& cmd) {
-    // Development build only: the official release never exposes these as player cheats
     if (!devEdition()) return false;
     std::istringstream in(cmd);
     std::string head, a, b;
     in >> head >> a >> b;
-    if (!elevator_) { hint("No elevator here: it is installed in the 20-storey tower of the Destruction Laboratory.", 3.0f); return true; }
-    ElevatorSystem& e = *elevator_;
+    ElevatorSystem* el = nearestElevator(player_.eye());
+    if (!el) { hint("No qualifying medium/tall building elevators installed in this loaded area yet.", 3.0f); return true; }
+    ElevatorSystem& e = *el;
     if (a.empty() || a == "help") {
         hint("/elevator panel | goto N | place N | break N | break all | safety on/off | governor trip | brake on/off | motor fail | power off/on | "
              "load KG | counterweight KG | torque NM | door block/free | estop | reset | test ropes_one_by_one|free_fall_safety|free_fall_unprotected|motor_failure|power_loss", 8.0f);
     } else if (a == "panel") elevatorPanel_ = !elevatorPanel_;
     else if (a == "goto") e.selectFloor(std::atoi(b.c_str()));
-    else if (a == "place") e.teleportCar(std::atoi(b.c_str()));   // move the car (and the counterweight, ropes) to a landing
+    else if (a == "place") e.teleportCar(std::atoi(b.c_str()));
     else if (a == "governor") e.tripGovernor();
     else if (a == "break") { if (b == "all") e.breakAll(); else e.breakRope(std::atoi(b.c_str()) - 1); }
     else if (a == "safety") e.setSafetyGear(b != "off");

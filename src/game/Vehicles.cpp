@@ -461,16 +461,22 @@ void VehicleSystem::shutdown(Simulation* sim) {
     auto& bi = sim->physics().bi();
     for (auto& v : vehicles_) {
         if (!v.bodyId.IsInvalid()) {
-            bi.RemoveBody(v.bodyId);
-            bi.DestroyBody(v.bodyId);
+            if (bi.IsAdded(v.bodyId)) {
+                bi.RemoveBody(v.bodyId);
+                bi.DestroyBody(v.bodyId);
+            }
             v.bodyId = JPH::BodyID();
         }
     }
+    vehicles_.clear();
     if (!icbm_.bodyId.IsInvalid()) {
-        bi.RemoveBody(icbm_.bodyId);
-        bi.DestroyBody(icbm_.bodyId);
+        if (bi.IsAdded(icbm_.bodyId)) {
+            bi.RemoveBody(icbm_.bodyId);
+            bi.DestroyBody(icbm_.bodyId);
+        }
         icbm_.bodyId = JPH::BodyID();
     }
+    icbmActive_ = false;
 }
 
 static JPH::BodyID makeKinematicBox(Simulation* sim, const Vec3& halfExt, const Vec3& pos, float yaw, uint64_t ud) {
@@ -483,7 +489,7 @@ static JPH::BodyID makeKinematicBox(Simulation* sim, const Vec3& halfExt, const 
     return sim->physics().bi().CreateAndAddBody(bcs, JPH::EActivation::Activate);
 }
 
-void VehicleSystem::init(MeshBank& bank, const ModelPak& pak, Simulation* sim, const Vec3& airbaseOrigin) {
+void VehicleSystem::init(MeshBank& bank, const ModelPak& pak, Simulation* sim, const Vec3& airbaseOrigin, bool spawnIcbm, const Vec3* icbmPosOverride, bool skipDefaultVehicles) {
     shutdown(sim);
     (void)pak;
     vehicles_.clear();
@@ -532,26 +538,123 @@ void VehicleSystem::init(MeshBank& bank, const ModelPak& pak, Simulation* sim, c
     if (sim) {
         if (const auto* hp = sim->data().findPoi("humvee_spawn")) humPos = Vec3(hp->x, hp->y, hp->z);
     }
-    spawnVeh(VehicleKind::Humvee, humPos, 0.0f);
-    spawnVeh(VehicleKind::BM21Grad, humPos + Vec3(10.0f, 0, 8.0f), 0.0f);
-    spawnVeh(VehicleKind::Yukon, humPos + Vec3(-12.0f, 0, 6.0f), 0.2f);
-    spawnVeh(VehicleKind::Savana, humPos + Vec3(-20.0f, 0, 10.0f), -0.3f);
+    if (!skipDefaultVehicles) {
+        spawnVeh(VehicleKind::Humvee, humPos, 0.0f);
+        spawnVeh(VehicleKind::BM21Grad, humPos + Vec3(10.0f, 0, 8.0f), 0.0f);
+        spawnVeh(VehicleKind::Yukon, humPos + Vec3(-12.0f, 0, 6.0f), 0.2f);
+        spawnVeh(VehicleKind::Savana, humPos + Vec3(-20.0f, 0, 10.0f), -0.3f);
+    }
 
     // Boats/yachts removed from custom vehicle pool (world uses built-in default boats).
 
-    Vec3 padPos = airbaseOrigin + Vec3(-55.0f, 0.0f, 45.0f);
-    if (sim) {
-        if (const auto* ip = sim->data().findPoi("icbm_pad")) padPos = Vec3(ip->x, ip->y, ip->z);
+    icbmActive_ = (spawnIcbm && icbmPosOverride != nullptr);
+    icbm_.phase = 0;
+    icbm_.hasTarget = false;
+    icbm_.curSpeedMs = 0.0f;
+    if (!icbmActive_) {
+        icbm_.status = "DISABLED BY MAP";
+        return;
     }
+    Vec3 padPos = *icbmPosOverride;
     bool wat = false;
     padPos.y = sampleGround(sim, padPos.x, padPos.z, padPos.y + 10.0f, wat);
     icbm_.padPos = padPos;
-    icbm_.pos = padPos + Vec3(0, 2.0f, 0);
+    icbm_.pos = padPos + Vec3(0, 1.25f, 0);
     icbm_.phase = 0;
     icbm_.hasTarget = false;
     icbm_.status = "READY ON PAD";
     icbm_.curSpeedMs = 0.0f;
-    icbm_.bodyId = makeKinematicBox(sim, Vec3(1.1f, 9.0f, 1.1f), icbm_.padPos, 0.0f, makeUserData(BodyTag::Vehicle, 9999));
+
+    // Stamp 100% REAL, COLLIDABLE, DESTRUCTIBLE 25cm VOXEL ICBM Launch Complex directly into VoxelWorld!
+    if (sim) {
+        auto& V = sim->voxels();
+        V.loadAround(padPos, 28.0f);
+        const auto& pal = sim->data().palette;
+        auto pickPal = [&](uint8_t mat, uint8_t tr, uint8_t tg, uint8_t tb) -> uint8_t {
+            uint8_t best = 1;
+            int bestScore = 1e9;
+            for (size_t i = 1; i < pal.size(); ++i) {
+                if (pal[i].material != mat) continue;
+                int dr = (int)pal[i].r - (int)tr;
+                int dg = (int)pal[i].g - (int)tg;
+                int db = (int)pal[i].b - (int)tb;
+                int sc = dr * dr + dg * dg + db * db;
+                if (sc < bestScore) { bestScore = sc; best = (uint8_t)i; }
+            }
+            if (bestScore < 1e8) return best;
+            for (size_t i = 1; i < pal.size(); ++i) {
+                if (pal[i].material == world::MAT_AIR || pal[i].material == world::MAT_WATER_DECOR ||
+                    pal[i].material == world::MAT_GLASS || pal[i].material == world::MAT_FOLIAGE) continue;
+                int dr = (int)pal[i].r - (int)tr;
+                int dg = (int)pal[i].g - (int)tg;
+                int db = (int)pal[i].b - (int)tb;
+                int sc = dr * dr + dg * dg + db * db;
+                if (sc < bestScore) { bestScore = sc; best = (uint8_t)i; }
+            }
+            return best;
+        };
+        const uint8_t pConc   = pickPal(world::MAT_CONCRETE, 128, 130, 132);
+        const uint8_t pDark   = pickPal(world::MAT_CONCRETE, 68, 72, 76);
+        const uint8_t pSteel  = pickPal(world::MAT_STEEL, 48, 52, 58);
+        const uint8_t pGrate  = pickPal(world::MAT_STEEL, 30, 32, 36);
+        const uint8_t pYellow = pickPal(world::MAT_CONCRETE, 228, 184, 34);
+        const uint8_t pRed    = pickPal(world::MAT_CONCRETE, 198, 46, 38);
+        const uint8_t pLight  = pickPal(world::MAT_LIGHT, 255, 190, 90);
+
+        const float vs = world::gVoxelSize;
+        const float invVs = 1.0f / vs;
+        auto stamp = [&](float x0, float y0, float z0, float x1, float y1, float z1, uint8_t m) {
+            int ix0 = (int)std::floor((padPos.x + x0) * invVs), ix1 = (int)std::ceil((padPos.x + x1) * invVs);
+            int iy0 = (int)std::floor((padPos.y + y0) * invVs), iy1 = (int)std::ceil((padPos.y + y1) * invVs);
+            int iz0 = (int)std::floor((padPos.z + z0) * invVs), iz1 = (int)std::ceil((padPos.z + z1) * invVs);
+            for (int iz = iz0; iz < iz1; ++iz)
+                for (int ix = ix0; ix < ix1; ++ix)
+                    for (int iy = iy0; iy < iy1; ++iy)
+                        V.set(ix, iy, iz, m);
+        };
+
+        // 1. Reinforced 18m x 18m concrete launch apron (anchored 0.75m underground, rising +1.0m)
+        stamp(-9.0f, -0.75f, -9.0f,  9.0f, 1.0f,  9.0f, pConc);
+        // 2. Deep recessed scorched flame trench running along Z underneath missile nozzles
+        stamp(-2.0f,  0.00f, -8.5f,  2.0f, 1.05f, 8.5f, world::MAT_AIR);
+        stamp(-2.0f, -0.75f, -8.5f,  2.0f, 0.25f, 8.5f, pGrate);
+        // 3. Raised steel launch collar ring framing the missile base
+        stamp(-2.75f, 0.95f, -2.75f, 2.75f, 1.45f, 2.75f, pSteel);
+        stamp(-1.75f, 0.95f, -1.75f, 1.75f, 1.50f, 1.75f, world::MAT_AIR);
+        // 4. Hazard yellow/black caution stripe border around the concrete deck
+        stamp(-8.75f, 0.95f, -8.75f,  8.75f, 1.05f, -8.0f, pYellow);
+        stamp(-8.75f, 0.95f,  8.0f,   8.75f, 1.05f,  8.75f, pYellow);
+        stamp(-8.75f, 0.95f, -8.0f,  -8.0f,  1.05f,  8.0f, pYellow);
+        stamp( 8.0f,  0.95f, -8.0f,   8.75f, 1.05f,  8.0f, pYellow);
+        // 5. Concrete blast deflector walls at pad edges
+        stamp(-7.5f, 1.0f, -8.5f, -3.5f, 2.25f, -7.75f, pDark);
+        stamp( 3.5f, 1.0f, -8.5f,  7.5f, 2.25f, -7.75f, pDark);
+        stamp(-7.5f, 1.0f,  7.75f,-3.5f, 2.25f,  8.5f,  pDark);
+        stamp( 3.5f, 1.0f,  7.75f, 7.5f, 2.25f,  8.5f,  pDark);
+        // 6. 14m Steel Umbilical Service Gantry Tower next to the ICBM (+X side)
+        const float tx0 = 4.25f, tx1 = 6.5f, tz0 = -1.25f, tz1 = 1.25f;
+        stamp(tx0, 1.0f, tz0, tx0 + 0.5f, 14.5f, tz0 + 0.5f, pSteel);
+        stamp(tx1 - 0.5f, 1.0f, tz0, tx1, 14.5f, tz0 + 0.5f, pSteel);
+        stamp(tx0, 1.0f, tz1 - 0.5f, tx0 + 0.5f, 14.5f, tz1, pSteel);
+        stamp(tx1 - 0.5f, 1.0f, tz1 - 0.5f, tx1, 14.5f, tz1, pSteel);
+        // Maintenance platforms every 3.5m + retractable umbilical arms toward missile
+        for (float py : {4.25f, 7.75f, 11.25f, 14.25f}) {
+            stamp(tx0, py, tz0, tx1, py + 0.35f, tz1, pYellow);
+            if (py < 13.0f) {
+                stamp(1.35f, py + 0.1f, -0.35f, tx0, py + 0.45f, 0.35f, pRed);
+            }
+        }
+        // Aviation red warning beacon on top of gantry tower
+        stamp(tx0 + 0.75f, 14.6f, -0.25f, tx0 + 1.25f, 15.1f, 0.25f, pLight);
+        // 7. Four concrete perimeter corner bollards
+        for (float bx : {-8.25f, 8.0f}) {
+            for (float bz : {-8.25f, 8.0f}) {
+                stamp(bx, 1.0f, bz, bx + 0.5f, 2.0f, bz + 0.5f, pRed);
+            }
+        }
+    }
+
+    icbm_.bodyId = makeKinematicBox(sim, Vec3(1.1f, 9.0f, 1.1f), icbm_.pos, 0.0f, makeUserData(BodyTag::Vehicle, 9999));
 }
 
 void VehicleSystem::spawnConvoy(const Vec3& nearPos, int count, Simulation* sim) {
@@ -640,7 +743,7 @@ Vehicle* VehicleSystem::findBm21() {
 }
 
 bool VehicleSystem::launchIcbm() {
-    if (icbm_.phase != 0 || !icbm_.hasTarget) return false;
+    if (!icbmActive_ || icbm_.phase != 0 || !icbm_.hasTarget) return false;
     icbm_.phase = 1;
     icbm_.countdown = 3.5f;
     icbm_.flightT = 0.0f;
@@ -1414,7 +1517,7 @@ void VehicleSystem::damageNear(const Vec3& pos, float radius, float power, const
 }
 
 bool VehicleSystem::getIcbmRayHit(const Vec3& ro, const Vec3& rd, float maxT, float& outT, Vec3& outPoint, Vec3& outNormal) const {
-    if (icbm_.phase > 2) return false;
+    if (!icbmActive_ || icbm_.phase > 2) return false;
     Vec3 axis = normalize(length(icbm_.dir) > 0.1f ? icbm_.dir : Vec3(0, 1, 0));
     Vec3 segA = icbm_.pos;
     Vec3 segB = icbm_.pos + axis * 20.0f;
@@ -1667,7 +1770,8 @@ void VehicleSystem::emitFrame(FrameData& f, const ModelPak& pak, const Vec3& cam
     }
 
     // ICBM Silo Pad & Missile
-    put(procPad_, matTranslate(icbm_.padPos), Vec3(1, 1, 1));
+    // Real 25cm destructible voxel ICBM launch pad is stamped directly into VoxelWorld in init()!
+    if (!icbmActive_) return;
     const CookedAsset* icbmAsset = pak.find("ordnance_icbm");
     int icbmMesh = (!hasVoxelIcbm_ && icbmAsset && icbmAsset->lodMesh[0] >= 0) ? icbmAsset->lodMesh[0] : procIcbm_;
     Mat4 mIcbm = matTranslate(icbm_.pos);

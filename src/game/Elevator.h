@@ -63,6 +63,11 @@ public:
     ~ElevatorSystem();
     // Installs the elevator in lift shaft A of the laboratory tower (the generator's layout, checked against the voxels).
     bool installLabTower(const world::Building& tower);
+    // Installs a full-scale voxel traction elevator inside any qualifying medium or tall building across any map.
+    bool installBuilding(const world::Building& b);
+    static bool qualifiesForElevator(const world::Building& b);
+    static constexpr int maxElevatorsPerMap() { return 24; }
+    uint32_t buildingId() const { return buildingId_; }
     // Reserves both lift shafts' landing openings with the door system before it scans the world (so the scanner never turns
     // a landing leaf into an ordinary hinged door). Call right after the door system is made.
     static void claimLabTower(const world::Building& tower, DoorSystem& doors);
@@ -170,13 +175,14 @@ private:
     DoorSystem& doors_;
     ScriptHost* scripts_;
     bool installed_ = false;
+    uint32_t buildingId_ = 0;
     // geometry (world metres): the shaft, the car's and counterweight's footprints, the machine
     Vec3 shaftMin_, shaftMax_;
     float doorX_ = 0, doorZ0_ = 0, doorZ1_ = 0;       // the landing openings (west wall)
-    Vec3 carHalf_{0.8f, 1.2f, 0.75f};                  // car body half extents (x: depth, z: width)
+    Vec3 carHalf_{1.12f, 1.35f, 1.18f};                  // car body half extents (x: depth, z: width)
     float carX_ = 0, carZ_ = 0;                        // car centre in plan
     float cwX_ = 0, cwZ_ = 0;                          // counterweight centre in plan
-    float sheaveY_ = 0, sheaveX_ = 0, sheaveZ_ = 0, sheaveR_ = 0.32f, deflX_ = 0, deflR_ = 0.30f;
+    float sheaveY_ = 0, sheaveX_ = 0, sheaveZ_ = 0, sheaveR_ = 0.45f, deflX_ = 0, deflR_ = 0.34f;
     float machineFloorY_ = 0;
     float pitY_ = 0;                                   // pit floor
     std::vector<float> landingY_;
@@ -189,8 +195,8 @@ private:
     float l1_0_ = 0, l2_0_ = 0;                        // unstretched rope lengths at u = 0
     float carEmpty_ = 1150.0f, carLoad_ = 0.0f, cwMass_ = 1600.0f;
     float ropeEA_ = 4.2e6f, ropeKgPerM_ = 0.35f;
-    float J_ = 18.0f;                                  // machine rotor + sheave inertia (kg m^2)
-    float motorMaxT_ = 3200.0f, brakeMaxT_ = 6000.0f;
+    float J_ = 28.0f;                                  // machine rotor + sheave inertia (kg m^2)
+    float motorMaxT_ = 4500.0f, brakeMaxT_ = 8500.0f;
     float rated_ = 2.0f, accel_ = 0.9f;
     float motorT_ = 0, brakeT_ = 0;
     bool brakeOn_ = true, brakeEnabled_ = true, safetyEnabled_ = true, safetyEngaged_ = false, governorTripped_ = false;
@@ -203,7 +209,7 @@ private:
     int dir_ = 0, targetFloor_ = -1;
     std::vector<uint8_t> calls_;
     float stateT_ = 0, dwell_ = 3.0f, t_ = 0;
-    float carDoor_ = 0, carDoorMax_ = 0.9f;
+    float carDoor_ = 0, carDoorMax_ = 0.78f;
     bool doorTestBlock_ = false;
     bool playerIn_ = false;
     std::string fault_;
@@ -213,7 +219,7 @@ private:
     std::string test_;
     float testT_ = 0, testPrev_ = -1;
     // bodies
-    JPH::BodyID carBody_, cwBody_, carDoorBody_;
+    JPH::BodyID carBody_, cwBody_, carDoorBody_, carDoorBody2_;
     float sheaveCar_ = 0, sheaveCw_ = 0;              // summed rope tensions at the sheave, car and counterweight side
     bool rescue_ = false, doorsReleased_ = false, landingBroken_ = false;
     uint64_t carved_ = 0;

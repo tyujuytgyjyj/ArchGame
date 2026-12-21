@@ -1,0 +1,57 @@
+{
+  "id": "container_20ft_tank",
+  "category": "containers",
+  "voxel_size": 0.0625,
+  "agvox_file": "container_20ft_tank.agvox",
+  "agvox_bytes": 24389,
+  "dimensions_vox": [
+    39,
+    42,
+    97
+  ],
+  "dimensions_m": [
+    2.4375,
+    2.625,
+    6.0625
+  ],
+  "local_bounds_vox": [
+    -19,
+    0,
+    -48,
+    20,
+    42,
+    49
+  ],
+  "pivot_vox": [
+    19.5,
+    0.0,
+    48.5
+  ],
+  "pivot_offset_m": [
+    0.0312,
+    0.0,
+    0.0312
+  ],
+  "solid_voxels": 82797,
+  "rle_bytes": 24351,
+  "palette_indices": [
+    93,
+    96,
+    98,
+    100,
+    185,
+    193,
+    207
+  ],
+  "palette_names": [
+    "steel_dark_0",
+    "steel_grey_0",
+    "steel_grey_2",
+    "steel_rust_1",
+    "paint_silver",
+    "paint_police_navy",
+    "marking_yellow"
+  ],
+  "movable_parts": [],
+  "notes": ""
+}

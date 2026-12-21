@@ -40,7 +40,11 @@ void Props::init(const world::World& w, const MaterialTables& mt) {
         if (!boxes.empty()) shapes_[i] = makeBodyShape(boxes, m);
         const std::string& nm = w.propTemplates[i].name;
         bool veh = nm.rfind("sedan", 0) == 0 || nm.rfind("suv", 0) == 0 || nm.rfind("van", 0) == 0 ||
-                   nm.rfind("pickup", 0) == 0 || nm.rfind("police", 0) == 0 || nm.rfind("taxi", 0) == 0 || nm == "bus";
+                   nm.rfind("pickup", 0) == 0 || nm.rfind("police", 0) == 0 || nm.rfind("taxi", 0) == 0 || nm == "bus" ||
+                   nm.rfind("semi_tractor", 0) == 0 || nm.rfind("chassis_trailer", 0) == 0 || nm.rfind("man_tgx_trailer", 0) == 0 ||
+                   nm.rfind("flatbed_truck", 0) == 0 || nm.rfind("reach_stacker", 0) == 0 ||
+                   nm.rfind("forklift", 0) == 0 || nm.rfind("diesel_locomotive", 0) == 0 ||
+                   nm.rfind("flatcar", 0) == 0 || nm.rfind("grain_hopper", 0) == 0;
         vehicle_[i] = veh;
         if (veh) vehicleList_.push_back(i);
     }
@@ -68,12 +72,35 @@ Mat4 Props::instanceModel(uint32_t i) const {
     return Mat4::translation(o) * Mat4::rotation(r) * Mat4::scale(Vec3(t.voxelSize));
 }
 
+
+void Props::moveInstance(uint32_t i, float oldX, float oldZ, float /*newX*/, float /*newY*/, float /*newZ*/, float /*newYaw*/, Physics& physics) {
+    if (!w_ || i >= w_->props.size() || (i < removed_.size() && removed_[i])) return;
+    const auto& p = w_->props[i];
+    int oldCx = (int)std::floor(oldX / kCell), oldCz = (int)std::floor(oldZ / kCell);
+    int newCx = (int)std::floor(p.x / kCell), newCz = (int)std::floor(p.z / kCell);
+    if (oldCx != newCx || oldCz != newCz) {
+        auto it = grid_.find(packVoxel(oldCx, 0, oldCz));
+        if (it != grid_.end()) {
+            auto& v = it->second;
+            v.erase(std::remove(v.begin(), v.end(), i), v.end());
+        }
+        grid_[packVoxel(newCx, 0, newCz)].push_back(i);
+    }
+    auto cit = colliders_.find(i);
+    if (cit != colliders_.end() && !cit->second.IsInvalid()) {
+        Quat r;
+        Vec3 o = instanceOrigin(i, r);
+        physics.bi().SetPositionAndRotation(cit->second, toJR(o), toJ(r), JPH::EActivation::DontActivate);
+    }
+}
+
 int Props::instanceFromUserData(uint64_t ud) const {
     if (tagOf(ud) != BodyTag::StaticProp) return -1;
     return (int)idOf(ud);
 }
 
 int Props::update(const Vec3& focus, Physics& physics) {
+    if (!w_) return 0;
     const float addR = 70.0f, dropR = 95.0f;
     auto& bi = physics.bi();
     // drop far colliders
@@ -117,15 +144,27 @@ int Props::update(const Vec3& focus, Physics& physics) {
 }
 
 void Props::shutdown(Physics& physics) {
+    auto& bi = physics.bi();
     for (auto& kv : colliders_) {
-        physics.bi().RemoveBody(kv.second);
-        physics.bi().DestroyBody(kv.second);
+        if (!kv.second.IsInvalid() && bi.IsAdded(kv.second)) {
+            bi.RemoveBody(kv.second);
+            bi.DestroyBody(kv.second);
+        }
     }
     colliders_.clear();
+    grid_.clear();
+    removed_.clear();
+    removedCount_ = 0;
+    vehicleList_.clear();
+    vehicle_.clear();
+    meshes_.clear();
+    shapes_.clear();
+    w_ = nullptr;
+    mt_ = nullptr;
 }
 
 uint32_t Props::convert(uint32_t i, Destruction& d, Physics& physics, const Vec3& vel, const Vec3& angVel) {
-    if (i >= removed_.size() || removed_[i]) return 0;
+    if (!w_ || i >= removed_.size() || removed_[i]) return 0;
     auto it = colliders_.find(i);
     if (it != colliders_.end()) {
         physics.bi().RemoveBody(it->second);
@@ -141,6 +180,7 @@ uint32_t Props::convert(uint32_t i, Destruction& d, Physics& physics, const Vec3
 }
 
 void Props::blast(const Vec3& c, float radius, float power, Destruction& d, Physics& physics) {
+    if (!w_) return;
     float reach = radius * 2.4f;
     int c0x = (int)std::floor((c.x - reach) / kCell), c1x = (int)std::floor((c.x + reach) / kCell);
     int c0z = (int)std::floor((c.z - reach) / kCell), c1z = (int)std::floor((c.z + reach) / kCell);
@@ -174,6 +214,7 @@ void Props::blast(const Vec3& c, float radius, float power, Destruction& d, Phys
 
 void Props::visible(const Vec3& cam, float radius, std::vector<PropDraw>& out) const {
     out.clear();
+    if (!w_) return;
     int c0x = (int)std::floor((cam.x - radius) / kCell), c1x = (int)std::floor((cam.x + radius) / kCell);
     int c0z = (int)std::floor((cam.z - radius) / kCell), c1z = (int)std::floor((cam.z + radius) / kCell);
     for (int cz = c0z; cz <= c1z; ++cz)

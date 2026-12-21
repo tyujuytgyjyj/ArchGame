@@ -1,0 +1,65 @@
+{
+  "id": "container_40ft_reefer",
+  "category": "containers",
+  "voxel_size": 0.0625,
+  "agvox_file": "container_40ft_reefer.agvox",
+  "agvox_bytes": 52976,
+  "dimensions_vox": [
+    39,
+    46,
+    196
+  ],
+  "dimensions_m": [
+    2.4375,
+    2.875,
+    12.25
+  ],
+  "local_bounds_vox": [
+    -19,
+    0,
+    -98,
+    20,
+    46,
+    98
+  ],
+  "pivot_vox": [
+    19.5,
+    0.0,
+    98.0
+  ],
+  "pivot_offset_m": [
+    0.0312,
+    0.0,
+    0.0
+  ],
+  "solid_voxels": 75004,
+  "rle_bytes": 52938,
+  "palette_indices": [
+    93,
+    96,
+    98,
+    106,
+    121,
+    126,
+    185,
+    197,
+    207,
+    228,
+    238
+  ],
+  "palette_names": [
+    "steel_dark_0",
+    "steel_grey_0",
+    "steel_grey_2",
+    "sheet_grey_1",
+    "container_white",
+    "wood_dark_1",
+    "paint_silver",
+    "light_green",
+    "marking_yellow",
+    "lam_black",
+    "pc_black"
+  ],
+  "movable_parts": [],
+  "notes": ""
+}

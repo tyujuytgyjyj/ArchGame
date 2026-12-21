@@ -369,6 +369,11 @@ bool parseMapJsonString(const std::string& jsonText, MapInfo& out, std::string& 
     if (const JVal* v = root.get("hidden"); v && v->type == JVal::Bool) out.hidden = v->b;
     if (const JVal* v = root.get("dev_only"); v && v->type == JVal::Bool) out.devOnly = v->b;
     if (const JVal* v = root.get("desert_sand"); v && v->type == JVal::Bool) out.desertSand = v->b;
+    if (const JVal* v = root.get("pure_voxel_terrain"); v && v->type == JVal::Bool) out.pureVoxelTerrain = v->b;
+    if (const JVal* v = root.get("spawn_icbm"); v && v->type == JVal::Bool) out.spawnIcbm = v->b;
+    if (const JVal* v = root.get("icbm_pos"); v && v->type == JVal::Array) {
+        out.hasIcbmPos = readVec3(v, out.icbmPos);
+    }
     if (const JVal* v = root.get("ambient_audio"); v && v->type == JVal::String) out.ambientAudio = v->str;
     if (const JVal* v = root.get("preview_image"); v && v->type == JVal::String) out.previewImage = v->str;
 

@@ -153,7 +153,7 @@ float Simulation::update(float dt, const Vec3& focus) {
     // uploads its share at its own pace (Destruction Quality -> maxRemeshPerFrame).
     destruction_->waitingChunks(meshes_->priority);
     const int maxRemesh = settings_.budget().maxRemeshPerFrame;
-    physics_->pruneFarChunkColliders(focus, 136.0f, 64);
+    // Keep colliders 1-to-1 with loaded chunks (freed cleanly in onChunkRemoved); pruning without re-enqueue left ghost walls!
     pumpMeshes(focus, (meshes_->backlog() > 128) ? std::max(64, maxRemesh * 6) : std::max(32, maxRemesh * 2), 96);
     double t1 = nowSeconds();
     stats_.streamMs = (float)((t1 - t0) * 1000.0);

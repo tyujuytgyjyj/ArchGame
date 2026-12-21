@@ -329,7 +329,7 @@ void Destruction::bulletHit(const Vec3& p, const Vec3& dir, float energy) {
     if (!v) return;
     float h = mt_.hardness[v];
     // how many joules it takes to break one voxel of this material
-    float needed = 150.0f + 9000.0f * h * h;
+    float needed = 90.0f + 2800.0f * h * h;  // Teardown-tuned dynamic voxel fragility (safe for static buildings)
     if (energy < needed) return;
     std::vector<Removed> rem;
     if (mt_.sound[v] == 2) {
@@ -348,6 +348,66 @@ void Destruction::bulletHit(const Vec3& p, const Vec3& dir, float energy) {
     }
     removeVoxels(rem, p - normalize(dir) * 0.3f, 0.6f, 5.0f, true);
     onWorldCarved(Vec3((float)x - 3, (float)y - 3, (float)z - 3), Vec3((float)x + 3, (float)y + 3, (float)z + 3));
+}
+
+float Destruction::vehicleRam(const Vec3& center, const Vec3& fwd, const Vec3& right,
+                              float halfWidth, float height, float momentum, int& outRemoved) {
+    outRemoved = 0;
+    if (momentum <= 0.1f) return 0.0f;
+    const Vec3 f = normalize(fwd);
+    const Vec3 r = normalize(right);
+    float budget = momentum;
+    const float maxBudget = momentum;
+    std::vector<Removed> rem;
+    rem.reserve(256);
+
+    const int nW = std::clamp((int)std::ceil((halfWidth * 2.0f) / VS), 2, 14);
+    const int nH = std::clamp((int)std::ceil(height / VS), 2, 12);
+    const int nD = 3; // ~0.75 m slice ahead of bumper
+    int minX = 1e9, minY = 1e9, minZ = 1e9, maxX = -1e9, maxY = -1e9, maxZ = -1e9;
+    bool hitUnbreakable = false;
+
+    for (int id = 0; id < nD && budget > 0.0f; ++id) {
+        const float dOff = (float)id * VS;
+        for (int ih = 0; ih < nH; ++ih) {
+            const float hOff = (float)ih * VS;
+            for (int iw = 0; iw < nW; ++iw) {
+                const float wOff = -halfWidth + ((float)iw + 0.5f) * (halfWidth * 2.0f / (float)nW);
+                Vec3 wp = center + f * dOff + r * wOff + Vec3(0.0f, hOff, 0.0f);
+                int vx = (int)std::floor(wp.x / VS);
+                int vy = (int)std::floor(wp.y / VS);
+                int vz = (int)std::floor(wp.z / VS);
+                uint8_t v = world_.get(vx, vy, vz);
+                if (!v) continue;
+                if (mt_.material[v] == world::MAT_FOUNDATION) { hitUnbreakable = true; budget = 0.0f; continue; }
+                const float h = mt_.hardness[v];
+                // Teardown-style 4-tier feel: Soft breaks effortlessly, Medium shatters cleanly, Hard stops vehicle
+                if (h >= 0.78f) {
+                    hitUnbreakable = true;
+                    budget -= 2.5f;
+                    continue;
+                }
+                const float cost = (h < 0.35f) ? (0.020f + 0.05f * h) : (0.09f + 0.28f * h * h);
+                if (budget < cost) continue;
+                budget -= cost;
+                rem.push_back({vx, vy, vz, v});
+                minX = std::min(minX, vx); maxX = std::max(maxX, vx);
+                minY = std::min(minY, vy); maxY = std::max(maxY, vy);
+                minZ = std::min(minZ, vz); maxZ = std::max(maxZ, vz);
+            }
+        }
+    }
+
+    if (!rem.empty()) {
+        outRemoved = (int)rem.size();
+        // Zero fire/explosion: throw broken voxel chunks straight forward in the truck's travel direction
+        const float debrisSpeed = std::clamp(3.0f + momentum * 0.12f, 3.0f, 12.0f);
+        removeVoxels(rem, center - f * 0.7f, std::max(1.2f, halfWidth + 0.8f), debrisSpeed, true);
+        onWorldCarved(Vec3((float)minX - 2, (float)minY - 2, (float)minZ - 2),
+                      Vec3((float)maxX + 2, (float)maxY + 2, (float)maxZ + 2));
+    }
+    if (hitUnbreakable && outRemoved == 0) return 0.0f;
+    return std::clamp(budget / maxBudget, 0.0f, 0.92f);
 }
 
 void Destruction::ignite(const Vec3& c, float radius) {

@@ -22,8 +22,8 @@ constexpr float kG = 9.81f;
 constexpr int kRopes = 6;
 constexpr int kChain = 24;
 constexpr float kSub = 1.0f / 1200.0f;     // physics sub-step of the machine and ropes
-constexpr float kCarHitch = 2.55f;         // rope hitch above the car floor (top of the car frame)
-constexpr float kCwHeight = 2.8f;
+constexpr float kCarHitch = 2.85f;         // rope hitch above the car floor (top of the car frame)
+constexpr float kCwHeight = 3.0f;
 constexpr float kMuAlpha = 0.20f * 3.14159265f;   // effective groove friction (undercut U-groove, ~0.2) x 180 deg wrap: traction limit T1/T2 = e^0.63 = 1.87
 constexpr float kHitch = 1.0e5f;                  // hitch spring of each rope (N/m): equalises the rope tensions
 constexpr float kRopeOnSheave = 20.0f;            // rope mass in the grooves (kg), moves with the sheave unless it slips
@@ -31,7 +31,8 @@ constexpr float kRopeDamp = 0.15f;                // damping of each span (fract
 // the generator's layout of the laboratory tower (tools/mapgen/destruction_lab.py): local coordinates of the box builder
 constexpr int kMargin = 16, kBy = 16, kFH = 26, kTS = 2, kFloors = 20;
 constexpr int kShaftX0 = 115, kShaftX1 = 143, kShaftZ0 = 83, kShaftZ1 = 109;   // lift shaft A (inside the core walls)
-constexpr int kDoorX0 = 112, kDoorZ0 = 89, kDoorZ1 = 103, kDoorH = 19;          // its landing openings in the core's west wall
+constexpr int kDoorX0 = 112, kDoorZ0 = 89, kDoorZ1 = 103, kDoorH = 19;
+constexpr float kDoorOpenHalf = 0.78f;   // half width of the bi-parting doorway (1.56 m clear)          // its landing openings in the core's west wall
 uint32_t rgbaf(float r, float g, float b) { return (uint32_t)(r * 255) | ((uint32_t)(g * 255) << 8) | ((uint32_t)(b * 255) << 16) | 0xFF000000u; }
 Quat alignY(const Vec3& d) {   // rotation taking +Y onto d
     const Vec3 y(0, 1, 0);
@@ -83,7 +84,7 @@ ElevatorSystem::ElevatorSystem(VoxelWorld& world, Physics& phys, Destruction& de
     : world_(world), phys_(phys), des_(des), doors_(doors), scripts_(scripts) {}
 
 ElevatorSystem::~ElevatorSystem() {
-    for (JPH::BodyID* b : {&carBody_, &cwBody_, &carDoorBody_})
+    for (JPH::BodyID* b : {&carBody_, &cwBody_, &carDoorBody_, &carDoorBody2_})
         if (!b->IsInvalid()) { phys_.bi().RemoveBody(*b); phys_.bi().DestroyBody(*b); }
 }
 
@@ -129,17 +130,17 @@ bool ElevatorSystem::installLabTower(const world::Building& tower) {
     machineFloorY_ = (ay + kBy + kFloors * kFH + kTS) * vs;
     landingY_.clear();
     for (int f = 0; f < kFloors; ++f) landingY_.push_back((ay + kBy + f * kFH + kTS) * vs);
-    // the car stands at the landing side of the shaft, centred on the openings; the counterweight at the back
-    carHalf_ = Vec3(0.72f, 1.25f, 0.82f);
-    carX_ = shaftMin_.x + 0.06f + carHalf_.x;
+    // Full-scale traction car filling the 3.50m x 3.25m shaft core cleanly; counterweight along the back wall
+    carHalf_ = Vec3(1.12f, 1.35f, 1.18f);   // 2.24m deep x 2.36m wide x 2.70m tall (2.3x floor area)
+    carX_ = shaftMin_.x + 0.08f + carHalf_.x;
     carZ_ = 0.5f * (doorZ0_ + doorZ1_);
-    cwX_ = shaftMax_.x - 0.32f;
+    cwX_ = shaftMax_.x - 0.36f;
     cwZ_ = carZ_;
-    sheaveR_ = 0.32f;
+    sheaveR_ = 0.45f;                       // 0.90m grooved traction sheave
     sheaveX_ = carX_ + sheaveR_;
     sheaveZ_ = carZ_;
-    sheaveY_ = machineFloorY_ + 0.95f;
-    deflR_ = 0.30f;
+    sheaveY_ = machineFloorY_ + 1.10f;
+    deflR_ = 0.34f;
     deflX_ = cwX_ - deflR_;
 
     // a pit under the lowest landing (1.5 m into the foundation) and rope holes through the machine-room floor
@@ -196,7 +197,7 @@ bool ElevatorSystem::installLabTower(const world::Building& tower) {
     {
         JPH::StaticCompoundShapeSettings cs;
         const Vec3 h = carHalf_;
-        const float t = 0.05f, open = 0.45f;   // wall thickness; half width of the door opening
+        const float t = 0.05f, open = kDoorOpenHalf;   // wall thickness; half width of the bi-parting opening
         cs.AddShape(JPH::Vec3(0, -h.y - t, 0), JPH::Quat::sIdentity(), new JPH::BoxShape(JPH::Vec3(h.x, t, h.z)));   // floor: its top flush with the landing sills
         cs.AddShape(JPH::Vec3(0, h.y - t, 0), JPH::Quat::sIdentity(), new JPH::BoxShape(JPH::Vec3(h.x, t, h.z)));
         cs.AddShape(JPH::Vec3(h.x - t, 0, 0), JPH::Quat::sIdentity(), new JPH::BoxShape(JPH::Vec3(t, h.y, h.z)));
@@ -212,21 +213,296 @@ bool ElevatorSystem::installLabTower(const world::Building& tower) {
             s.mUserData = makeUserData(BodyTag::Elevator, 1);
             carBody_ = phys_.bi().CreateAndAddBody(s, JPH::EActivation::Activate);
         }
-        JPH::BodyCreationSettings sd(new JPH::BoxShape(JPH::Vec3(0.02f, h.y - 0.2f, open), 0.01f), // (thin: its convex radius must not exceed the half thickness)
-                                     toJR(carCentre() + Vec3(-h.x - 0.03f, -0.15f, 0)),
+        const float leafHalfW = 0.5f * open;
+        JPH::BodyCreationSettings sd(new JPH::BoxShape(JPH::Vec3(0.025f, h.y - 0.18f, leafHalfW), 0.01f),
+                                     toJR(carCentre() + Vec3(-h.x - 0.03f, -0.16f, -leafHalfW)),
                                      JPH::Quat::sIdentity(), JPH::EMotionType::Kinematic, Layers::MOVING);
         sd.mUserData = makeUserData(BodyTag::Elevator, 2);
         carDoorBody_ = phys_.bi().CreateAndAddBody(sd, JPH::EActivation::Activate);
-        carDoorMax_ = 2.0f * open - 0.05f;
-        JPH::BodyCreationSettings sw(new JPH::BoxShape(JPH::Vec3(0.16f, 0.5f * kCwHeight, 0.55f)), toJR(Vec3(cwX_, yCw_ + 0.5f * kCwHeight, cwZ_)),
+        JPH::BodyCreationSettings sd2(new JPH::BoxShape(JPH::Vec3(0.025f, h.y - 0.18f, leafHalfW), 0.01f),
+                                      toJR(carCentre() + Vec3(-h.x - 0.03f, -0.16f, +leafHalfW)),
+                                      JPH::Quat::sIdentity(), JPH::EMotionType::Kinematic, Layers::MOVING);
+        sd2.mUserData = makeUserData(BodyTag::Elevator, 2);
+        carDoorBody2_ = phys_.bi().CreateAndAddBody(sd2, JPH::EActivation::Activate);
+        carDoorMax_ = open - 0.04f;
+        JPH::BodyCreationSettings sw(new JPH::BoxShape(JPH::Vec3(0.18f, 0.5f * kCwHeight, 0.72f)), toJR(Vec3(cwX_, yCw_ + 0.5f * kCwHeight, cwZ_)),
                                      JPH::Quat::sIdentity(), JPH::EMotionType::Kinematic, Layers::MOVING);
         sw.mUserData = makeUserData(BodyTag::Elevator, 3);
         cwBody_ = phys_.bi().CreateAndAddBody(sw, JPH::EActivation::Activate);
     }
+    buildingId_ = tower.id;
     installed_ = true;
     state_ = State::Idle;
     say("installed in lift shaft A: 20 landings, 6 ropes 10 mm (breaking load 62 kN each), car " + std::to_string((int)carEmpty_) +
-        " kg, counterweight " + std::to_string((int)cwMass_) + " kg, traction sheave 640 mm, rated 2.0 m/s");
+        " kg, counterweight " + std::to_string((int)cwMass_) + " kg, full-scale voxel cab 2.24x2.36x2.70m, traction sheave 900 mm, rated 2.0 m/s");
+    return true;
+}
+
+bool ElevatorSystem::qualifiesForElevator(const world::Building& b) {
+    if (b.floors < 3) return false;
+    switch (b.kind) {
+        case world::BK_TOWER:
+        case world::BK_OFFICE:
+        case world::BK_APARTMENT:
+        case world::BK_HQ:
+            break;
+        case world::BK_WAREHOUSE:
+            if (b.floors < 4) return false;
+            break;
+        default:
+            return false;
+    }
+    const float wX = b.x1 - b.x0;
+    const float wZ = b.z1 - b.z0;
+    const float hY = b.topY - b.baseY;
+    return wX >= 10.0f && wZ >= 10.0f && hY >= 10.5f;
+}
+
+bool ElevatorSystem::installBuilding(const world::Building& b) {
+    if (installed_ || !qualifiesForElevator(b)) return false;
+    const float vs = VS;
+    const float wX = b.x1 - b.x0;
+    const float wZ = b.z1 - b.z0;
+    const int nFloors = std::clamp((int)b.floors, 3, 40);
+
+    // Shaft interior footprint cleanly centered inside the building core
+    const float shaftWX = std::clamp(wX - 3.6f, 2.50f, 3.50f);
+    const float shaftWZ = std::clamp(wZ - 3.6f, 2.50f, 3.25f);
+    const float cx = 0.5f * (b.x0 + b.x1);
+    const float cz = 0.5f * (b.z0 + b.z1);
+
+    shaftMin_ = Vec3(cx - 0.5f * shaftWX, b.baseY, cz - 0.5f * shaftWZ);
+    shaftMax_ = Vec3(cx + 0.5f * shaftWX, b.topY, cz + 0.5f * shaftWZ);
+    doorX_ = shaftMin_.x;
+    const float openHalf = std::min(kDoorOpenHalf, 0.5f * shaftWZ - 0.45f);
+    doorZ0_ = cz - openHalf - 0.08f;
+    doorZ1_ = cz + openHalf + 0.08f;
+
+    // 1) SNAP GROUND FLOOR TO THE EXACT REAL SOLID LOBBY/GROUND VOXEL (no floating/raised doorstep!)
+    float groundY = b.baseY;
+    {
+        const int gx = (int)std::floor((doorX_ - 0.65f) / vs);
+        const int gz = (int)std::floor(cz / vs);
+        const int gyBase = (int)std::floor(b.baseY / vs);
+        bool found = false;
+        // Look up to +0.75m / -0.75m around baseY for the top surface of the solid floor voxel
+        for (int dy = 6; dy >= -6; --dy) {
+            if (world_.get(gx, gyBase + dy, gz) != 0 && world_.get(gx, gyBase + dy + 1, gz) == 0) {
+                groundY = (gyBase + dy + 1) * vs;
+                found = true;
+                break;
+            }
+        }
+        if (!found) groundY = b.baseY;
+    }
+
+    // 2) CLAMP ROOF HEIGHT TO ACTUAL BUILDING ROOF (ignore tall thin spires/antennas above roof!)
+    float actualTopY = b.topY;
+    {
+        const int rx0 = (int)std::floor(shaftMin_.x / vs);
+        const int rx1 = (int)std::floor(shaftMax_.x / vs);
+        const int rz0 = (int)std::floor(shaftMin_.z / vs);
+        const int rz1 = (int)std::floor(shaftMax_.z / vs);
+        const int yMax = (int)std::floor(b.topY / vs) + 1;
+        const int yMin = (int)std::floor((groundY + 6.0f) / vs);
+        for (int y = yMax; y >= yMin; --y) {
+            int solid = 0, total = 0;
+            for (int x = rx0; x <= rx1; x += 4)
+                for (int z = rz0; z <= rz1; z += 4) {
+                    ++total;
+                    if (world_.get(x, y, z) != 0) ++solid;
+                }
+            // Real roof slab has broad solid coverage (> 40%); antennas/parapets do not!
+            if (total > 0 && solid * 10 >= total * 4) {
+                actualTopY = (y + 1) * vs;
+                break;
+            }
+        }
+        // Extra safety cap so a shaft can NEVER shoot absurdly high into the sky
+        const float maxAllowedH = std::max(9.5f, std::min(b.topY - groundY, (float)nFloors * 4.2f));
+        actualTopY = std::clamp(actualTopY, groundY + 8.5f, groundY + maxAllowedH);
+    }
+
+    const float usableH = std::max(6.0f, actualTopY - groundY);
+    const float floorH = std::max(2.6f, usableH / (float)nFloors);
+
+    landingY_.clear();
+    for (int f = 0; f < nFloors; ++f) {
+        const float fy = groundY + f * floorH;
+        if (f > 0 && fy + 2.65f > actualTopY) break;   // never put a landing above the actual roof!
+        landingY_.push_back(fy);
+    }
+    if (landingY_.size() < 2) {
+        landingY_.clear();
+        landingY_.push_back(groundY);
+        landingY_.push_back(groundY + std::max(2.8f, usableH * 0.5f));
+    }
+    const int effFloors = (int)landingY_.size();
+    machineFloorY_ = std::max(actualTopY, landingY_.back() + 2.95f);
+    pitY_ = groundY - 1.25f;
+
+    carHalf_ = Vec3(
+        std::clamp(0.5f * (shaftWX - 1.15f), 0.72f, 1.12f),
+        std::clamp(0.5f * floorH - 0.25f, 1.12f, 1.35f),
+        std::clamp(0.5f * (shaftWZ - 0.85f), 0.78f, 1.18f));
+    carX_ = shaftMin_.x + 0.08f + carHalf_.x;
+    carZ_ = cz;
+    cwX_ = shaftMax_.x - 0.36f;
+    cwZ_ = cz;
+    sheaveR_ = 0.45f;
+    sheaveX_ = carX_ + sheaveR_;
+    sheaveZ_ = cz;
+    sheaveY_ = machineFloorY_ + 1.05f;
+    deflR_ = 0.34f;
+    deflX_ = cwX_ - deflR_;
+
+    // Sample building wall material so the concrete shaft core matches the map palette seamlessly
+    uint8_t coreMat = 1;
+    {
+        const int mx = (b.aabbMin[0] + b.aabbMax[0]) / 2;
+        const int mz = (b.aabbMin[2] + b.aabbMax[2]) / 2;
+        for (int dy = 1; dy <= 6; ++dy) {
+            const uint8_t v = world_.get(mx, b.aabbMin[1] + dy, mz);
+            if (v != 0) { coreMat = v; break; }
+        }
+        if (coreMat == 0) coreMat = 1;
+    }
+
+    const int sx0 = (int)std::floor(shaftMin_.x / vs), sx1 = (int)std::ceil(shaftMax_.x / vs);
+    const int sz0 = (int)std::floor(shaftMin_.z / vs), sz1 = (int)std::ceil(shaftMax_.z / vs);
+    const int syPit = (int)std::floor(pitY_ / vs);
+    const int syMach = (int)std::floor(machineFloorY_ / vs);
+    const int syPentTop = syMach + (int)std::ceil(2.6f / vs);
+    const int wallT = 2;
+
+    uint64_t carved = 0;
+
+    // A) BUILD REAL DESTRUCTIBLE CONCRETE SHAFT CORE WALLS (pit -> compact rooftop penthouse)
+    for (int y = syPit - 2; y <= syPentTop; ++y) {
+        for (int z = sz0 - wallT; z < sz1 + wallT; ++z) {
+            for (int x = sx0 - wallT; x < sx1 + wallT; ++x) {
+                const bool inShaftX = (x >= sx0 && x < sx1);
+                const bool inShaftZ = (z >= sz0 && z < sz1);
+                if (!(inShaftX && inShaftZ)) {
+                    if (world_.get(x, y, z) == 0) world_.set(x, y, z, coreMat);
+                }
+            }
+        }
+    }
+
+    // B) BUILD SOLID CONCRETE PIT FLOOR SLAB, MACHINE-ROOM FLOOR SLAB, & PENTHOUSE ROOF
+    for (int z = sz0 - wallT; z < sz1 + wallT; ++z) {
+        for (int x = sx0 - wallT; x < sx1 + wallT; ++x) {
+            for (int y = syPit - 2; y < syPit; ++y)
+                if (world_.get(x, y, z) == 0) world_.set(x, y, z, coreMat);
+            for (int y = syMach - 3; y < syMach; ++y)
+                if (world_.get(x, y, z) == 0) world_.set(x, y, z, coreMat);
+            for (int y = syPentTop - 1; y <= syPentTop; ++y)
+                if (world_.get(x, y, z) == 0) world_.set(x, y, z, coreMat);
+        }
+    }
+
+    // C) CARVE CLEAN SHAFT & MACHINE ROOM INTERIOR
+    for (int y = syPit; y < syMach - 3; ++y)
+        for (int z = sz0; z < sz1; ++z)
+            for (int x = sx0; x < sx1; ++x)
+                if (world_.get(x, y, z)) { world_.set(x, y, z, 0); ++carved; }
+
+    for (int y = syMach; y < syPentTop - 1; ++y)
+        for (int z = sz0; z < sz1; ++z)
+            for (int x = sx0; x < sx1; ++x)
+                if (world_.get(x, y, z)) { world_.set(x, y, z, 0); ++carved; }
+
+    // D) CARVE WIDE WALK-IN LOBBY CORRIDOR & DOORWAY + SOLID FLOOR SILL ON EVERY STOREY
+    const int dx0 = sx0 - wallT - 6, dx1 = sx0;   // generous 0.75m+ approach corridor so walls never block access
+    const int dz0 = (int)std::floor(doorZ0_ / vs), dz1 = (int)std::ceil(doorZ1_ / vs);
+    const int doorH = std::max(16, (int)std::floor(2.35f / vs));
+    for (int f = 0; f < effFloors; ++f) {
+        const int fy0 = (int)std::floor(landingY_[(size_t)f] / vs);
+        // Ensure a solid floor sill right outside the landing doorway
+        for (int z = dz0; z < dz1; ++z)
+            for (int x = dx0; x < sx0; ++x)
+                if (world_.get(x, fy0 - 1, z) == 0) world_.set(x, fy0 - 1, z, coreMat);
+        // Carve clear doorway & approach corridor
+        for (int y = fy0; y < fy0 + doorH; ++y)
+            for (int z = dz0; z < dz1; ++z)
+                for (int x = dx0; x < dx1; ++x)
+                    if (world_.get(x, y, z)) { world_.set(x, y, z, 0); ++carved; }
+    }
+
+    // E) CARVE SMALL ROPE SLOTS THROUGH MACHINE-ROOM FLOOR (ONLY AT ROPE DROPS)
+    for (float hx : {carX_, cwX_})
+        for (int y = syMach - 3; y < syMach; ++y)
+            for (int z = (int)std::floor((cz - 0.30f) / vs); z <= (int)std::floor((cz + 0.30f) / vs); ++z)
+                for (int x = (int)std::floor((hx - 0.16f) / vs); x <= (int)std::floor((hx + 0.16f) / vs); ++x)
+                    if (world_.get(x, y, z)) { world_.set(x, y, z, 0); ++carved; }
+
+    if (carved) des_.bookToFittings(carved);
+    carved_ = carved;
+
+    landingDoors_.assign(effFloors, 0);
+    railOk_.assign(effFloors, 1);
+    calls_.assign(effFloors, 0);
+
+    ropes_.assign(kRopes, ElevatorRope());
+    for (int i = 0; i < kRopes; ++i) {
+        ropes_[(size_t)i].slack = 0.0015f * (float)((i * 7 + 3) % 5 - 2);
+        ropes_[(size_t)i].breakN = 62000.0f * (0.97f + 0.015f * (float)((i * 5) % 4));
+    }
+    yCar_ = landingY_[0];
+    const float d1Top = sheaveY_ - (landingY_.back() + kCarHitch);
+    const float deflY = machineFloorY_ + 0.35f;
+    const float d2Bot = deflY - (pitY_ + 0.75f + kCwHeight);
+    const float lTot = std::max(3.5f, d1Top + d2Bot);
+    const float d1 = std::max(0.5f, sheaveY_ - (yCar_ + kCarHitch));
+    const float d2 = std::max(0.5f, lTot - d1);
+    yCw_ = deflY - d2 - kCwHeight;
+    u_ = 0; vRope_ = 0; theta_ = 0; omega_ = 0;
+    retension(d1, d2);
+
+    // Real Jolt kinematic bodies (car shell + bi-parting leaves + counterweight)
+    {
+        JPH::StaticCompoundShapeSettings cs;
+        const Vec3 h = carHalf_;
+        const float t = 0.05f, open = std::min(kDoorOpenHalf, h.z - 0.16f);
+        cs.AddShape(JPH::Vec3(0, -h.y - t, 0), JPH::Quat::sIdentity(), new JPH::BoxShape(JPH::Vec3(h.x, t, h.z)));
+        cs.AddShape(JPH::Vec3(0, h.y - t, 0), JPH::Quat::sIdentity(), new JPH::BoxShape(JPH::Vec3(h.x, t, h.z)));
+        cs.AddShape(JPH::Vec3(h.x - t, 0, 0), JPH::Quat::sIdentity(), new JPH::BoxShape(JPH::Vec3(t, h.y, h.z)));
+        cs.AddShape(JPH::Vec3(0, 0, h.z - t), JPH::Quat::sIdentity(), new JPH::BoxShape(JPH::Vec3(h.x, h.y, t)));
+        cs.AddShape(JPH::Vec3(0, 0, -h.z + t), JPH::Quat::sIdentity(), new JPH::BoxShape(JPH::Vec3(h.x, h.y, t)));
+        const float side = std::max(0.05f, 0.5f * (h.z - open));
+        cs.AddShape(JPH::Vec3(-h.x + t, 0, h.z - side), JPH::Quat::sIdentity(), new JPH::BoxShape(JPH::Vec3(t, h.y, side)));
+        cs.AddShape(JPH::Vec3(-h.x + t, 0, -h.z + side), JPH::Quat::sIdentity(), new JPH::BoxShape(JPH::Vec3(t, h.y, side)));
+        cs.AddShape(JPH::Vec3(-h.x + t, h.y - 0.18f, 0), JPH::Quat::sIdentity(), new JPH::BoxShape(JPH::Vec3(t, 0.18f, open)));
+        auto res = cs.Create();
+        if (res.IsValid()) {
+            JPH::BodyCreationSettings s(res.Get(), toJR(carCentre()), JPH::Quat::sIdentity(), JPH::EMotionType::Kinematic, Layers::MOVING);
+            s.mUserData = makeUserData(BodyTag::Elevator, 1);
+            carBody_ = phys_.bi().CreateAndAddBody(s, JPH::EActivation::Activate);
+        }
+        const float leafHalfW = 0.5f * open;
+        JPH::BodyCreationSettings sd(new JPH::BoxShape(JPH::Vec3(0.025f, h.y - 0.18f, leafHalfW), 0.01f),
+                                     toJR(carCentre() + Vec3(-h.x - 0.03f, -0.16f, -leafHalfW)),
+                                     JPH::Quat::sIdentity(), JPH::EMotionType::Kinematic, Layers::MOVING);
+        sd.mUserData = makeUserData(BodyTag::Elevator, 2);
+        carDoorBody_ = phys_.bi().CreateAndAddBody(sd, JPH::EActivation::Activate);
+        JPH::BodyCreationSettings sd2(new JPH::BoxShape(JPH::Vec3(0.025f, h.y - 0.18f, leafHalfW), 0.01f),
+                                      toJR(carCentre() + Vec3(-h.x - 0.03f, -0.16f, +leafHalfW)),
+                                      JPH::Quat::sIdentity(), JPH::EMotionType::Kinematic, Layers::MOVING);
+        sd2.mUserData = makeUserData(BodyTag::Elevator, 2);
+        carDoorBody2_ = phys_.bi().CreateAndAddBody(sd2, JPH::EActivation::Activate);
+        carDoorMax_ = open - 0.04f;
+        JPH::BodyCreationSettings sw(new JPH::BoxShape(JPH::Vec3(0.18f, 0.5f * kCwHeight, 0.72f)),
+                                     toJR(Vec3(cwX_, yCw_ + 0.5f * kCwHeight, cwZ_)),
+                                     JPH::Quat::sIdentity(), JPH::EMotionType::Kinematic, Layers::MOVING);
+        sw.mUserData = makeUserData(BodyTag::Elevator, 3);
+        cwBody_ = phys_.bi().CreateAndAddBody(sw, JPH::EActivation::Activate);
+    }
+
+    buildingId_ = b.id;
+    installed_ = true;
+    state_ = State::Idle;
+    say("installed elevator in building #" + std::to_string(b.id) + " (" + std::to_string(effFloors) + " floors, roof " + std::to_string((int)actualTopY) + "m)");
     return true;
 }
 
@@ -805,8 +1081,11 @@ void ElevatorSystem::update(float dt, const Vec3& feet, bool allowPlayer) {
 void ElevatorSystem::moveBodies(float dt) {
     auto& bi = phys_.bi();
     if (!carBody_.IsInvalid()) bi.MoveKinematic(carBody_, toJR(carCentre()), JPH::Quat::sIdentity(), dt);
+    const float leafHalfW = 0.5f * kDoorOpenHalf;
     if (!carDoorBody_.IsInvalid())
-        bi.MoveKinematic(carDoorBody_, toJR(carCentre() + Vec3(-carHalf_.x - 0.03f, -0.15f, -carDoor_)), JPH::Quat::sIdentity(), dt);
+        bi.MoveKinematic(carDoorBody_, toJR(carCentre() + Vec3(-carHalf_.x - 0.03f, -0.16f, -leafHalfW - carDoor_)), JPH::Quat::sIdentity(), dt);
+    if (!carDoorBody2_.IsInvalid())
+        bi.MoveKinematic(carDoorBody2_, toJR(carCentre() + Vec3(-carHalf_.x - 0.03f, -0.16f, +leafHalfW + carDoor_)), JPH::Quat::sIdentity(), dt);
     if (!cwBody_.IsInvalid()) bi.MoveKinematic(cwBody_, toJR(Vec3(cwX_, yCw_ + 0.5f * kCwHeight, cwZ_)), JPH::Quat::sIdentity(), dt);
 }
 
@@ -814,7 +1093,7 @@ void ElevatorSystem::ropeVisuals(float dt) {
     const float deflY = machineFloorY_ + 0.35f;
     for (int i = 0; i < (int)ropes_.size(); ++i) {
         ElevatorRope& r = ropes_[(size_t)i];
-        const float dz = (i - 2.5f) * 0.075f;
+        const float dz = (i - 2.5f) * 0.095f;
         const Vec3 topC(sheaveX_ - sheaveR_, sheaveY_, sheaveZ_ + dz), hitchC(carX_, yCar_ + kCarHitch, carZ_ + dz);
         const Vec3 topW(deflX_ + deflR_, deflY, sheaveZ_ + dz), hitchW(cwX_, yCw_ + kCwHeight, cwZ_ + dz);
         auto sim = [&](std::vector<Vec3>& p, std::vector<Vec3>& pp, const Vec3& a, const Vec3& b, float restTotal, bool pinB) {
@@ -883,7 +1162,7 @@ bool ElevatorSystem::target(const Vec3& eye, const Vec3& fwd, Target& out) const
             if (t > 0.0f && t < 1.6f) {
                 const Vec3 hp = eye + fwd * t;
                 // buttons: 4 columns x 5 rows on a 0.28 x 0.5 m plate centred at z = carZ + 0.62, y = car floor + 1.15
-                const float z0 = carZ_ + 0.62f - 0.14f, y0 = yCar_ + 1.15f + 0.25f;
+                const float z0 = carZ_ + 0.96f - 0.14f, y0 = yCar_ + 1.15f + 0.25f;
                 const int col = (int)std::floor((hp.z - z0) / 0.07f), row = (int)std::floor((y0 - hp.y) / 0.1f);
                 if (col >= 0 && col < 4 && row >= 0 && row < 5) {
                     const int floor = row * 4 + col;
@@ -988,126 +1267,349 @@ bool ElevatorSystem::runTest(const std::string& name) {
 }
 
 // ---------------------------------------------------------------------------------------------- drawing
+namespace {
+// Subtle architectural voxel grain matching the world buildings (no harsh checkerboard, no gaps!)
+uint32_t grainVoxel(uint32_t base, int ix, int iy, int iz, float amt = 0.028f) {
+    uint32_t h = (uint32_t)(ix * 73856093 ^ iy * 19349663 ^ iz * 83492791);
+    float d = (((h >> 8) & 255) / 255.0f - 0.5f) * 2.0f * amt;
+    auto ch = [&](int s) -> uint32_t {
+        float v = ((base >> s) & 255) / 255.0f + d;
+        v = std::clamp(v, 0.0f, 1.0f);
+        return (uint32_t)(v * 255.0f);
+    };
+    return ch(0) | (ch(8) << 8) | (ch(16) << 16) | 0xFF000000u;
+}
+
+// Draws a flush, gapless grid of true square/cubic voxels matching the world voxel scale (VS = 0.125m).
+// Zero gaps, zero black seams, zero stretched pillows!
+void flushVoxelSlab(FrameData& f, const Vec3& center, const Vec3& half, int nx, int ny, int nz,
+                    uint32_t col, float shadeAmt = 0.028f, uint32_t flags = 0) {
+    const Quat I;
+    const Vec3 step(2.0f * half.x / std::max(1, nx),
+                    2.0f * half.y / std::max(1, ny),
+                    2.0f * half.z / std::max(1, nz));
+    // Slight +0.0005m overlap prevents D3D floating-point hairline gaps between adjacent cubes
+    const Vec3 cellHalf = step * 0.5f + Vec3(0.0004f, 0.0004f, 0.0004f);
+    const Vec3 origin = center - half + step * 0.5f;
+    for (int ix = 0; ix < nx; ++ix)
+        for (int iy = 0; iy < ny; ++iy)
+            for (int iz = 0; iz < nz; ++iz) {
+                const Vec3 p(origin.x + ix * step.x, origin.y + iy * step.y, origin.z + iz * step.z);
+                f.cubes.push_back({p, I, cellHalf, grainVoxel(col, ix, iy, iz, shadeAmt), flags});
+            }
+}
+}  // namespace
+
 void ElevatorSystem::draw(FrameData& f, const Vec3& cam) const {
     if (!installed_ || length(Vec3(carX_, cam.y, carZ_) - cam) > 160.0f) return;
-    const uint32_t steel = rgbaf(0.62f, 0.64f, 0.66f), dark = rgbaf(0.16f, 0.17f, 0.19f), rail = rgbaf(0.30f, 0.31f, 0.33f);
-    const uint32_t panelC = rgbaf(0.22f, 0.23f, 0.25f), wood = rgbaf(0.55f, 0.42f, 0.30f), red = rgbaf(0.75f, 0.12f, 0.10f), yellow = rgbaf(0.85f, 0.70f, 0.12f);
+
+    const uint32_t steel     = rgbaf(0.68f, 0.71f, 0.74f);
+    const uint32_t steelBr   = rgbaf(0.60f, 0.63f, 0.67f);
+    const uint32_t steelDk   = rgbaf(0.32f, 0.35f, 0.39f);
+    const uint32_t dark      = rgbaf(0.14f, 0.15f, 0.17f);
+    const uint32_t frameCol  = rgbaf(0.20f, 0.22f, 0.25f);
+    const uint32_t railCol   = rgbaf(0.36f, 0.38f, 0.42f);
+    const uint32_t panelC    = rgbaf(0.16f, 0.18f, 0.21f);
+    const uint32_t wood      = rgbaf(0.48f, 0.31f, 0.18f);
+    const uint32_t chrome    = rgbaf(0.84f, 0.87f, 0.90f);
+    const uint32_t glass     = rgbaf(0.18f, 0.34f, 0.50f);
+    const uint32_t red       = rgbaf(0.82f, 0.13f, 0.10f);
+    const uint32_t yellow    = rgbaf(0.92f, 0.74f, 0.10f);
+    const uint32_t motorBlue = rgbaf(0.16f, 0.36f, 0.60f);
+    const uint32_t govGreen  = rgbaf(0.20f, 0.58f, 0.30f);
+
     const Vec3 c = carCentre();
     const Vec3 h = carHalf_;
     const Quat I;
-    // car body: floor, roof, walls (brushed steel inside), the front wall either side of the door
-    f.cubes.push_back({c + Vec3(0, -h.y - 0.05f, 0), I, Vec3(h.x, 0.05f, h.z), rgbaf(0.30f, 0.30f, 0.32f), 0});
-    f.cubes.push_back({c + Vec3(0, h.y - 0.05f, 0), I, Vec3(h.x, 0.05f, h.z), steel, 0});
-    f.cubes.push_back({c + Vec3(h.x - 0.03f, 0, 0), I, Vec3(0.03f, h.y, h.z), steel, 0});
-    f.cubes.push_back({c + Vec3(0, 0, h.z - 0.03f), I, Vec3(h.x, h.y, 0.03f), steel, 0});
-    f.cubes.push_back({c + Vec3(0, 0, -h.z + 0.03f), I, Vec3(h.x, h.y, 0.03f), steel, 0});
-    const float open = 0.45f, side = 0.5f * (h.z - open);
-    f.cubes.push_back({c + Vec3(-h.x + 0.03f, 0, h.z - side), I, Vec3(0.03f, h.y, side), steel, 0});
-    f.cubes.push_back({c + Vec3(-h.x + 0.03f, 0, -h.z + side), I, Vec3(0.03f, h.y, side), steel, 0});
-    f.cubes.push_back({c + Vec3(-h.x + 0.03f, h.y - 0.18f, 0), I, Vec3(0.03f, 0.18f, open), steel, 0});
-    // handrails, a ceiling light, the floor finish
-    f.cubes.push_back({c + Vec3(h.x - 0.09f, -h.y + 0.95f, 0), I, Vec3(0.02f, 0.02f, h.z - 0.15f), wood, 0});
-    f.cubes.push_back({c + Vec3(0, -h.y + 0.95f, h.z - 0.09f), I, Vec3(h.x - 0.15f, 0.02f, 0.02f), wood, 0});
-    f.cubes.push_back({c + Vec3(0, -h.y + 0.95f, -h.z + 0.09f), I, Vec3(h.x - 0.15f, 0.02f, 0.02f), wood, 0});
     const bool lit = power_ && !machineFell_;
-    f.cubes.push_back({c + Vec3(0, h.y - 0.11f, 0), I, Vec3(0.45f, 0.01f, 0.45f), lit ? rgbaf(1.0f, 0.97f, 0.88f) : dark, lit ? 1u : 0u});
-    // the operating panel with its buttons (lit = registered), the indicator over the door
-    const Vec3 pc(c.x - h.x + 0.065f, yCar_ + 1.15f, carZ_ + 0.62f);
-    f.cubes.push_back({pc, I, Vec3(0.01f, 0.30f, 0.16f), panelC, 0});
+
+    // True building voxel resolution (0.125 m square/cubic voxels!)
+    constexpr float kV = 0.125f;
+    auto nFor = [&](float span) { return std::max(1, (int)std::round(span / kV)); };
+    const int nCarX = nFor(2.0f * h.x);
+    const int nCarZ = nFor(2.0f * h.z);
+    const int nCarY = nFor(2.0f * h.y);
+
+    // --- 1. CAR FLOOR (flush 12.5cm dark tiled voxel floor + crisp hazard sill strip) ---
+    flushVoxelSlab(f, c + Vec3(0, -h.y - 0.05f, 0), Vec3(h.x, 0.05f, h.z), nCarX, 1, nCarZ, rgbaf(0.22f, 0.23f, 0.26f), 0.045f);
+    // Threshold sill (flush yellow/black hazard segments along front doorway)
+    const int sillN = nFor(2.0f * kDoorOpenHalf);
+    for (int i = 0; i < sillN; ++i) {
+        const float z = c.z - kDoorOpenHalf + (i + 0.5f) * (2.0f * kDoorOpenHalf / sillN);
+        f.cubes.push_back({Vec3(c.x - h.x - 0.01f, yCar_ - 0.01f, z), I, Vec3(0.05f, 0.018f, kDoorOpenHalf / sillN), (i & 1) ? yellow : dark, 0});
+    }
+
+    // --- 2. CAR WALLS (true 12.5cm cubic voxels, flush, warm wood lower + brushed steel upper) ---
+    const float wainH = 1.00f;
+    const float upperH = 2.0f * h.y - wainH;
+    const float wainY = yCar_ + 0.5f * wainH;
+    const float upperY = yCar_ + wainH + 0.5f * upperH;
+    const int nWainY = nFor(wainH);
+    const int nUpperY = nFor(upperH);
+
+    // Back wall (+X)
+    flushVoxelSlab(f, Vec3(c.x + h.x - 0.035f, wainY, c.z), Vec3(0.035f, 0.5f * wainH, h.z), 1, nWainY, nCarZ, wood, 0.042f);
+    flushVoxelSlab(f, Vec3(c.x + h.x - 0.035f, upperY, c.z), Vec3(0.035f, 0.5f * upperH, h.z), 1, nUpperY, nCarZ, steel, 0.028f);
+    // Thin dark trim chair rail between wood & steel
+    f.cubes.push_back({Vec3(c.x + h.x - 0.068f, yCar_ + wainH, c.z), I, Vec3(0.012f, 0.020f, h.z - 0.02f), dark, 0});
+    // Smoked mirror panel recessed on upper back wall
+    flushVoxelSlab(f, Vec3(c.x + h.x - 0.068f, yCar_ + 1.68f, c.z), Vec3(0.008f, 0.375f, 0.625f), 1, 6, 10, glass, 0.020f);
+
+    // Side walls (+Z / -Z)
+    for (float s : {1.0f, -1.0f}) {
+        const float wz = c.z + s * (h.z - 0.035f);
+        flushVoxelSlab(f, Vec3(c.x, wainY, wz), Vec3(h.x, 0.5f * wainH, 0.035f), nCarX, nWainY, 1, wood, 0.042f);
+        flushVoxelSlab(f, Vec3(c.x, upperY, wz), Vec3(h.x, 0.5f * upperH, 0.035f), nCarX, nUpperY, 1, steel, 0.028f);
+        f.cubes.push_back({Vec3(c.x, yCar_ + wainH, c.z + s * (h.z - 0.068f)), I, Vec3(h.x - 0.02f, 0.020f, 0.012f), dark, 0});
+    }
+
+    // Front return walls (-X) either side of bi-parting doorway + header transom
+    const float open = kDoorOpenHalf;
+    const float side = 0.5f * (h.z - open);
+    const int nSideZ = nFor(2.0f * side);
+    for (float s : {1.0f, -1.0f}) {
+        flushVoxelSlab(f, Vec3(c.x - h.x + 0.035f, c.y, c.z + s * (h.z - side)), Vec3(0.035f, h.y, side), 1, nCarY, nSideZ, steelBr, 0.026f);
+    }
+    flushVoxelSlab(f, Vec3(c.x - h.x + 0.035f, c.y + h.y - 0.18f, c.z), Vec3(0.035f, 0.18f, open), 1, 3, nFor(2.0f * open), steelDk, 0.025f);
+
+    // Clean solid vertical corner pilasters & door jambs (no segmented cracks)
+    for (float sx : {-1.0f, 1.0f})
+        for (float sz : {-1.0f, 1.0f})
+            f.cubes.push_back({Vec3(c.x + sx * (h.x - 0.035f), c.y, c.z + sz * (h.z - 0.035f)), I, Vec3(0.042f, h.y, 0.042f), dark, 0});
+    for (float s : {-1.0f, 1.0f})
+        f.cubes.push_back({Vec3(c.x - h.x + 0.035f, c.y - 0.18f, c.z + s * open), I, Vec3(0.040f, h.y - 0.18f, 0.024f), dark, 0});
+
+    // Sleek continuous chrome handrails with mounting brackets (no dashed segments!)
+    const float hrY = yCar_ + 0.90f;
+    f.cubes.push_back({Vec3(c.x + h.x - 0.105f, hrY, c.z), I, Vec3(0.018f, 0.018f, h.z - 0.18f), chrome, 0});
+    for (float bz : {-0.75f, 0.0f, 0.75f})
+        f.cubes.push_back({Vec3(c.x + h.x - 0.072f, hrY, c.z + bz), I, Vec3(0.032f, 0.016f, 0.020f), dark, 0});
+    for (float s : {1.0f, -1.0f}) {
+        f.cubes.push_back({Vec3(c.x, hrY, c.z + s * (h.z - 0.105f)), I, Vec3(h.x - 0.18f, 0.018f, 0.018f), chrome, 0});
+        for (float bx : {-0.68f, 0.0f, 0.68f})
+            f.cubes.push_back({Vec3(c.x + bx, hrY, c.z + s * (h.z - 0.072f)), I, Vec3(0.020f, 0.016f, 0.032f), dark, 0});
+    }
+
+    // --- 3. CAR ROOF + FLUSH LED CEILING PANEL ---
+    flushVoxelSlab(f, c + Vec3(0, h.y - 0.05f, 0), Vec3(h.x, 0.05f, h.z), nCarX, 1, nCarZ, steelDk, 0.030f);
+    // Bright recessed warm LED ceiling panel
+    for (int ix = -1; ix <= 1; ++ix)
+        for (int iz = -1; iz <= 1; ++iz)
+            f.cubes.push_back({c + Vec3(ix * 0.48f, h.y - 0.105f, iz * 0.48f), I, Vec3(0.20f, 0.012f, 0.20f),
+                               lit ? rgbaf(1.0f, 0.96f, 0.86f) : dark, lit ? 1u : 0u});
+    // Roof emergency escape hatch
+    f.cubes.push_back({c + Vec3(0.38f, h.y + 0.015f, -0.38f), I, Vec3(0.30f, 0.022f, 0.30f), glass, 0});
+
+    // --- 4. CAR OPERATING PANEL (COP) & FLOOR INDICATOR ---
+    const Vec3 pc(c.x - h.x + 0.078f, yCar_ + 1.15f, carZ_ + 0.96f);
+    f.cubes.push_back({pc, I, Vec3(0.012f, 0.34f, 0.165f), panelC, 0});
     for (int fl = 0; fl < floors(); ++fl) {
         const int row = fl / 4, col = fl % 4;
-        const Vec3 bp(pc.x + 0.012f, yCar_ + 1.15f + 0.25f - 0.1f * row - 0.05f, carZ_ + 0.62f - 0.14f + 0.07f * col + 0.035f);
+        const Vec3 bp(pc.x + 0.015f, yCar_ + 1.15f + 0.25f - 0.10f * row - 0.05f, carZ_ + 0.96f - 0.14f + 0.07f * col + 0.035f);
         bool lamp = calls_[(size_t)fl] != 0;
         if (scripts_ && scripts_->ok()) {
             std::vector<ScriptHost::Val> r;
             if (const_cast<ScriptHost*>(scripts_)->call("Button", "lamp", {{"floor", ScriptHost::Val::num(fl)}, {"registered", ScriptHost::Val::boolean(lamp)}}, r) && !r.empty() && r[0].t == ScriptHost::Val::Bool)
                 lamp = r[0].b;
         }
-        f.cubes.push_back({bp, I, Vec3(0.008f, 0.022f, 0.022f), lamp ? rgbaf(1.0f, 0.65f, 0.15f) : rgbaf(0.55f, 0.56f, 0.58f), lamp ? 1u : 0u});
+        f.cubes.push_back({bp, I, Vec3(0.008f, 0.022f, 0.022f), lamp ? rgbaf(1.0f, 0.68f, 0.14f) : rgbaf(0.62f, 0.64f, 0.68f), lamp ? 1u : 0u});
     }
-    f.cubes.push_back({pc + Vec3(0.012f, -0.25f, 0.0f), I, Vec3(0.008f, 0.025f, 0.05f), red, 0});                       // alarm / stop
-    f.cubes.push_back({c + Vec3(-h.x + 0.065f, h.y - 0.25f, 0), I, Vec3(0.01f, 0.05f, 0.14f), dark, 0});                // indicator (text on the HUD)
-    f.cubes.push_back({c + Vec3(-h.x + 0.075f, h.y - 0.25f, 0), I, Vec3(0.004f, 0.03f, 0.10f), lit ? rgbaf(1.0f, 0.35f, 0.1f) : dark, lit ? 1u : 0u});
-    // car door, frame (stiles, crosshead, plank), the rope hitch
-    f.cubes.push_back({c + Vec3(-h.x - 0.03f, -0.15f, -carDoor_), I, Vec3(0.02f, h.y - 0.2f, open), steel, 0});
-    f.cubes.push_back({c + Vec3(0, 0, h.z + 0.06f), I, Vec3(0.06f, h.y + 0.12f, 0.04f), dark, 0});
-    f.cubes.push_back({c + Vec3(0, 0, -h.z - 0.06f), I, Vec3(0.06f, h.y + 0.12f, 0.04f), dark, 0});
-    f.cubes.push_back({c + Vec3(0, h.y + 0.12f, 0), I, Vec3(0.08f, 0.08f, h.z + 0.1f), dark, 0});
-    f.cubes.push_back({c + Vec3(0, -h.y - 0.16f, 0), I, Vec3(0.08f, 0.06f, h.z + 0.1f), dark, 0});
-    f.cubes.push_back({Vec3(carX_, yCar_ + kCarHitch - 0.05f, carZ_), I, Vec3(0.12f, 0.03f, 0.25f), yellow, 0});
-    // safety gear wedges on the rails (red while engaged)
-    for (float s : {1.0f, -1.0f})
-        f.cubes.push_back({c + Vec3(0, -h.y + 0.05f, s * (h.z + 0.14f)), I, Vec3(0.05f, 0.08f, 0.04f), safetyEngaged_ ? red : dark, safetyEngaged_ ? 1u : 0u});
-    // guide rails (car and counterweight), full height of the shaft
-    const float y0 = pitY_, y1 = machineFloorY_;
+    f.cubes.push_back({pc + Vec3(0.015f, -0.27f, 0.0f), I, Vec3(0.009f, 0.026f, 0.056f), red, 0});
+    // Over-door digital floor indicator bezel
+    f.cubes.push_back({c + Vec3(-h.x + 0.074f, h.y - 0.18f, 0), I, Vec3(0.012f, 0.055f, 0.22f), dark, 0});
+    f.cubes.push_back({c + Vec3(-h.x + 0.086f, h.y - 0.18f, 0), I, Vec3(0.005f, 0.032f, 0.16f), lit ? rgbaf(1.0f, 0.40f, 0.10f) : dark, lit ? 1u : 0u});
+
+    // --- 5. BI-PARTING SLIDING CAR DOORS (true flush 12.5cm stainless voxels!) ---
+    const float leafHalfW = 0.5f * open;
+    const float leafHalfH = h.y - 0.18f;
+    const int nLeafZ = nFor(2.0f * leafHalfW);
+    const int nLeafY = nFor(2.0f * leafHalfH);
+    for (float s : {-1.0f, 1.0f}) {
+        const Vec3 lc = c + Vec3(-h.x - 0.028f, -0.16f, s * (leafHalfW + carDoor_));
+        flushVoxelSlab(f, lc, Vec3(0.022f, leafHalfH, leafHalfW), 1, nLeafY, nLeafZ, steel, 0.024f);
+        // Clean rubber meeting edge seal
+        f.cubes.push_back({lc + Vec3(0, 0, -s * (leafHalfW - 0.012f)), I, Vec3(0.025f, leafHalfH, 0.012f), dark, 0});
+        // Flush vertical vision glass strip (slightly offset inward/outward cleanly)
+        f.cubes.push_back({lc + Vec3(-0.024f, 0.25f, -s * 0.12f), I, Vec3(0.004f, 0.55f, 0.055f), glass, 0});
+        f.cubes.push_back({lc + Vec3(+0.024f, 0.25f, -s * 0.12f), I, Vec3(0.004f, 0.55f, 0.055f), glass, 0});
+    }
+
+    // --- 6. HEAVY STEEL SLING FRAME, CROSSHEAD, ROPE HITCH & 6 INDIVIDUAL THIMBLES ---
+    for (float s : {-1.0f, 1.0f}) {
+        f.cubes.push_back({c + Vec3(0, 0, s * (h.z + 0.07f)), I, Vec3(0.075f, h.y + 0.14f, 0.048f), frameCol, 0});
+        for (float sy : {-h.y - 0.08f, h.y + 0.10f})
+            f.cubes.push_back({Vec3(carX_, c.y + sy, carZ_ + s * (h.z + 0.18f)), I, Vec3(0.07f, 0.08f, 0.06f), dark, 0});
+    }
+    f.cubes.push_back({Vec3(carX_, yCar_ + 2.0f * h.y + 0.12f, carZ_), I, Vec3(0.11f, 0.09f, h.z + 0.14f), frameCol, 0});
+    f.cubes.push_back({Vec3(carX_, yCar_ - 0.14f, carZ_), I, Vec3(0.11f, 0.075f, h.z + 0.14f), frameCol, 0});
+    f.cubes.push_back({Vec3(carX_, yCar_ + kCarHitch - 0.04f, carZ_), I, Vec3(0.13f, 0.04f, 0.36f), yellow, 0});
+    for (int i = 0; i < kRopes; ++i) {
+        const float dz = (i - 2.5f) * 0.095f;
+        f.cubes.push_back({Vec3(carX_, yCar_ + kCarHitch + 0.03f, carZ_ + dz), I, Vec3(0.026f, 0.06f, 0.026f), ropes_[(size_t)i].broken ? red : dark, 0});
+    }
+    // Progressive safety gear wedges (clamp inward onto guide rails & glow red when engaged)
+    const float clampIn = safetyEngaged_ ? 0.025f : 0.0f;
     for (float s : {1.0f, -1.0f}) {
-        f.cubes.push_back({Vec3(carX_, 0.5f * (y0 + y1), carZ_ + s * (h.z + 0.2f)), I, Vec3(0.04f, 0.5f * (y1 - y0), 0.03f), rail, 0});
-        f.cubes.push_back({Vec3(cwX_, 0.5f * (y0 + y1), cwZ_ + s * 0.62f), I, Vec3(0.03f, 0.5f * (y1 - y0), 0.025f), rail, 0});
+        const Vec3 wp(c.x, c.y - h.y - 0.02f, c.z + s * (h.z + 0.16f - clampIn));
+        f.cubes.push_back({wp, I, Vec3(0.065f, 0.11f, 0.055f), safetyEngaged_ ? red : rgbaf(0.65f, 0.16f, 0.12f), safetyEngaged_ ? 1u : 0u});
     }
-    // counterweight: frame and filler weights
+
+    // --- 7. FULL-HEIGHT T-SECTION GUIDE RAILS & STOREY BRACKETS (never float into sky after collapse!) ---
+    float intactTopY = yCar_ + 2.0f * h.y + 0.25f;
+    for (int s = floors() - 1; s >= 0; --s) {
+        if (s < (int)railOk_.size() && railOk_[(size_t)s]) {
+            intactTopY = std::max(intactTopY, landingY_[(size_t)s] + 2.9f);
+            break;
+        }
+    }
+    const float y0 = pitY_, y1 = machineFell_ ? intactTopY : std::min(machineFloorY_, intactTopY + 3.0f);
+    for (float s : {1.0f, -1.0f}) {
+        const float rz = carZ_ + s * (h.z + 0.22f);
+        f.cubes.push_back({Vec3(carX_, 0.5f * (y0 + y1), rz), I, Vec3(0.05f, 0.5f * (y1 - y0), 0.02f), railCol, 0});
+        f.cubes.push_back({Vec3(carX_, 0.5f * (y0 + y1), rz - s * 0.03f), I, Vec3(0.022f, 0.5f * (y1 - y0), 0.025f), steelDk, 0});
+        const float cwRz = cwZ_ + s * 0.78f;
+        f.cubes.push_back({Vec3(cwX_, 0.5f * (y0 + y1), cwRz), I, Vec3(0.038f, 0.5f * (y1 - y0), 0.02f), railCol, 0});
+        for (int fl = 0; fl < floors(); ++fl) {
+            const float by = landingY_[(size_t)fl] + 1.5f;
+            if (std::fabs(by - cam.y) > 28.0f) continue;
+            f.cubes.push_back({Vec3(carX_, by, rz + s * 0.07f), I, Vec3(0.075f, 0.055f, 0.065f), dark, 0});
+            f.cubes.push_back({Vec3(cwX_, by, cwRz + s * 0.06f), I, Vec3(0.065f, 0.045f, 0.055f), dark, 0});
+        }
+    }
+
+    // --- 8. LAMINATED COUNTERWEIGHT (10 distinct stacked cast-iron plates) ---
     const Vec3 wc(cwX_, yCw_ + 0.5f * kCwHeight, cwZ_);
-    f.cubes.push_back({wc, I, Vec3(0.16f, 0.5f * kCwHeight, 0.55f), dark, 0});
-    for (int k = 0; k < 9; ++k)
-        f.cubes.push_back({Vec3(cwX_, yCw_ + 0.25f + 0.26f * k, cwZ_), I, Vec3(0.13f, 0.11f, 0.5f), rgbaf(0.36f, 0.33f, 0.30f), 0});
-    // pit buffers
-    for (float bz : {carZ_, cwZ_ + 0.0f}) {
-        const float bx = bz == carZ_ ? carX_ : cwX_;
-        const float comp = bx == carX_ ? std::clamp(pitY_ + 0.6f - yCar_, 0.0f, 0.5f) : std::clamp(pitY_ + 0.5f - yCw_, 0.0f, 0.4f);
-        const float top = (bx == carX_ ? 0.6f : 0.5f) - comp;
-        f.cubes.push_back({Vec3(bx, pitY_ + 0.5f * top, bz), I, Vec3(0.09f, 0.5f * top, 0.09f), yellow, 0});
+    for (float s : {-1.0f, 1.0f})
+        f.cubes.push_back({Vec3(cwX_, wc.y, cwZ_ + s * 0.72f), I, Vec3(0.18f, 0.5f * kCwHeight, 0.045f), frameCol, 0});
+    f.cubes.push_back({Vec3(cwX_, yCw_ + kCwHeight - 0.06f, cwZ_), I, Vec3(0.18f, 0.06f, 0.74f), yellow, 0});
+    f.cubes.push_back({Vec3(cwX_, yCw_ + 0.06f, cwZ_), I, Vec3(0.18f, 0.06f, 0.74f), dark, 0});
+    for (int k = 0; k < 10; ++k) {
+        const uint32_t pc2 = (k & 1) ? rgbaf(0.30f, 0.29f, 0.28f) : rgbaf(0.40f, 0.37f, 0.34f);
+        flushVoxelSlab(f, Vec3(cwX_, yCw_ + 0.26f + 0.255f * k, cwZ_), Vec3(0.15f, 0.112f, 0.67f), 1, 1, 10, pc2, 0.03f);
     }
-    // the machine room: bedplate, motor, brake, traction sheave, deflector sheave, controller cabinet, governor
+
+    // --- 9. PIT BUFFERS (yellow/black hazard hydraulic cylinders compressing live) ---
+    for (int bi = 0; bi < 2; ++bi) {
+        const bool isCar = (bi == 0);
+        const float bx = isCar ? carX_ : cwX_;
+        const float bz = isCar ? carZ_ : cwZ_;
+        const float maxH = isCar ? 0.68f : 0.56f;
+        const float comp = isCar ? std::clamp(pitY_ + maxH - yCar_, 0.0f, 0.52f) : std::clamp(pitY_ + maxH - yCw_, 0.0f, 0.44f);
+        const float curH = std::max(0.12f, maxH - comp);
+        for (int s = 0; s < 4; ++s) {
+            const float sy = pitY_ + (s + 0.5f) * (curH / 4.0f);
+            f.cubes.push_back({Vec3(bx, sy, bz), I, Vec3(0.11f, 0.50f * (curH / 4.0f), 0.11f), (s & 1) ? dark : yellow, 0});
+        }
+        f.cubes.push_back({Vec3(bx, pitY_ + curH + 0.035f, bz), I, Vec3(0.15f, 0.035f, 0.15f), dark, 0});
+    }
+
+    // --- 10. OVERHEAD TRACTION MACHINE ROOM (every rotating/clamping part wired to physics!) ---
     const float my = machineFloorY_;
     if (!machineFell_) {
-        f.cubes.push_back({Vec3(sheaveX_ + 0.4f, my + 0.1f, sheaveZ_), I, Vec3(0.9f, 0.1f, 0.6f), dark, 0});
-        f.cubes.push_back({Vec3(sheaveX_ + 0.4f, sheaveY_, sheaveZ_ + 0.62f), I, Vec3(0.34f, 0.34f, 0.32f), rgbaf(0.18f, 0.35f, 0.55f), 0});   // motor
-        for (int k = 0; k < 6; ++k)   // cooling fins
-            f.cubes.push_back({Vec3(sheaveX_ + 0.4f, sheaveY_ + 0.36f, sheaveZ_ + 0.36f + 0.1f * k), I, Vec3(0.30f, 0.02f, 0.01f), rgbaf(0.15f, 0.30f, 0.48f), 0});
-        f.cubes.push_back({Vec3(sheaveX_, sheaveY_, sheaveZ_ + 0.26f), I, Vec3(0.24f, 0.24f, 0.05f), rgbaf(0.45f, 0.45f, 0.47f), 0});       // brake drum
+        // I-beam bedplate flush voxels + rubber isolation pads + yellow safety curb
+        flushVoxelSlab(f, Vec3(sheaveX_ + 0.42f, my + 0.14f, sheaveZ_), Vec3(1.12f, 0.11f, 0.80f), 18, 2, 12, frameCol, 0.035f);
+        for (float px : {-0.45f, 1.25f})
+            for (float pz : {-0.62f, 0.62f})
+                f.cubes.push_back({Vec3(sheaveX_ + px, my + 0.03f, sheaveZ_ + pz), I, Vec3(0.10f, 0.03f, 0.10f), dark, 0});
+        f.cubes.push_back({Vec3(sheaveX_ + 0.42f, my + 0.015f, sheaveZ_ - 0.88f), I, Vec3(1.18f, 0.018f, 0.045f), yellow, 0});
+
+        // Gearless navy-blue motor with cooling fins & top junction box
+        flushVoxelSlab(f, Vec3(sheaveX_ + 0.48f, sheaveY_, sheaveZ_ + 0.72f), Vec3(0.42f, 0.40f, 0.38f), 6, 6, 6, motorBlue, 0.038f);
+        for (int k = 0; k < 7; ++k)
+            f.cubes.push_back({Vec3(sheaveX_ + 0.48f, sheaveY_ + 0.42f, sheaveZ_ + 0.42f + 0.10f * k), I, Vec3(0.38f, 0.028f, 0.018f), steelDk, 0});
+        f.cubes.push_back({Vec3(sheaveX_ + 0.48f, sheaveY_ + 0.50f, sheaveZ_ + 0.72f), I, Vec3(0.16f, 0.08f, 0.16f), dark, 0});
+
+        // Drive shaft + brake drum + red hydraulic brake calipers (clamp/open with brakeOn_)
+        f.cubes.push_back({Vec3(sheaveX_, sheaveY_, sheaveZ_ + 0.18f), I, Vec3(0.065f, 0.065f, 0.52f), dark, 0});
+        f.cubes.push_back({Vec3(sheaveX_, sheaveY_, sheaveZ_ + 0.34f), I, Vec3(0.30f, 0.30f, 0.06f), steelDk, 0});
         const bool bOn = brakeOn_ && brakeEnabled_;
-        for (float s : {1.0f, -1.0f})   // brake shoes: close on the drum when applied
-            f.cubes.push_back({Vec3(sheaveX_ + s * (bOn ? 0.27f : 0.31f), sheaveY_, sheaveZ_ + 0.26f), I, Vec3(0.03f, 0.16f, 0.06f), bOn ? red : rgbaf(0.5f, 0.2f, 0.18f), 0});
-        f.cubes.push_back({Vec3(sheaveX_, sheaveY_, sheaveZ_), I, Vec3(0.05f, 0.05f, 0.4f), dark, 0});   // shaft
-        // traction sheave: rim segments and spokes that turn with it
-        for (int k = 0; k < 16; ++k) {
-            const float a = theta_ + 6.2831853f * k / 16.0f, a2 = a + 6.2831853f / 16.0f;
+        for (float s : {1.0f, -1.0f}) {
+            const float gap = bOn ? 0.31f : 0.365f;
+            f.cubes.push_back({Vec3(sheaveX_ + s * gap, sheaveY_, sheaveZ_ + 0.34f), I, Vec3(0.045f, 0.22f, 0.075f), bOn ? red : rgbaf(0.55f, 0.22f, 0.18f), bOn ? 1u : 0u});
+        }
+
+        // 0.90m grooved traction sheave rotating live with theta_
+        const int rimN = 20;
+        for (int k = 0; k < rimN; ++k) {
+            const float a = theta_ + 6.2831853f * k / (float)rimN;
+            const float aMid = a + 3.14159265f / (float)rimN;
             const Vec3 p0(sheaveX_ + std::cos(a) * sheaveR_, sheaveY_ + std::sin(a) * sheaveR_, sheaveZ_);
-            const Vec3 p1(sheaveX_ + std::cos(a2) * sheaveR_, sheaveY_ + std::sin(a2) * sheaveR_, sheaveZ_);
-            f.cubes.push_back({(p0 + p1) * 0.5f, Quat::axisAngle(Vec3(0, 0, 1), a + 3.14159265f / 16.0f), Vec3(0.02f, 0.07f, 0.24f), steel, 0});
-            if (k % 4 == 0) segment(f, Vec3(sheaveX_, sheaveY_, sheaveZ_), p0, 0.025f, k == 0 ? yellow : steel);
+            const Vec3 p1(sheaveX_ + std::cos(a + 6.2831853f / (float)rimN) * sheaveR_, sheaveY_ + std::sin(a + 6.2831853f / (float)rimN) * sheaveR_, sheaveZ_);
+            f.cubes.push_back({(p0 + p1) * 0.5f, Quat::axisAngle(Vec3(0, 0, 1), aMid), Vec3(0.032f, 0.078f, 0.30f), (k & 1) ? dark : frameCol, 0});
+            if (k % 3 == 0) segment(f, Vec3(sheaveX_, sheaveY_, sheaveZ_), p0, 0.028f, k == 0 ? yellow : steel);
         }
-        const float deflY = my + 0.35f, phi = -(u_ / deflR_);
-        for (int k = 0; k < 12; ++k) {
-            const float a = phi + 6.2831853f * k / 12.0f;
-            segment(f, Vec3(deflX_, deflY, sheaveZ_), Vec3(deflX_ + std::cos(a) * deflR_, deflY + std::sin(a) * deflR_, sheaveZ_), 0.02f, k == 0 ? yellow : steel);
+
+        // Deflector sheave rotating live with -(u_ / deflR_)
+        const float deflY = my + 0.40f, phi = -(u_ / deflR_);
+        for (int k = 0; k < 14; ++k) {
+            const float a = phi + 6.2831853f * k / 14.0f;
+            const Vec3 p0(deflX_ + std::cos(a) * deflR_, deflY + std::sin(a) * deflR_, sheaveZ_);
+            f.cubes.push_back({p0, Quat::axisAngle(Vec3(0, 0, 1), a), Vec3(0.024f, 0.068f, 0.24f), (k & 1) ? steelDk : dark, 0});
+            if (k % 3 == 0) segment(f, Vec3(deflX_, deflY, sheaveZ_), p0, 0.022f, k == 0 ? yellow : steel);
         }
-        f.cubes.push_back({Vec3(sheaveX_ + 1.6f, my + 0.9f, sheaveZ_ - 0.9f), I, Vec3(0.25f, 0.8f, 0.3f), rgbaf(0.35f, 0.36f, 0.33f), 0});   // controller cabinet
+
+        // Digital control cabinet (clean flush enclosure + recessed screen + status LEDs)
+        const Vec3 cabPos(sheaveX_ + 1.85f, my + 0.96f, sheaveZ_ - 0.85f);
+        flushVoxelSlab(f, cabPos, Vec3(0.28f, 0.92f, 0.38f), 4, 14, 6, steel, 0.025f);
+        f.cubes.push_back({cabPos + Vec3(-0.285f, 0.22f, 0), I, Vec3(0.010f, 0.28f, 0.24f), dark, 0});
         const bool ok = state_ != State::Fault && state_ != State::EmergencyStop;
-        f.cubes.push_back({Vec3(sheaveX_ + 1.34f, my + 1.4f, sheaveZ_ - 0.9f), I, Vec3(0.01f, 0.04f, 0.04f), ok ? rgbaf(0.2f, 1.0f, 0.3f) : rgbaf(1.0f, 0.15f, 0.1f), 1u});
-        // governor sheave and its rope down to the pit (it runs with the car)
-        const Vec3 gv(carX_ - 0.45f, my + 0.5f, carZ_ - h.z - 0.3f);
-        f.cubes.push_back({gv, Quat::axisAngle(Vec3(1, 0, 0), 0.0f), Vec3(0.02f, 0.16f, 0.16f), governorTripped_ ? red : rgbaf(0.7f, 0.55f, 0.1f), 0});
-        segment(f, gv + Vec3(0, -0.16f, 0), Vec3(gv.x, pitY_ + 0.3f, gv.z), 0.004f, dark);
+        f.cubes.push_back({cabPos + Vec3(-0.295f, 0.32f, 0), I, Vec3(0.008f, 0.045f, 0.14f), ok ? rgbaf(0.20f, 0.95f, 0.35f) : red, 1u});
+        f.cubes.push_back({cabPos + Vec3(-0.295f, 0.16f, -0.09f), I, Vec3(0.008f, 0.032f, 0.032f), ok ? yellow : red, 1u});
+        f.cubes.push_back({cabPos + Vec3(-0.295f, 0.16f, +0.09f), I, Vec3(0.008f, 0.032f, 0.032f), power_ ? rgbaf(0.20f, 0.85f, 1.0f) : dark, power_ ? 1u : 0u});
+
+        // Overspeed governor stand (green cast housing + rotating yellow wheel + red trip state)
+        const Vec3 gvBase(carX_ - 0.62f, my + 0.32f, carZ_ - h.z - 0.26f);
+        flushVoxelSlab(f, gvBase, Vec3(0.22f, 0.30f, 0.22f), 3, 4, 3, govGreen, 0.032f);
+        const Vec3 gv(gvBase.x, my + 0.82f, gvBase.z);
+        const float govAngle = yCar_ / 0.18f;
+        for (int k = 0; k < 8; ++k) {
+            const float a = govAngle + 6.2831853f * k / 8.0f;
+            const Vec3 p(gv.x + std::cos(a) * 0.18f, gv.y + std::sin(a) * 0.18f, gv.z);
+            f.cubes.push_back({p, Quat::axisAngle(Vec3(0, 0, 1), a), Vec3(0.025f, 0.055f, 0.045f), governorTripped_ ? red : yellow, governorTripped_ ? 1u : 0u});
+            if (k % 2 == 0) segment(f, gv, p, 0.015f, dark);
+        }
+        segment(f, gv + Vec3(0, -0.18f, 0), Vec3(gv.x, pitY_ + 0.30f, gv.z), 0.005f, dark);
     } else {
-        f.cubes.push_back({Vec3(sheaveX_ + 0.4f, pitY_ + 0.4f, sheaveZ_), Quat::axisAngle(Vec3(0, 0, 1), 0.6f), Vec3(0.6f, 0.34f, 0.5f), rgbaf(0.18f, 0.35f, 0.55f), 0});
+        f.cubes.push_back({Vec3(sheaveX_ + 0.42f, pitY_ + 0.45f, sheaveZ_), Quat::axisAngle(Vec3(0, 0, 1), 0.6f), Vec3(0.65f, 0.36f, 0.55f), motorBlue, 0});
     }
-    // the ropes: chains, thin
+
+    // --- 11. SIX FLEXIBLE STEEL HOIST ROPES (live PBD chains) ---
     for (const ElevatorRope& r : ropes_) {
-        const uint32_t rc = r.broken ? rgbaf(0.48f, 0.40f, 0.33f) : rgbaf(0.42f, 0.42f, 0.40f);
-        for (size_t k = 0; k + 1 < r.pc.size(); ++k) segment(f, r.pc[k], r.pc[k + 1], 0.006f, rc);
-        for (size_t k = 0; k + 1 < r.pw.size(); ++k) segment(f, r.pw[k], r.pw[k + 1], 0.006f, rc);
+        const uint32_t rc = r.broken ? rgbaf(0.55f, 0.34f, 0.28f) : rgbaf(0.48f, 0.50f, 0.52f);
+        for (size_t k = 0; k + 1 < r.pc.size(); ++k) segment(f, r.pc[k], r.pc[k + 1], 0.008f, rc);
+        for (size_t k = 0; k + 1 < r.pw.size(); ++k) segment(f, r.pw[k], r.pw[k + 1], 0.008f, rc);
     }
-    // landing call buttons and indicators (corridor side of every landing)
+
+    // --- 12. FRAMED LANDING DOORS, CALL PANELS & OVER-DOOR INDICATORS (zero bare doorway holes!) ---
     for (int fl = 0; fl < floors(); ++fl) {
         const float y = landingY_[(size_t)fl];
         if (std::fabs(y - cam.y) > 40.0f) continue;
-        const Vec3 bp(doorX_ - 0.03f, y + 1.1f, doorZ1_ + 0.3f);
-        f.cubes.push_back({bp, I, Vec3(0.01f, 0.08f, 0.05f), panelC, 0});
+        const float midZ = 0.5f * (doorZ0_ + doorZ1_);
+        const float halfOpen = 0.5f * (doorZ1_ - doorZ0_);
+        const float ldH = 2.34f;
+        // Dark steel landing door frame (jambs + header transom)
+        f.cubes.push_back({Vec3(doorX_ - 0.02f, y + 0.5f * ldH, doorZ0_ - 0.04f), I, Vec3(0.06f, 0.5f * ldH, 0.045f), frameCol, 0});
+        f.cubes.push_back({Vec3(doorX_ - 0.02f, y + 0.5f * ldH, doorZ1_ + 0.04f), I, Vec3(0.06f, 0.5f * ldH, 0.045f), frameCol, 0});
+        f.cubes.push_back({Vec3(doorX_ - 0.02f, y + ldH + 0.06f, midZ), I, Vec3(0.06f, 0.065f, halfOpen + 0.08f), frameCol, 0});
+        // Real bi-parting landing door leaves for generic buildings (which have no DoorSystem leaf ID)
+        if (landingDoors_[(size_t)fl] == 0) {
+            const bool carHere = (fl == currentFloor() && std::fabs(yCar_ - y) < 0.25f);
+            const float slide = carHere ? carDoor_ : 0.0f;
+            const float lw = 0.5f * halfOpen;
+            for (float s : {-1.0f, 1.0f}) {
+                const Vec3 lc(doorX_ - 0.01f, y + 0.5f * ldH, midZ + s * (lw + slide));
+                flushVoxelSlab(f, lc, Vec3(0.022f, 0.5f * ldH, lw), 1, nFor(ldH), nFor(2.0f * lw), steelBr, 0.024f);
+                f.cubes.push_back({lc + Vec3(0, 0, -s * (lw - 0.012f)), I, Vec3(0.026f, 0.5f * ldH, 0.012f), dark, 0});
+            }
+        }
+        // Call button panel + over-door illuminated indicator
+        const Vec3 bp(doorX_ - 0.06f, y + 1.1f, doorZ1_ + 0.28f);
+        f.cubes.push_back({bp, I, Vec3(0.014f, 0.09f, 0.055f), panelC, 0});
         const bool lamp = calls_[(size_t)fl] != 0;
-        f.cubes.push_back({bp + Vec3(-0.012f, 0, 0), I, Vec3(0.006f, 0.025f, 0.025f), lamp ? rgbaf(1.0f, 0.65f, 0.15f) : rgbaf(0.6f, 0.6f, 0.62f), lamp ? 1u : 0u});
-        f.cubes.push_back({Vec3(doorX_ - 0.03f, y + 2.55f, 0.5f * (doorZ0_ + doorZ1_)), I, Vec3(0.01f, 0.05f, 0.18f), dark, 0});
+        f.cubes.push_back({bp + Vec3(-0.016f, 0, 0), I, Vec3(0.007f, 0.026f, 0.026f), lamp ? rgbaf(1.0f, 0.65f, 0.15f) : rgbaf(0.62f, 0.64f, 0.66f), lamp ? 1u : 0u});
+        f.cubes.push_back({Vec3(doorX_ - 0.05f, y + ldH + 0.22f, midZ), I, Vec3(0.014f, 0.055f, 0.22f), dark, 0});
         const bool here = fl == currentFloor();
-        f.cubes.push_back({Vec3(doorX_ - 0.04f, y + 2.55f, 0.5f * (doorZ0_ + doorZ1_)), I, Vec3(0.004f, 0.03f, 0.12f), here && lit ? rgbaf(1.0f, 0.35f, 0.1f) : dark, here && lit ? 1u : 0u});
+        f.cubes.push_back({Vec3(doorX_ - 0.064f, y + ldH + 0.22f, midZ), I, Vec3(0.005f, 0.032f, 0.15f), here && lit ? rgbaf(1.0f, 0.38f, 0.10f) : dark, here && lit ? 1u : 0u});
     }
 }
 

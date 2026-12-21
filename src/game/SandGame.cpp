@@ -90,18 +90,12 @@ void Game::saveScatterState() {
 
 void Game::saveWaterState() {
     waterSaved_ = time_;
-    if (!sim_) return;
-    std::string mapSaveDir = activeMap_.saveDir.empty() ? (saveRoot_ + "/" + (activeMap_.id.empty() ? "coastal_city" : activeMap_.id)) : activeMap_.saveDir;
-    std::string wp = mapSaveDir + "/water_state.bin";
-    if (sim_->waterSim().hasRenderableWater()) {
-        sim_->waterSim().saveState(wp);
-    }
+    // Persistent flood/tsunami water saving disabled so stale floods never reappear on map reload.
 }
 
 void Game::loadWaterState() {
-    if (!sim_) return;
-    std::string mapSaveDir = activeMap_.saveDir.empty() ? (saveRoot_ + "/" + (activeMap_.id.empty() ? "coastal_city" : activeMap_.id)) : activeMap_.saveDir;
-    sim_->waterSim().loadState(mapSaveDir + "/water_state.bin", sim_->voxels(), sim_->terrain());
+    // Persistent flood/tsunami water loading disabled; always start every map dry and clean.
+    if (sim_) sim_->waterSim().clearAll();
 }
 
 void Game::saveWorldState() {

@@ -1,0 +1,59 @@
+{
+  "id": "grain_hopper_wagon",
+  "category": "rail",
+  "voxel_size": 0.0625,
+  "agvox_file": "grain_hopper_wagon.agvox",
+  "agvox_bytes": 129308,
+  "dimensions_vox": [
+    43,
+    72,
+    252
+  ],
+  "dimensions_m": [
+    2.6875,
+    4.5,
+    15.75
+  ],
+  "local_bounds_vox": [
+    -21,
+    0,
+    -126,
+    22,
+    72,
+    126
+  ],
+  "pivot_vox": [
+    21.5,
+    0.0,
+    126.0
+  ],
+  "pivot_offset_m": [
+    0.0312,
+    0.0,
+    0.0
+  ],
+  "solid_voxels": 304058,
+  "rle_bytes": 129270,
+  "palette_indices": [
+    3,
+    27,
+    93,
+    96,
+    97,
+    98,
+    100,
+    109
+  ],
+  "palette_names": [
+    "concrete_light_2",
+    "brick_yellow_2",
+    "steel_dark_0",
+    "steel_grey_0",
+    "steel_grey_1",
+    "steel_grey_2",
+    "steel_rust_1",
+    "sheet_blue_1"
+  ],
+  "movable_parts": [],
+  "notes": ""
+}

@@ -1,0 +1,2139 @@
+{
+  "schema_version": 1,
+  "map_id": "djen_djen_port",
+  "world_voxel_size": 0.125,
+  "sea_level": -1.5,
+  "quay_top_y": 0.0,
+  "rail_top_y": 0.5,
+  "instance_count": 133,
+  "instances": [
+    {
+      "uid": "ship_ever_stuck_01",
+      "asset_id": "container_ship_ever_stuck",
+      "path": "data/maritime/container_ship_ever_stuck/container_ship_ever_stuck.agvox",
+      "category": "maritime",
+      "voxel_size": 0.125,
+      "pos": [
+        -39.0,
+        -1.5,
+        18.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": true,
+      "layer_group": "water"
+    },
+    {
+      "uid": "ship_msg_01",
+      "asset_id": "bulk_carrier_msg",
+      "path": "data/maritime/bulk_carrier_msg/bulk_carrier_msg.agvox",
+      "category": "maritime",
+      "voxel_size": 0.125,
+      "pos": [
+        34.0,
+        -1.5,
+        -44.0
+      ],
+      "yaw_deg": 270.0,
+      "grounded": false,
+      "waterline_aligned": true,
+      "layer_group": "water"
+    },
+    {
+      "uid": "tugboat_01",
+      "asset_id": "harbor_tugboat",
+      "path": "data/maritime/harbor_tugboat/harbor_tugboat.agvox",
+      "category": "maritime",
+      "voxel_size": 0.0625,
+      "pos": [
+        8.0,
+        -1.5,
+        34.0
+      ],
+      "yaw_deg": 90.0,
+      "grounded": false,
+      "waterline_aligned": true,
+      "layer_group": "water"
+    },
+    {
+      "uid": "crane_barge_01",
+      "asset_id": "floating_crane_barge",
+      "path": "data/maritime/floating_crane_barge/floating_crane_barge.agvox",
+      "category": "maritime",
+      "voxel_size": 0.0625,
+      "pos": [
+        96.0,
+        -1.5,
+        -6.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": true,
+      "layer_group": "water"
+    },
+    {
+      "uid": "buoy_red_outer",
+      "asset_id": "nav_buoy_red",
+      "path": "data/maritime/nav_buoy_red/nav_buoy_red.agvox",
+      "category": "maritime",
+      "voxel_size": 0.0625,
+      "pos": [
+        -20.0,
+        -1.5,
+        118.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": true,
+      "layer_group": "water"
+    },
+    {
+      "uid": "buoy_green_outer",
+      "asset_id": "nav_buoy_green",
+      "path": "data/maritime/nav_buoy_green/nav_buoy_green.agvox",
+      "category": "maritime",
+      "voxel_size": 0.0625,
+      "pos": [
+        28.0,
+        -1.5,
+        118.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": true,
+      "layer_group": "water"
+    },
+    {
+      "uid": "buoy_red_inner",
+      "asset_id": "nav_buoy_red",
+      "path": "data/maritime/nav_buoy_red/nav_buoy_red.agvox",
+      "category": "maritime",
+      "voxel_size": 0.0625,
+      "pos": [
+        -20.0,
+        -1.5,
+        90.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": true,
+      "layer_group": "water"
+    },
+    {
+      "uid": "buoy_green_inner",
+      "asset_id": "nav_buoy_green",
+      "path": "data/maritime/nav_buoy_green/nav_buoy_green.agvox",
+      "category": "maritime",
+      "voxel_size": 0.0625,
+      "pos": [
+        28.0,
+        -1.5,
+        90.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": true,
+      "layer_group": "water"
+    },
+    {
+      "uid": "sts_crane_01",
+      "asset_id": "sts_gantry_crane",
+      "path": "data/cranes/sts_gantry_crane/sts_gantry_crane.agvox",
+      "category": "cranes",
+      "voxel_size": 0.0625,
+      "pos": [
+        -71.1,
+        0.0,
+        -4.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "crane"
+    },
+    {
+      "uid": "sts_crane_02",
+      "asset_id": "sts_gantry_crane",
+      "path": "data/cranes/sts_gantry_crane/sts_gantry_crane.agvox",
+      "category": "cranes",
+      "voxel_size": 0.0625,
+      "pos": [
+        -71.1,
+        0.0,
+        20.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "crane"
+    },
+    {
+      "uid": "sts_crane_03",
+      "asset_id": "sts_gantry_crane",
+      "path": "data/cranes/sts_gantry_crane/sts_gantry_crane.agvox",
+      "category": "cranes",
+      "voxel_size": 0.0625,
+      "pos": [
+        -71.1,
+        0.0,
+        44.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "crane"
+    },
+    {
+      "uid": "sts_crane_04",
+      "asset_id": "sts_gantry_crane",
+      "path": "data/cranes/sts_gantry_crane/sts_gantry_crane.agvox",
+      "category": "cranes",
+      "voxel_size": 0.0625,
+      "pos": [
+        -71.1,
+        0.0,
+        68.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "crane"
+    },
+    {
+      "uid": "rtg_crane_01",
+      "asset_id": "rtg_crane",
+      "path": "data/cranes/rtg_crane/rtg_crane.agvox",
+      "category": "cranes",
+      "voxel_size": 0.0625,
+      "pos": [
+        -126.0,
+        0.0,
+        -8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "crane"
+    },
+    {
+      "uid": "rtg_crane_02",
+      "asset_id": "rtg_crane",
+      "path": "data/cranes/rtg_crane/rtg_crane.agvox",
+      "category": "cranes",
+      "voxel_size": 0.0625,
+      "pos": [
+        -126.0,
+        0.0,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "crane"
+    },
+    {
+      "uid": "yard_c_0_0_t0",
+      "asset_id": "container_40ft_hc_blue",
+      "path": "data/containers/container_40ft_hc_blue/container_40ft_hc_blue.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -134.5,
+        0.0,
+        -24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_0_0_t1",
+      "asset_id": "container_40ft_hc_green",
+      "path": "data/containers/container_40ft_hc_green/container_40ft_hc_green.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -134.5,
+        2.875,
+        -24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_0_0_t2",
+      "asset_id": "container_40ft_hc_orange",
+      "path": "data/containers/container_40ft_hc_orange/container_40ft_hc_orange.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -134.5,
+        5.75,
+        -24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t2"
+    },
+    {
+      "uid": "yard_c_0_1_t0",
+      "asset_id": "container_40ft_hc_green",
+      "path": "data/containers/container_40ft_hc_green/container_40ft_hc_green.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -131.0,
+        0.0,
+        -24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_0_1_t1",
+      "asset_id": "container_40ft_hc_orange",
+      "path": "data/containers/container_40ft_hc_orange/container_40ft_hc_orange.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -131.0,
+        2.875,
+        -24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_0_1_t2",
+      "asset_id": "container_40ft_hc_yellow",
+      "path": "data/containers/container_40ft_hc_yellow/container_40ft_hc_yellow.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -131.0,
+        5.75,
+        -24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t2"
+    },
+    {
+      "uid": "yard_c_0_2_t0",
+      "asset_id": "container_40ft_hc_orange",
+      "path": "data/containers/container_40ft_hc_orange/container_40ft_hc_orange.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -127.5,
+        0.0,
+        -24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_0_2_t1",
+      "asset_id": "container_40ft_hc_yellow",
+      "path": "data/containers/container_40ft_hc_yellow/container_40ft_hc_yellow.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -127.5,
+        2.875,
+        -24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_0_3_t0",
+      "asset_id": "container_40ft_hc_yellow",
+      "path": "data/containers/container_40ft_hc_yellow/container_40ft_hc_yellow.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -124.0,
+        0.0,
+        -24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_0_3_t1",
+      "asset_id": "container_40ft_hc_navy",
+      "path": "data/containers/container_40ft_hc_navy/container_40ft_hc_navy.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -124.0,
+        2.875,
+        -24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_0_4_t0",
+      "asset_id": "container_40ft_hc_navy",
+      "path": "data/containers/container_40ft_hc_navy/container_40ft_hc_navy.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -120.5,
+        0.0,
+        -24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_0_4_t1",
+      "asset_id": "container_40ft_ever_stuck",
+      "path": "data/containers/container_40ft_ever_stuck/container_40ft_ever_stuck.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -120.5,
+        2.875,
+        -24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_0_4_t2",
+      "asset_id": "container_40ft_msg",
+      "path": "data/containers/container_40ft_msg/container_40ft_msg.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -120.5,
+        5.75,
+        -24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t2"
+    },
+    {
+      "uid": "yard_c_0_5_t0",
+      "asset_id": "container_40ft_ever_stuck",
+      "path": "data/containers/container_40ft_ever_stuck/container_40ft_ever_stuck.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -117.0,
+        0.0,
+        -24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_0_5_t1",
+      "asset_id": "container_40ft_msg",
+      "path": "data/containers/container_40ft_msg/container_40ft_msg.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -117.0,
+        2.875,
+        -24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_0_5_t2",
+      "asset_id": "container_40ft_reefer",
+      "path": "data/containers/container_40ft_reefer/container_40ft_reefer.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -117.0,
+        5.75,
+        -24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t2"
+    },
+    {
+      "uid": "yard_c_1_0_t0",
+      "asset_id": "container_40ft_hc_yellow",
+      "path": "data/containers/container_40ft_hc_yellow/container_40ft_hc_yellow.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -134.5,
+        0.0,
+        -8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_1_0_t1",
+      "asset_id": "container_40ft_hc_navy",
+      "path": "data/containers/container_40ft_hc_navy/container_40ft_hc_navy.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -134.5,
+        2.875,
+        -8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_1_1_t0",
+      "asset_id": "container_40ft_hc_navy",
+      "path": "data/containers/container_40ft_hc_navy/container_40ft_hc_navy.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -131.0,
+        0.0,
+        -8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_1_1_t1",
+      "asset_id": "container_40ft_ever_stuck",
+      "path": "data/containers/container_40ft_ever_stuck/container_40ft_ever_stuck.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -131.0,
+        2.875,
+        -8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_1_2_t0",
+      "asset_id": "container_40ft_ever_stuck",
+      "path": "data/containers/container_40ft_ever_stuck/container_40ft_ever_stuck.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -127.5,
+        0.0,
+        -8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_1_2_t1",
+      "asset_id": "container_40ft_msg",
+      "path": "data/containers/container_40ft_msg/container_40ft_msg.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -127.5,
+        2.875,
+        -8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_1_3_t0",
+      "asset_id": "container_40ft_msg",
+      "path": "data/containers/container_40ft_msg/container_40ft_msg.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -124.0,
+        0.0,
+        -8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_1_3_t1",
+      "asset_id": "container_40ft_reefer",
+      "path": "data/containers/container_40ft_reefer/container_40ft_reefer.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -124.0,
+        2.875,
+        -8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_1_4_t0",
+      "asset_id": "container_40ft_reefer",
+      "path": "data/containers/container_40ft_reefer/container_40ft_reefer.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -120.5,
+        0.0,
+        -8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_1_4_t1",
+      "asset_id": "container_40ft_hc_blue",
+      "path": "data/containers/container_40ft_hc_blue/container_40ft_hc_blue.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -120.5,
+        2.875,
+        -8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_1_5_t0",
+      "asset_id": "container_40ft_hc_blue",
+      "path": "data/containers/container_40ft_hc_blue/container_40ft_hc_blue.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -117.0,
+        0.0,
+        -8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_1_5_t1",
+      "asset_id": "container_40ft_hc_green",
+      "path": "data/containers/container_40ft_hc_green/container_40ft_hc_green.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -117.0,
+        2.875,
+        -8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_2_0_t0",
+      "asset_id": "container_40ft_msg",
+      "path": "data/containers/container_40ft_msg/container_40ft_msg.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -134.5,
+        0.0,
+        8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_2_0_t1",
+      "asset_id": "container_40ft_reefer",
+      "path": "data/containers/container_40ft_reefer/container_40ft_reefer.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -134.5,
+        2.875,
+        8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_2_0_t2",
+      "asset_id": "container_40ft_hc_blue",
+      "path": "data/containers/container_40ft_hc_blue/container_40ft_hc_blue.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -134.5,
+        5.75,
+        8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t2"
+    },
+    {
+      "uid": "yard_c_2_1_t0",
+      "asset_id": "container_40ft_reefer",
+      "path": "data/containers/container_40ft_reefer/container_40ft_reefer.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -131.0,
+        0.0,
+        8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_2_1_t1",
+      "asset_id": "container_40ft_hc_blue",
+      "path": "data/containers/container_40ft_hc_blue/container_40ft_hc_blue.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -131.0,
+        2.875,
+        8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_2_1_t2",
+      "asset_id": "container_40ft_hc_green",
+      "path": "data/containers/container_40ft_hc_green/container_40ft_hc_green.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -131.0,
+        5.75,
+        8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t2"
+    },
+    {
+      "uid": "yard_c_2_2_t0",
+      "asset_id": "container_40ft_hc_blue",
+      "path": "data/containers/container_40ft_hc_blue/container_40ft_hc_blue.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -127.5,
+        0.0,
+        8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_2_2_t1",
+      "asset_id": "container_40ft_hc_green",
+      "path": "data/containers/container_40ft_hc_green/container_40ft_hc_green.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -127.5,
+        2.875,
+        8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_2_3_t0",
+      "asset_id": "container_40ft_hc_green",
+      "path": "data/containers/container_40ft_hc_green/container_40ft_hc_green.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -124.0,
+        0.0,
+        8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_2_3_t1",
+      "asset_id": "container_40ft_hc_orange",
+      "path": "data/containers/container_40ft_hc_orange/container_40ft_hc_orange.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -124.0,
+        2.875,
+        8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_2_4_t0",
+      "asset_id": "container_40ft_hc_orange",
+      "path": "data/containers/container_40ft_hc_orange/container_40ft_hc_orange.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -120.5,
+        0.0,
+        8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_2_4_t1",
+      "asset_id": "container_40ft_hc_yellow",
+      "path": "data/containers/container_40ft_hc_yellow/container_40ft_hc_yellow.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -120.5,
+        2.875,
+        8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_2_4_t2",
+      "asset_id": "container_40ft_hc_navy",
+      "path": "data/containers/container_40ft_hc_navy/container_40ft_hc_navy.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -120.5,
+        5.75,
+        8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t2"
+    },
+    {
+      "uid": "yard_c_2_5_t0",
+      "asset_id": "container_40ft_hc_yellow",
+      "path": "data/containers/container_40ft_hc_yellow/container_40ft_hc_yellow.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -117.0,
+        0.0,
+        8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_2_5_t1",
+      "asset_id": "container_40ft_hc_navy",
+      "path": "data/containers/container_40ft_hc_navy/container_40ft_hc_navy.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -117.0,
+        2.875,
+        8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_2_5_t2",
+      "asset_id": "container_40ft_ever_stuck",
+      "path": "data/containers/container_40ft_ever_stuck/container_40ft_ever_stuck.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -117.0,
+        5.75,
+        8.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t2"
+    },
+    {
+      "uid": "yard_c_3_0_t0",
+      "asset_id": "container_40ft_hc_green",
+      "path": "data/containers/container_40ft_hc_green/container_40ft_hc_green.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -134.5,
+        0.0,
+        24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_3_0_t1",
+      "asset_id": "container_40ft_hc_orange",
+      "path": "data/containers/container_40ft_hc_orange/container_40ft_hc_orange.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -134.5,
+        2.875,
+        24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_3_0_t2",
+      "asset_id": "container_40ft_hc_yellow",
+      "path": "data/containers/container_40ft_hc_yellow/container_40ft_hc_yellow.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -134.5,
+        5.75,
+        24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t2"
+    },
+    {
+      "uid": "yard_c_3_1_t0",
+      "asset_id": "container_40ft_hc_orange",
+      "path": "data/containers/container_40ft_hc_orange/container_40ft_hc_orange.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -131.0,
+        0.0,
+        24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_3_1_t1",
+      "asset_id": "container_40ft_hc_yellow",
+      "path": "data/containers/container_40ft_hc_yellow/container_40ft_hc_yellow.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -131.0,
+        2.875,
+        24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_3_1_t2",
+      "asset_id": "container_40ft_hc_navy",
+      "path": "data/containers/container_40ft_hc_navy/container_40ft_hc_navy.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -131.0,
+        5.75,
+        24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t2"
+    },
+    {
+      "uid": "yard_c_3_2_t0",
+      "asset_id": "container_40ft_hc_yellow",
+      "path": "data/containers/container_40ft_hc_yellow/container_40ft_hc_yellow.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -127.5,
+        0.0,
+        24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_3_2_t1",
+      "asset_id": "container_40ft_hc_navy",
+      "path": "data/containers/container_40ft_hc_navy/container_40ft_hc_navy.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -127.5,
+        2.875,
+        24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_3_3_t0",
+      "asset_id": "container_40ft_hc_navy",
+      "path": "data/containers/container_40ft_hc_navy/container_40ft_hc_navy.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -124.0,
+        0.0,
+        24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_3_3_t1",
+      "asset_id": "container_40ft_ever_stuck",
+      "path": "data/containers/container_40ft_ever_stuck/container_40ft_ever_stuck.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -124.0,
+        2.875,
+        24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_3_4_t0",
+      "asset_id": "container_40ft_ever_stuck",
+      "path": "data/containers/container_40ft_ever_stuck/container_40ft_ever_stuck.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -120.5,
+        0.0,
+        24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_3_4_t1",
+      "asset_id": "container_40ft_msg",
+      "path": "data/containers/container_40ft_msg/container_40ft_msg.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -120.5,
+        2.875,
+        24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_3_4_t2",
+      "asset_id": "container_40ft_reefer",
+      "path": "data/containers/container_40ft_reefer/container_40ft_reefer.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -120.5,
+        5.75,
+        24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t2"
+    },
+    {
+      "uid": "yard_c_3_5_t0",
+      "asset_id": "container_40ft_msg",
+      "path": "data/containers/container_40ft_msg/container_40ft_msg.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -117.0,
+        0.0,
+        24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_3_5_t1",
+      "asset_id": "container_40ft_reefer",
+      "path": "data/containers/container_40ft_reefer/container_40ft_reefer.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -117.0,
+        2.875,
+        24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_3_5_t2",
+      "asset_id": "container_40ft_hc_blue",
+      "path": "data/containers/container_40ft_hc_blue/container_40ft_hc_blue.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -117.0,
+        5.75,
+        24.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t2"
+    },
+    {
+      "uid": "yard_c_4_0_t0",
+      "asset_id": "container_40ft_hc_navy",
+      "path": "data/containers/container_40ft_hc_navy/container_40ft_hc_navy.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -134.5,
+        0.0,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_4_0_t1",
+      "asset_id": "container_40ft_ever_stuck",
+      "path": "data/containers/container_40ft_ever_stuck/container_40ft_ever_stuck.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -134.5,
+        2.875,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_4_1_t0",
+      "asset_id": "container_40ft_ever_stuck",
+      "path": "data/containers/container_40ft_ever_stuck/container_40ft_ever_stuck.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -131.0,
+        0.0,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_4_1_t1",
+      "asset_id": "container_40ft_msg",
+      "path": "data/containers/container_40ft_msg/container_40ft_msg.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -131.0,
+        2.875,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_4_2_t0",
+      "asset_id": "container_40ft_msg",
+      "path": "data/containers/container_40ft_msg/container_40ft_msg.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -127.5,
+        0.0,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_4_2_t1",
+      "asset_id": "container_40ft_reefer",
+      "path": "data/containers/container_40ft_reefer/container_40ft_reefer.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -127.5,
+        2.875,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_4_3_t0",
+      "asset_id": "container_40ft_reefer",
+      "path": "data/containers/container_40ft_reefer/container_40ft_reefer.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -124.0,
+        0.0,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_4_3_t1",
+      "asset_id": "container_40ft_hc_blue",
+      "path": "data/containers/container_40ft_hc_blue/container_40ft_hc_blue.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -124.0,
+        2.875,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_4_4_t0",
+      "asset_id": "container_40ft_hc_blue",
+      "path": "data/containers/container_40ft_hc_blue/container_40ft_hc_blue.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -120.5,
+        0.0,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_4_4_t1",
+      "asset_id": "container_40ft_hc_green",
+      "path": "data/containers/container_40ft_hc_green/container_40ft_hc_green.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -120.5,
+        2.875,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_4_5_t0",
+      "asset_id": "container_40ft_hc_green",
+      "path": "data/containers/container_40ft_hc_green/container_40ft_hc_green.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -117.0,
+        0.0,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_4_5_t1",
+      "asset_id": "container_40ft_hc_orange",
+      "path": "data/containers/container_40ft_hc_orange/container_40ft_hc_orange.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -117.0,
+        2.875,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_5_0_t0",
+      "asset_id": "container_40ft_open_top",
+      "path": "data/containers/container_40ft_open_top/container_40ft_open_top.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -134.5,
+        0.0,
+        56.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_5_0_t1",
+      "asset_id": "container_40ft_hc_blue",
+      "path": "data/containers/container_40ft_hc_blue/container_40ft_hc_blue.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -134.5,
+        2.562,
+        56.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_5_0_t2",
+      "asset_id": "container_40ft_hc_green",
+      "path": "data/containers/container_40ft_hc_green/container_40ft_hc_green.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -134.5,
+        5.438,
+        56.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t2"
+    },
+    {
+      "uid": "yard_c_5_1_t0",
+      "asset_id": "container_40ft_hc_blue",
+      "path": "data/containers/container_40ft_hc_blue/container_40ft_hc_blue.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -131.0,
+        0.0,
+        56.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_5_1_t1",
+      "asset_id": "container_40ft_hc_green",
+      "path": "data/containers/container_40ft_hc_green/container_40ft_hc_green.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -131.0,
+        2.875,
+        56.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_5_1_t2",
+      "asset_id": "container_40ft_hc_orange",
+      "path": "data/containers/container_40ft_hc_orange/container_40ft_hc_orange.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -131.0,
+        5.75,
+        56.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t2"
+    },
+    {
+      "uid": "yard_c_5_2_t0",
+      "asset_id": "container_40ft_hc_green",
+      "path": "data/containers/container_40ft_hc_green/container_40ft_hc_green.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -127.5,
+        0.0,
+        56.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_5_2_t1",
+      "asset_id": "container_40ft_hc_orange",
+      "path": "data/containers/container_40ft_hc_orange/container_40ft_hc_orange.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -127.5,
+        2.875,
+        56.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_5_3_t0",
+      "asset_id": "container_40ft_hc_orange",
+      "path": "data/containers/container_40ft_hc_orange/container_40ft_hc_orange.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -124.0,
+        0.0,
+        56.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_5_3_t1",
+      "asset_id": "container_40ft_hc_yellow",
+      "path": "data/containers/container_40ft_hc_yellow/container_40ft_hc_yellow.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -124.0,
+        2.875,
+        56.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_5_4_t0",
+      "asset_id": "container_40ft_hc_yellow",
+      "path": "data/containers/container_40ft_hc_yellow/container_40ft_hc_yellow.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -120.5,
+        0.0,
+        56.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_5_4_t1",
+      "asset_id": "container_40ft_hc_navy",
+      "path": "data/containers/container_40ft_hc_navy/container_40ft_hc_navy.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -120.5,
+        2.875,
+        56.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_5_4_t2",
+      "asset_id": "container_40ft_ever_stuck",
+      "path": "data/containers/container_40ft_ever_stuck/container_40ft_ever_stuck.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -120.5,
+        5.75,
+        56.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t2"
+    },
+    {
+      "uid": "yard_c_5_5_t0",
+      "asset_id": "container_40ft_hc_navy",
+      "path": "data/containers/container_40ft_hc_navy/container_40ft_hc_navy.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -117.0,
+        0.0,
+        56.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_c_5_5_t1",
+      "asset_id": "container_40ft_ever_stuck",
+      "path": "data/containers/container_40ft_ever_stuck/container_40ft_ever_stuck.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -117.0,
+        2.875,
+        56.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "yard_c_5_5_t2",
+      "asset_id": "container_40ft_msg",
+      "path": "data/containers/container_40ft_msg/container_40ft_msg.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -117.0,
+        5.75,
+        56.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t2"
+    },
+    {
+      "uid": "yard_ever_stuck_hero",
+      "asset_id": "container_40ft_ever_stuck",
+      "path": "data/containers/container_40ft_ever_stuck/container_40ft_ever_stuck.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -134.5,
+        0.0,
+        74.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_msg_hero",
+      "asset_id": "container_40ft_msg",
+      "path": "data/containers/container_40ft_msg/container_40ft_msg.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -130.5,
+        0.0,
+        74.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_open_doors",
+      "asset_id": "container_40ft_open_doors",
+      "path": "data/containers/container_40ft_open_doors/container_40ft_open_doors.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -126.5,
+        0.0,
+        74.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_tank_20",
+      "asset_id": "container_20ft_tank",
+      "path": "data/containers/container_20ft_tank/container_20ft_tank.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -120.0,
+        0.0,
+        74.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "yard_red_20",
+      "asset_id": "container_20ft_dry_red",
+      "path": "data/containers/container_20ft_dry_red/container_20ft_dry_red.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -116.5,
+        0.0,
+        74.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "stack_t0"
+    },
+    {
+      "uid": "semi_tractor_a1",
+      "asset_id": "semi_tractor",
+      "path": "data/vehicles/semi_tractor/semi_tractor.agvox",
+      "category": "vehicles",
+      "voxel_size": 0.03125,
+      "pos": [
+        -95.25,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "ground"
+    },
+    {
+      "uid": "chassis_trailer_a1",
+      "asset_id": "chassis_trailer",
+      "path": "data/vehicles/chassis_trailer/chassis_trailer.agvox",
+      "category": "vehicles",
+      "voxel_size": 0.03125,
+      "pos": [
+        -95.25,
+        0.0,
+        -9.8
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "ground"
+    },
+    {
+      "uid": "trailer_load_a1",
+      "asset_id": "container_40ft_ever_stuck",
+      "path": "data/containers/container_40ft_ever_stuck/container_40ft_ever_stuck.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -95.25,
+        1.375,
+        -9.8
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "semi_tractor_a2",
+      "asset_id": "semi_tractor_red",
+      "path": "data/vehicles/semi_tractor_red/semi_tractor_red.agvox",
+      "category": "vehicles",
+      "voxel_size": 0.03125,
+      "pos": [
+        -95.25,
+        0.0,
+        42.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "ground"
+    },
+    {
+      "uid": "chassis_trailer_a2",
+      "asset_id": "chassis_trailer",
+      "path": "data/vehicles/chassis_trailer/chassis_trailer.agvox",
+      "category": "vehicles",
+      "voxel_size": 0.03125,
+      "pos": [
+        -95.25,
+        0.0,
+        32.2
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "ground"
+    },
+    {
+      "uid": "trailer_load_a2",
+      "asset_id": "container_40ft_msg",
+      "path": "data/containers/container_40ft_msg/container_40ft_msg.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -95.25,
+        1.375,
+        32.2
+      ],
+      "yaw_deg": 0.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "semi_tractor_b1",
+      "asset_id": "semi_tractor",
+      "path": "data/vehicles/semi_tractor/semi_tractor.agvox",
+      "category": "vehicles",
+      "voxel_size": 0.03125,
+      "pos": [
+        -86.75,
+        0.0,
+        18.0
+      ],
+      "yaw_deg": 180.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "ground"
+    },
+    {
+      "uid": "chassis_trailer_b1",
+      "asset_id": "chassis_trailer",
+      "path": "data/vehicles/chassis_trailer/chassis_trailer.agvox",
+      "category": "vehicles",
+      "voxel_size": 0.03125,
+      "pos": [
+        -86.75,
+        0.0,
+        27.8
+      ],
+      "yaw_deg": 180.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "ground"
+    },
+    {
+      "uid": "trailer_load_b1",
+      "asset_id": "container_40ft_reefer",
+      "path": "data/containers/container_40ft_reefer/container_40ft_reefer.agvox",
+      "category": "containers",
+      "voxel_size": 0.0625,
+      "pos": [
+        -86.75,
+        1.375,
+        27.8
+      ],
+      "yaw_deg": 180.0,
+      "grounded": false,
+      "waterline_aligned": false,
+      "layer_group": "stack_t1"
+    },
+    {
+      "uid": "semi_tractor_b2",
+      "asset_id": "semi_tractor_red",
+      "path": "data/vehicles/semi_tractor_red/semi_tractor_red.agvox",
+      "category": "vehicles",
+      "voxel_size": 0.03125,
+      "pos": [
+        -86.75,
+        0.0,
+        -24.0
+      ],
+      "yaw_deg": 180.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "ground"
+    },
+    {
+      "uid": "chassis_trailer_b2",
+      "asset_id": "chassis_trailer",
+      "path": "data/vehicles/chassis_trailer/chassis_trailer.agvox",
+      "category": "vehicles",
+      "voxel_size": 0.03125,
+      "pos": [
+        -86.75,
+        0.0,
+        -14.2
+      ],
+      "yaw_deg": 180.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "ground"
+    },
+    {
+      "uid": "reach_stacker_01",
+      "asset_id": "reach_stacker",
+      "path": "data/vehicles/reach_stacker/reach_stacker.agvox",
+      "category": "vehicles",
+      "voxel_size": 0.03125,
+      "pos": [
+        -109.0,
+        0.0,
+        76.0
+      ],
+      "yaw_deg": 270.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "ground"
+    },
+    {
+      "uid": "reach_stacker_02",
+      "asset_id": "reach_stacker",
+      "path": "data/vehicles/reach_stacker/reach_stacker.agvox",
+      "category": "vehicles",
+      "voxel_size": 0.03125,
+      "pos": [
+        -110.0,
+        0.0,
+        -44.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "ground"
+    },
+    {
+      "uid": "forklift_bay_01",
+      "asset_id": "forklift",
+      "path": "data/vehicles/forklift/forklift.agvox",
+      "category": "vehicles",
+      "voxel_size": 0.03125,
+      "pos": [
+        95.0,
+        1.25,
+        -83.5
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "ground"
+    },
+    {
+      "uid": "forklift_apron_01",
+      "asset_id": "forklift",
+      "path": "data/vehicles/forklift/forklift.agvox",
+      "category": "vehicles",
+      "voxel_size": 0.03125,
+      "pos": [
+        74.0,
+        0.0,
+        -69.5
+      ],
+      "yaw_deg": 90.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "ground"
+    },
+    {
+      "uid": "flatbed_pipes_01",
+      "asset_id": "flatbed_truck_pipes",
+      "path": "data/vehicles/flatbed_truck_pipes/flatbed_truck_pipes.agvox",
+      "category": "vehicles",
+      "voxel_size": 0.03125,
+      "pos": [
+        62.0,
+        0.0,
+        -66.0
+      ],
+      "yaw_deg": 90.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "ground"
+    },
+    {
+      "uid": "flatbed_crates_01",
+      "asset_id": "flatbed_truck_crates",
+      "path": "data/vehicles/flatbed_truck_crates/flatbed_truck_crates.agvox",
+      "category": "vehicles",
+      "voxel_size": 0.03125,
+      "pos": [
+        88.0,
+        0.0,
+        -66.0
+      ],
+      "yaw_deg": 270.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "ground"
+    },
+    {
+      "uid": "buffer_stop_a",
+      "asset_id": "railway_buffer_stop",
+      "path": "data/rail/railway_buffer_stop/railway_buffer_stop.agvox",
+      "category": "rail",
+      "voxel_size": 0.0625,
+      "pos": [
+        -156.0,
+        0.5,
+        78.0
+      ],
+      "yaw_deg": 180.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "rail"
+    },
+    {
+      "uid": "buffer_stop_b",
+      "asset_id": "railway_buffer_stop",
+      "path": "data/rail/railway_buffer_stop/railway_buffer_stop.agvox",
+      "category": "rail",
+      "voxel_size": 0.0625,
+      "pos": [
+        -163.0,
+        0.5,
+        78.0
+      ],
+      "yaw_deg": 180.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "rail"
+    },
+    {
+      "uid": "sntf_loco_01",
+      "asset_id": "diesel_locomotive",
+      "path": "data/rail/diesel_locomotive/diesel_locomotive.agvox",
+      "category": "rail",
+      "voxel_size": 0.0625,
+      "pos": [
+        -156.0,
+        0.5,
+        52.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "rail"
+    },
+    {
+      "uid": "sntf_flatcar_01",
+      "asset_id": "flatcar_single",
+      "path": "data/rail/flatcar_single/flatcar_single.agvox",
+      "category": "rail",
+      "voxel_size": 0.0625,
+      "pos": [
+        -156.0,
+        0.5,
+        33.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "rail"
+    },
+    {
+      "uid": "sntf_doublestack_01",
+      "asset_id": "flatcar_double_stack",
+      "path": "data/rail/flatcar_double_stack/flatcar_double_stack.agvox",
+      "category": "rail",
+      "voxel_size": 0.0625,
+      "pos": [
+        -156.0,
+        0.5,
+        15.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "rail"
+    },
+    {
+      "uid": "sntf_hopper_01",
+      "asset_id": "grain_hopper_wagon",
+      "path": "data/rail/grain_hopper_wagon/grain_hopper_wagon.agvox",
+      "category": "rail",
+      "voxel_size": 0.0625,
+      "pos": [
+        -156.0,
+        0.5,
+        -3.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "rail"
+    },
+    {
+      "uid": "sntf_hopper_02",
+      "asset_id": "grain_hopper_wagon",
+      "path": "data/rail/grain_hopper_wagon/grain_hopper_wagon.agvox",
+      "category": "rail",
+      "voxel_size": 0.0625,
+      "pos": [
+        -156.0,
+        0.5,
+        -19.8
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "rail"
+    },
+    {
+      "uid": "siding_hopper_01",
+      "asset_id": "grain_hopper_wagon",
+      "path": "data/rail/grain_hopper_wagon/grain_hopper_wagon.agvox",
+      "category": "rail",
+      "voxel_size": 0.0625,
+      "pos": [
+        -163.0,
+        0.5,
+        10.0
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "rail"
+    },
+    {
+      "uid": "siding_hopper_02",
+      "asset_id": "grain_hopper_wagon",
+      "path": "data/rail/grain_hopper_wagon/grain_hopper_wagon.agvox",
+      "category": "rail",
+      "voxel_size": 0.0625,
+      "pos": [
+        -163.0,
+        0.5,
+        -6.8
+      ],
+      "yaw_deg": 0.0,
+      "grounded": true,
+      "waterline_aligned": false,
+      "layer_group": "rail"
+    }
+  ]
+}

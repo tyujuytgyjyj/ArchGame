@@ -80,11 +80,30 @@ def _build_hangar(bb, sx, sz, by):
 def _build_atc(bb, sx, sz, by):
     # Concrete shaft + glass observation cab + radar mast
     cx, cz = sx // 2, sz // 2
-    bb.hollow_box(cx - 12, by, cz - 12, cx + 12, by + 64, cz + 12, P["concrete_mid_0"], wall=3)
-    for fy in range(by + 16, by + 64, 16):
-        bb.box(cx - 10, fy, cz - 10, cx + 10, fy + 2, cz + 10, P["rebar_concrete_0"])
-    # Observation deck
-    bb.box(cx - 18, by + 64, cz - 18, cx + 18, by + 68, cz + 18, P["rebar_concrete_0"])
+    # Roomy concrete shaft (interior 22x22 vox) so stairs & landings never clip into walls
+    bb.hollow_box(cx - 14, by, cz - 14, cx + 14, by + 64, cz + 14, P["concrete_mid_0"], wall=3)
+    # Real open framed entrance doorway into ATC tower (1.25m x 2.25m)
+    C.add_breakable_voxel_door(bb, cx - 14, by + 2, cz - 5, axis="x", wall_t=3, width=10, height=18,
+                               frame_pal=P["steel_dark_0"], leaf_pal=P["steel_grey_0"],
+                               glass_pal=P["glass_blue"], metal_pal=P["steel_dark_1"], brass_pal=P["fuel_amber"])
+    # Real walkable floors every 16 vox WITH full stairwell openings + clear climbable flights to observation deck
+    for idx, fy in enumerate(range(by + 16, by + 65, 16)):
+        if fy < by + 64:
+            bb.box(cx - 11, fy, cz - 11, cx + 11, fy + 2, cz + 11, P["rebar_concrete_0"])
+        else:
+            # Observation deck slab
+            bb.box(cx - 18, by + 64, cz - 18, cx + 18, by + 68, cz + 18, P["rebar_concrete_0"])
+        y_prev = fy - 16
+        if idx % 2 == 0:
+            # Full clear opening on +z side; stair climbs +x from cx-8 to cx+7 with wide landings at both ends
+            bb.box(cx - 10, fy - 1, cz + 1, cx + 10, fy + 5, cz + 10, 0)
+            for s in range(16):
+                bb.box(cx - 8 + s, y_prev + 2 + s, cz + 2, cx - 7 + s, y_prev + 3 + s, cz + 9, P["concrete_mid_0"])
+        else:
+            # Full clear opening on -z side; stair climbs -x from cx+8 to cx-7 with wide landings at both ends
+            bb.box(cx - 10, fy - 1, cz - 10, cx + 10, fy + 5, cz - 1, 0)
+            for s in range(16):
+                bb.box(cx + 8 - s, y_prev + 2 + s, cz - 9, cx + 9 - s, y_prev + 3 + s, cz - 2, P["concrete_mid_0"])
     bb.hollow_box(cx - 17, by + 68, cz - 17, cx + 17, by + 82, cz + 17, P["glass_blue"], wall=2)
     # Corner mullions
     for dx in (-17, 15):
@@ -119,6 +138,9 @@ def _build_radar_dome(bb, sx, sz, by):
     r = min(sx, sz) // 2 - 2
     # Concrete base pedestal
     bb.hollow_box(cx - r, by, cz - r, cx + r, by + 28, cz + r, P["concrete_light_0"], wall=3)
+    C.add_breakable_voxel_door(bb, cx - r, by + 2, cz - 5, axis="x", wall_t=3, width=10, height=18,
+                               frame_pal=P["steel_dark_0"], leaf_pal=P["steel_grey_0"],
+                               glass_pal=P["glass_blue"], metal_pal=P["steel_dark_1"], brass_pal=P["fuel_amber"])
     bb.box(cx - r, by + 28, cz - r, cx + r, by + 32, cz + r, P["rebar_concrete_0"])
     # White radome sphere
     bb.dome(cx, cz, r - 1, by + 32, P["steel_white"], hollow_r=max(2, r - 4))
@@ -127,17 +149,30 @@ def _build_radar_dome(bb, sx, sz, by):
 
 
 def _build_barracks(bb, sx, sz, by, floors=2):
-    fh = 14
+    fh = 24  # 3.0 m floor-to-floor (2.75 m clear walkable ceiling!)
     for fl in range(floors):
         y0 = by + fl * fh
         bb.box(0, y0, 0, sx, y0 + 2, sz, P["rebar_concrete_0"])
         bb.hollow_box(0, y0 + 2, 0, sx, y0 + fh, sz, P["stucco_ext_sand_0"], wall=2)
-        # Windows along front/back
-        for x in range(6, sx - 6, 10):
-            bb.box(x, y0 + 5, 0, x + 5, y0 + 10, 2, P["glass_dark"])
-            bb.box(x, y0 + 5, sz - 2, x + 5, y0 + 10, sz, P["glass_dark"])
+        for x in range(8, sx - 8, 14):
+            bb.box(x, y0 + 8, 0, x + 6, y0 + 16, 2, P["glass_dark"])
+            bb.box(x, y0 + 8, sz - 2, x + 6, y0 + 16, sz, P["glass_dark"])
+        if fl == 0:
+            dz = max(3, sz // 2 - 5)
+            C.add_breakable_voxel_door(bb, 0, y0 + 2, dz, axis="x", wall_t=2, width=10, height=18,
+                                       frame_pal=P["steel_dark_0"], leaf_pal=P["wood_dark_0"],
+                                       glass_pal=P["glass_blue"], metal_pal=P["steel_grey_0"], brass_pal=P["fuel_amber"])
+        if fl + 1 < floors and sx >= 36 and sz >= 16:
+            st_w = min(10, sz - 6)
+            C.add_walkable_stair_flight(bb, 6, y0 + 2, 3, steps=fh, width=st_w, dir_axis="+x",
+                                        step_pal=P["concrete_mid_0"], rail_pal=P["fuel_amber"], post_pal=P["steel_dark_0"])
     top = by + floors * fh
     bb.box(0, top, 0, sx, top + 3, sz, P["concrete_mid_0"])
+    for fl in range(1, floors):
+        y0 = by + fl * fh
+        if sx >= 36 and sz >= 16:
+            st_w = min(10, sz - 6)
+            bb.box(6, y0, 3, 6 + fh, y0 + 2, 3 + st_w, 0)
     return top + 3
 
 
@@ -162,6 +197,13 @@ def _build_watchtower(bb, sx, sz, by):
     for y in (by + 10, by + 22):
         bb.box(1, y, 1, sx - 1, y + 2, sz - 1, P["steel_grey_0"])
         bb.box(3, y, 3, sx - 3, y + 2, sz - 3, 0)
+        bb.box(1, y + 2, 1, sx - 1, y + 5, 2, P["fuel_amber"])
+        bb.box(1, y + 2, sz - 2, sx - 1, y + 5, sz - 1, P["fuel_amber"])
+    for y in range(by + 2, by + h + 2):
+        bb.box(2, y, sz // 2 - 2, 3, y + 1, sz // 2 - 1, P["fuel_amber"])
+        bb.box(2, y, sz // 2 + 1, 3, y + 1, sz // 2 + 2, P["fuel_amber"])
+        if y % 3 == 0:
+            bb.box(2, y, sz // 2 - 2, 3, y + 1, sz // 2 + 2, P["steel_white"])
     # Guard booth
     bb.box(0, by + h, 0, sx, by + h + 2, sz, P["concrete_mid_0"])
     bb.hollow_box(0, by + h + 2, 0, sx, by + h + 12, sz, P["sheet_grey_1"], wall=1)

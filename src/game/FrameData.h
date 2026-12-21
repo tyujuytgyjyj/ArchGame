@@ -112,6 +112,7 @@ struct FrameData {
     float vignette = 0;        // red damage vignette
     bool underwater = false;
     bool hasWater = true;
+    bool pureVoxelTerrain = false;
     bool wireframe = false, showColliders = false, showChunkBounds = false;
     WeatherFrame weather;
     // collider boxes for the debug view (world-space OBBs)

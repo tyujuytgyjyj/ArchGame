@@ -1,5 +1,6 @@
 #include <filesystem>
 #include "game/Game.h"
+#include "game/VoxelArsenalData.h"
 
 #include "fx/CollapseFx.h"
 
@@ -11,6 +12,7 @@
 #include <cstring>
 
 #include "core/Log.h"
+#include "world/PrefabLoader.h"
 
 namespace ag {
 
@@ -129,6 +131,14 @@ void Game::beginLoading() {
     state_ = GameState::Loading;
     loadDone_ = 0;
     loadProgress_ = 0.02f;
+    if (sim_) {
+        vehicles_.shutdown(sim_.get());
+        props_.shutdown(sim_->physics());
+        interiors_.shutdown(sim_->physics());
+    }
+    buildingEntities_.clear(sim_ ? &sim_->physics() : nullptr);
+    portEntities_.clear();
+    pureDevPrefabsLoaded_ = false;
     // the doors and the elevator hold the old simulation's physics bodies and smoke: they go before it does (this path also
     // serves /clear, /reset and the tutorial's restarts, which replace a running simulation)
     releaseMechanisms();
@@ -159,13 +169,44 @@ void Game::beginLoading() {
 void Game::onLoaded() {
     if (loader_.joinable()) loader_.join();
     Simulation& S = *sim_;
-    props_.init(S.data(), S.destruction().materials());
-    interiors_.init(S.data(), S.destruction().materials(), "data/furniture");
+    const bool pureDev = (devEdition() && activeMap_.devOnly && activeMap_.pureVoxelTerrain);
+    pureDevPrefabsLoaded_ = false;
+    if (devEdition() && activeMap_.devOnly && !worldDir_.empty()) {
+        world::PrefabLoadStats pst;
+        std::string perr;
+        if (world::loadMapPrefabs(worldDir_, S.data(), pureDev, pst, perr)) {
+            if (pst.manifestFound) {
+                logf("prefabs: %d templates, %d instances added (%d skipped) from prefabs.json",
+                     pst.templatesLoaded, pst.instancesAdded, pst.instancesSkipped);
+                for (const std::string& wmsg : pst.warnings) {
+                    logf("prefabs: SKIP %s", wmsg.c_str());
+                }
+                pureDevPrefabsLoaded_ = (pst.instancesAdded > 0);
+            }
+        } else {
+            logf("prefabs: error loading prefabs.json: %s", perr.c_str());
+        }
+    }
+    if (!pureDev || pureDevPrefabsLoaded_) {
+        portEntities_.setSeaLevel(-1.5f);
+        portEntities_.prepareRigs(S.data());
+        props_.init(S.data(), S.destruction().materials());
+    }
+    if (!pureDev) {
+        interiors_.init(S.data(), S.destruction().materials(), "data/furniture");
+    }
     releaseMechanisms();
     scripts_ = std::make_unique<ScriptHost>();
     scripts_->onLog = [](const std::string& m) { logf("script: %s", m.c_str()); };
     scripts_->init("scripts");
     doors_ = std::make_unique<DoorSystem>(S.voxels(), S.physics(), S.destruction(), &S.volumeSmoke(), scripts_.get());
+    if (devEdition() && activeMap_.devOnly && !worldDir_.empty()) {
+        std::filesystem::path mp = std::filesystem::path(worldDir_) / "building_entities.manifest";
+        std::error_code ecBe;
+        if (std::filesystem::exists(mp, ecBe)) {
+            buildingEntities_.loadManifest(mp.string(), S.physics(), scripts_.get());
+        }
+    }
     if (activeMap_.id == "destruction_lab")
         if (const world::Building* tower = ElevatorSystem::findLabTower(S.data())) ElevatorSystem::claimLabTower(*tower, *doors_);
     elevatorRetry_ = 0.0f;
@@ -197,7 +238,7 @@ void Game::onLoaded() {
     sand_->init(mapSaveDir + "/sand", &S.data().terrain);
     S.waterSim().setSandField(sand_.get());
     coastalDebris_.init(S);
-    interiors_.loadDeltas(mapSaveDir + "/interiors.bin");
+    if (!pureDev) interiors_.loadDeltas(mapSaveDir + "/interiors.bin");
     loadScatterState();
     loadWaterState();
     spawn_ = airbaseSpawn();
@@ -209,9 +250,13 @@ void Game::onLoaded() {
         assetsLoaded_ = true;
     }
     campaign_.init(S.data().missionSites, "world_save/profile.sav");
-    vehicles_.init(meshBank_, modelPak_, sim_.get(), spawn_.feet);
+    logf("init: vehicles...");
+    vehicles_.init(meshBank_, modelPak_, sim_.get(), spawn_.feet, activeMap_.spawnIcbm, activeMap_.hasIcbmPos ? &activeMap_.icbmPos : nullptr, devEdition() && activeMap_.devOnly && activeMap_.pureVoxelTerrain);
+    logf("init: bots...");
     bots_.init(meshBank_);
+    logf("init: aircraft...");
     placeAircraft(true);
+    logf("init: complete");
     S.onFixedStep = [this](float dt) { fixedStep(dt); };
     S.destruction().impactHook = [this](const ContactEvent& e, float energy) {
         // props hit by heavy bodies are knocked loose
@@ -600,11 +645,7 @@ void Game::update(float dt, Input& in, int sw, int sh) {
             weather_.forceRain(nxt);
             hint(nxt == 0 ? "Rain off" : (nxt == 1 ? "Light rain" : "Heavy rain"), 2.0f);
         }
-        if (hot(ACT_TSUNAMI) && !hqOpen_ && sim_) {
-            Vec3 fwd = player_.forward();
-            sim_->waterSim().triggerWave(8.5f, 22.0f, Vec2(fwd.x, fwd.z));
-            hint("City-Wide Tsunami Wave launched! (4x4 km, 8.5 m)", 3.5f);
-        }
+        // Tsunami hotkey disabled per user request.
         if (hot(ACT_OBJECTIVES) && !hqOpen_ && !photoMode_) {   // fold / unfold the objectives panel
             settings_.gameplay.objectivesCollapsed = settings_.gameplay.objectivesCollapsed ? 0 : 1;
             tutSig_.objectivesToggles++;
@@ -746,6 +787,75 @@ void Game::updatePlaying(float dt, Input& in) {
         return;
     }
     // Driving a ground/water vehicle
+    if (portEntities_.isOccupied()) {
+        float sens = 0.0022f * settings_.controls.sensitivity / 50.0f;
+        float fovScale = settings_.video.fov / 70.0f;
+        player_.look(-in.mouseDX * sens * fovScale, (settings_.controls.invertY ? 1.0f : -1.0f) * in.mouseDY * sens * fovScale);
+        if (pressed(ACT_ENTER_EXIT)) {
+            Vec3 exitPos;
+            std::string exitMsg;
+            if (portEntities_.toggleEnterExit(player_.feet(), scripts_.get(), exitPos, exitMsg)) {
+                player_.teleport(exitPos);
+                hint(exitMsg, 2.0f);
+            }
+            return;
+        }
+        float throttle = (down(ACT_FORWARD) ? 1.0f : 0.0f) - (down(ACT_BACK) ? 1.0f : 0.0f);
+        float steer = (down(ACT_LEFT) ? 1.0f : 0.0f) - (down(ACT_RIGHT) ? 1.0f : 0.0f);
+        std::string notice;
+        bool forceExit = false;
+        Vec3 forceExitPos;
+        portEntities_.setSeaLevel(sim_->data().terrain.seaLevel);
+        portEntities_.step(dt, throttle, steer, pressed(ACT_JUMP), in.down[1], in.down[2],
+                           sim_->data(), props_, sim_->physics(), sim_->terrain(), scripts_.get(), notice, forceExit, forceExitPos,
+                           [this](const Vec3& hitPos, const Vec3& moveDir, const Vec3& rightVec, float halfW, float impactSpeed, bool isWorldVoxel) -> float {
+                               if (audio_) audio_->play(SND_IMPACT_HEAVY, hitPos, std::min(1.4f, 0.30f + impactSpeed * 0.06f), 0.80f, SndCat::Effects, 18.0f);
+                               shake(std::min(0.35f, impactSpeed * 0.022f));
+                               if (sim_ && isWorldVoxel && impactSpeed >= 2.5f) {
+                                   int removed = 0;
+                                   const float momentum = impactSpeed * 12.0f;  // heavy port truck momentum (plows through walls!)
+                                   return sim_->destruction().vehicleRam(hitPos, moveDir, rightVec, halfW * 0.95f, 2.4f, momentum, removed);
+                               }
+                               return 0.0f;
+                           },
+                           [this](uint32_t propIndex, const Vec3& hitPos, const Vec3& moveDir, float impactSpeed) -> float {
+                               if (!sim_ || propIndex >= sim_->data().props.size()) return -1.0f;
+                               const auto& p = sim_->data().props[propIndex];
+                               if (p.templateId >= sim_->data().propTemplates.size()) return -1.0f;
+                               const auto& t = sim_->data().propTemplates[p.templateId];
+                               const float volM3 = std::max(0.5f, (float)t.sx * (float)t.sy * (float)t.sz * t.voxelSize * t.voxelSize * t.voxelSize);
+                               const float keepFrac = std::clamp(1.0f - (volM3 / 85.0f), 0.32f, 0.88f);
+                               const float pushSpeed = impactSpeed * (0.45f + 0.50f * keepFrac);
+                               const Vec3 vel = moveDir * pushSpeed + Vec3(0.0f, std::min(3.5f, impactSpeed * 0.18f), 0.0f);
+                               const Vec3 spinAxis(-moveDir.z, 0.35f, moveDir.x);
+                               const Vec3 angVel = spinAxis * std::clamp(impactSpeed * 0.18f * (1.0f - keepFrac + 0.3f), 0.25f, 3.2f);
+                               if (props_.convert(propIndex, sim_->destruction(), sim_->physics(), vel, angVel) != 0) {
+                                   if (audio_) audio_->play(SND_IMPACT_HEAVY, hitPos, std::min(1.5f, 0.4f + impactSpeed * 0.07f), 0.78f, SndCat::Effects, 20.0f);
+                                   shake(std::min(0.40f, impactSpeed * 0.025f));
+                                   return keepFrac;
+                               }
+                               return -1.0f;
+                           });
+        if (!notice.empty()) hint(notice, 2.8f);
+        if (forceExit) {
+            player_.teleport(forceExitPos);
+            return;
+        }
+        Vec3 lookDir = player_.forward();
+        Vec3 chasePos, chaseTgt;
+        if (portEntities_.getChaseCamera(lookDir, chasePos, chaseTgt)) {
+            camPos_ = chasePos;
+            camFwd_ = normalize(chaseTgt - chasePos);
+            player_.teleport(chaseTgt);
+        }
+        // Keep world chunks, props, colliders, and particles streaming normally while driving far away!
+        sim_->update(dt, chaseTgt);
+        props_.update(chaseTgt, sim_->physics());
+        interiors_.update(chaseTgt, dt, sim_->voxels(), sim_->destruction(), sim_->physics(), settings_);
+        particles_.update(dt, Vec3(1.5f, 0, 0.5f), sim_ ? &sim_->smoke() : nullptr, sim_ ? &sim_->voxels() : nullptr, sim_ ? &sim_->terrain() : nullptr);
+        routeFx();
+        return;
+    }
     if (vehicles_.occupiedIndex() >= 0) {
         if (pressed(ACT_TIME_OF_DAY)) {
             settings_.gameplay.timeOfDay = (settings_.gameplay.timeOfDay + 1) % 4;
@@ -858,6 +968,13 @@ void Game::updatePlaying(float dt, Input& in) {
             }
         }
         if (best >= 0) { enterPlane(best); return; }
+        Vec3 pePos;
+        std::string peMsg;
+        if (portEntities_.toggleEnterExit(player_.feet(), scripts_.get(), pePos, peMsg)) {
+            player_.teleport(pePos);
+            hint(peMsg, 3.0f);
+            return;
+        }
         hint("No aircraft or vehicle in reach.", 1.5f);
     }
     // look
@@ -891,6 +1008,8 @@ void Game::updatePlaying(float dt, Input& in) {
         std::string intMsg;
         if (useMechanism()) {
             // a door, the elevator: done (useMechanism shows its own message)
+        } else if (buildingEntities_.interact(player_.eye(), camFwd_, scripts_.get(), intMsg)) {
+            hint(intMsg);
         } else if (interiors_.interact(player_.eye(), camFwd_, sim_->destruction(), sim_->physics(), intMsg)) {
             hint(intMsg);
         } else {
@@ -984,7 +1103,7 @@ void Game::fixedStep(float dt) {
         player_.fixedUpdate(dt, none, sim_->physics(), sim_->terrain(), sim_->data().terrain.seaLevel);
         return;
     }
-    if (myPlane_ < 0 && vehicles_.occupiedIndex() < 0) {
+    if (myPlane_ < 0 && vehicles_.occupiedIndex() < 0 && !portEntities_.isOccupied()) {
         // flood / tsunami water at the player (the hose's 3D water counts as wading depth too)
         const WaterSim& ws = sim_->waterSim();
         Vec3 f = player_.feet();
@@ -996,6 +1115,7 @@ void Game::fixedStep(float dt) {
         player_.fixedUpdate(dt, pin_, sim_->physics(), sim_->terrain(), sim_->data().terrain.seaLevel);
     }
     fixedStepMechanisms(dt);
+    if (buildingEntities_.active()) buildingEntities_.step(dt, player_.feet(), sim_->physics(), scripts_.get());
     fixedStepAircraft(dt);
     vehicles_.step(dt, vin_, sim_.get(), sand_.get(), &particles_, Vec3(1.5f, 0, 0.5f),
                    campaign_.vehiclePowerMult(), (float)settings_.gameplay.bm21ReloadSec,
@@ -1006,7 +1126,7 @@ void Game::fixedStep(float dt) {
                        audio_->play(SND_GRAD_LAUNCH, p, 1.35f, rng_.range(0.88f, 1.06f), SndCat::Effects, 40.0f);
                        shake(0.22f);
                    });
-    bots_.step(dt, player_.feet(), myPlane_ >= 0 || vehicles_.occupiedIndex() >= 0,
+    bots_.step(dt, player_.feet(), myPlane_ >= 0 || vehicles_.occupiedIndex() >= 0 || portEntities_.isOccupied(),
                settings_.gameplay.difficulty, settings_.video.preset, sim_.get(),
                [this](float dmg, const char* cause) { if (!settings_.debug.godMode) { health_ = std::max(0.0f, health_ - dmg); regenDelay_ = 4.0f; hurtFlash_ = 0.7f; if (health_ <= 0.0f && state_ == GameState::Playing) { deathCause_ = cause; state_ = GameState::Dead; deathTimer_ = 0.0f; ++deaths_; } } },
                [this]() { campaign_.onHostageRescued(); hint("Hostage rescued!", 2.5f); }, &interiors_);
@@ -1140,6 +1260,7 @@ void Game::routeFx() {
         case FxType::Explosion: {
             particles_.explosion(e.pos, e.size);
             if (doors_) doors_->onExplosion(e.pos, e.size, 1.0f + 0.25f * e.size);
+            if (buildingEntities_.active()) buildingEntities_.onExplosion(e.pos, e.size, sim_->physics());
             Snd s = e.size < 2.0f ? SND_EXPLOSION_SMALL : (e.size < 3.5f ? SND_EXPLOSION_MEDIUM : SND_EXPLOSION_LARGE);
             audio_->play(s, e.pos, 1.0f + e.size * 0.15f, rng_.range(0.9f, 1.05f), SndCat::Effects, 20.0f + e.size * 6.0f);
             if (dist > 220.0f) audio_->play(SND_DISTANT_BOOM, e.pos, 0.8f, rng_.range(0.9f, 1.1f), SndCat::Effects, 200.0f);
@@ -1390,6 +1511,7 @@ void Game::buildFrame(float) {
         F.vignette = std::min(1.0f, vig * scrScale);
     }
     F.hasWater = activeMap_.hasWater;
+    F.pureVoxelTerrain = activeMap_.devOnly && activeMap_.pureVoxelTerrain;
     bool oceanUnderwater = activeMap_.hasWater && camPos_.y < sim_->data().terrain.seaLevel - 0.05f &&
                            sim_->terrain().height(camPos_.x, camPos_.z) < sim_->data().terrain.seaLevel;
     bool hoseUnderwater = sim_->waterSim().voxelFluid().isPointSubmerged(camPos_);
@@ -1420,7 +1542,8 @@ void Game::buildFrame(float) {
         F.cubes.push_back(c);
     }
     if (doors_) doors_->draw(F, camPos_);
-    if (elevator_) elevator_->draw(F, camPos_);
+    if (buildingEntities_.active()) buildingEntities_.draw(F, camPos_);
+    for (const auto& el : elevators_) if (el) el->draw(F, camPos_);
     // charges
     bool blink = std::fmod(time_, 1.0) < 0.15;
     for (const Charge& ch : charges_) {
@@ -1433,16 +1556,53 @@ void Game::buildFrame(float) {
         }
         Quat q = Quat::axisAngle(normalize(cross(Vec3(0, 1, 0), n) + Vec3(1e-4f, 0, 0)), std::acos(std::clamp(n.y, -1.0f, 1.0f)));
         float k = ch.size / 2.5f;
-        F.cubes.push_back({p + n * (0.05f * k), q, Vec3(0.16f, 0.05f, 0.11f) * std::sqrt(k), rgba(0.75f, 0.12f, 0.1f, 1), 0});
-        F.cubes.push_back({p + n * (0.1f * k), q, Vec3(0.025f), blink || ch.fuse >= 0 ? rgba(1, 0.2f, 0.1f, 1) : rgba(0.2f, 0.05f, 0.05f, 1),
-                           blink || ch.fuse >= 0 ? 1u : 0u});
+        float sc = std::clamp(std::sqrt(k), 0.75f, 2.2f);
+        if (c4Mesh_ >= 0) {
+            Vec3 rAx = q.rotate(Vec3(sc, 0, 0));
+            Vec3 uAx = q.rotate(Vec3(0, sc, 0));
+            Vec3 fAx = q.rotate(Vec3(0, 0, sc));
+            Vec3 cp = p + n * (0.095f * sc);
+            Mat4 mc; mc.identity();
+            mc.m[0] = rAx.x; mc.m[1] = rAx.y; mc.m[2] = rAx.z;
+            mc.m[4] = uAx.x; mc.m[5] = uAx.y; mc.m[6] = uAx.z;
+            mc.m[8] = fAx.x; mc.m[9] = fAx.y; mc.m[10] = fAx.z;
+            mc.m[12] = cp.x; mc.m[13] = cp.y; mc.m[14] = cp.z;
+            MeshDraw md; md.mesh = c4Mesh_; md.model = mc; md.tint = Vec3(1, 1, 1);
+            F.meshes.push_back(md);
+            // Tiny blinking armed LED on top of the real v2 C4 pack
+            if (blink || ch.fuse >= 0) {
+                F.cubes.push_back({p + n * (0.19f * sc), q, Vec3(0.020f * sc), rgba(1, 0.15f, 0.08f, 1), 1u});
+                LightSource ls; ls.p = p + n * (0.24f * sc); ls.radius = 2.6f; ls.color = Vec3(1.0f, 0.18f, 0.08f) * 2.5f;
+                F.lightSources.push_back(ls);
+            }
+        } else {
+            F.cubes.push_back({p + n * (0.05f * k), q, Vec3(0.16f, 0.05f, 0.11f) * std::sqrt(k), rgba(0.75f, 0.12f, 0.1f, 1), 0});
+            F.cubes.push_back({p + n * (0.1f * k), q, Vec3(0.025f), blink || ch.fuse >= 0 ? rgba(1, 0.2f, 0.1f, 1) : rgba(0.2f, 0.05f, 0.05f, 1),
+                               blink || ch.fuse >= 0 ? 1u : 0u});
+        }
     }
-    // rockets
+    // rockets (real v2 PG-7V warhead mesh in flight!)
     for (const Rocket& r : rockets_) {
         Vec3 d = normalize(r.v);
-        Quat q = Quat::axisAngle(normalize(cross(Vec3(0, 0, 1), d) + Vec3(0, 1e-4f, 0)), std::acos(std::clamp(d.z, -1.0f, 1.0f)));
-        F.cubes.push_back({r.p, q, Vec3(0.06f, 0.06f, 0.45f), rgba(0.35f, 0.38f, 0.3f, 1), 0});
-        F.cubes.push_back({r.p - d * 0.5f, q, Vec3(0.07f), rgba(1, 0.7f, 0.3f, 1), 1});
+        if (rpgWarheadMesh_ >= 0) {
+            Vec3 ref = (std::fabs(d.y) > 0.96f) ? Vec3(1, 0, 0) : Vec3(0, 1, 0);
+            Vec3 rr = normalize(cross(d, ref));
+            Vec3 uu = cross(rr, d);
+            // rpgWarheadMesh_ has nose pointing along -Z -> map -Z to flight direction d
+            Vec3 cp = r.p - d * 0.42f;
+            Mat4 mr; mr.identity();
+            mr.m[0] = rr.x; mr.m[1] = rr.y; mr.m[2] = rr.z;
+            mr.m[4] = uu.x; mr.m[5] = uu.y; mr.m[6] = uu.z;
+            mr.m[8] = -d.x; mr.m[9] = -d.y; mr.m[10] = -d.z;
+            mr.m[12] = cp.x; mr.m[13] = cp.y; mr.m[14] = cp.z;
+            MeshDraw md; md.mesh = rpgWarheadMesh_; md.model = mr; md.tint = Vec3(1, 1, 1);
+            F.meshes.push_back(md);
+            F.cubes.push_back({r.p - d * 0.28f, Quat(), Vec3(0.06f), rgba(1, 0.72f, 0.28f, 1), 1});
+        } else {
+            Quat q = Quat::axisAngle(normalize(cross(Vec3(0, 0, 1), d) + Vec3(0, 1e-4f, 0)), std::acos(std::clamp(d.z, -1.0f, 1.0f)));
+            F.cubes.push_back({r.p, q, Vec3(0.06f, 0.06f, 0.45f), rgba(0.35f, 0.38f, 0.3f, 1), 0});
+            F.cubes.push_back({r.p - d * 0.5f, q, Vec3(0.07f), rgba(1, 0.7f, 0.3f, 1), 1});
+        }
     }
     // wrecking balls and ropes
     auto& bi = sim_->physics().bi();
@@ -1593,9 +1753,14 @@ void Game::buildFrame(float) {
             ++added;
         }
     }
-    props_.visible(camPos_, std::min((float)settings_.video.farDistance, 350.0f), F.props);
+    const bool pureDevFrame = (devEdition() && activeMap_.devOnly && activeMap_.pureVoxelTerrain);
+    F.props.clear();
+    if (!pureDevFrame || pureDevPrefabsLoaded_) {
+        props_.visible(camPos_, std::min((float)settings_.video.farDistance, 350.0f), F.props);
+        portEntities_.emitArticulatedDraws(F.props);
+    }
     F.furniture.clear();
-    if (settings_.gameplay.interiorDetail > 0) {
+    if (!pureDevFrame && settings_.gameplay.interiorDetail > 0) {
         InteriorBudget ib = Interiors::budgetForDetail(settings_.gameplay.interiorDetail);
         interiors_.visible(camPos_, ib.streamRadiusM + 10.0f, F.furniture);
         int lightCap = std::min(ib.maxLights, 8 + settings_.video.lightQuality * 10);
@@ -1729,54 +1894,56 @@ void Game::initWeaponModels() {
         }
     };
 
-    // 1. AK-47: load from models.pak first, otherwise build procedural AK-47 fallback and log clearly!
-    if (const CookedAsset* ak = modelPak_.find("weapon_ak47"); ak && ak->lodMesh[0] >= 0) {
-        akMesh_ = ak->lodMesh[0];
-        logf("weapon: AK-47 view/world model loaded from data/models.pak (mesh=%d)", akMesh_);
-    } else {
-        SmoothMesh m; m.name = "proc_ak47";
-        uint32_t steel = packCol(0.14f, 0.15f, 0.16f, 0.70f);
-        uint32_t wood  = packCol(0.46f, 0.23f, 0.09f, 0.25f);
-        addBox(m, {0,  0.00f,  0.00f}, {0.042f, 0.068f, 0.28f}, steel); // Receiver
-        addBox(m, {0,  0.015f,-0.32f}, {0.022f, 0.022f, 0.42f}, steel); // Barrel (-Z forward)
-        addBox(m, {0,  0.038f,-0.22f}, {0.020f, 0.020f, 0.22f}, steel); // Gas tube
-        addBox(m, {0,  0.048f,-0.49f}, {0.014f, 0.040f, 0.018f}, steel);// Front sight post
-        addBox(m, {0,  0.002f,-0.20f}, {0.046f, 0.056f, 0.19f}, wood);  // Wooden handguard
-        addBox(m, {0, -0.020f, 0.26f}, {0.038f, 0.095f, 0.26f}, wood);  // Wooden buttstock
-        addBox(m, {0, -0.075f, 0.08f}, {0.032f, 0.095f, 0.038f}, wood); // Pistol grip
-        addBox(m, {0, -0.105f,-0.07f}, {0.032f, 0.175f, 0.062f}, steel);// Curved magazine
-        akMesh_ = meshBank_.add(std::move(m));
-        logf("weapon: AK-47 not in models.pak -> using procedural fallback (mesh=%d)", akMesh_);
-    }
+    // Build crisp voxel-art viewmodels from VoxelArsenalData.h (orienting model +X barrel -> ArchGame -Z forward)
+    auto buildVoxelModel = [&](const char* name, const arsenal::VoxelItem* items, int count,
+                               float voxSize, float pivX, float pivY, float pivZ) -> int {
+        SmoothMesh m; m.name = name;
+        m.v.reserve(count * 8);
+        m.idx.reserve(count * 12);
+        for (int i = 0; i < count; ++i) {
+            const auto& v = items[i];
+            const auto& rgb = arsenal::kPalette[(v.color < 24) ? v.color : 0];
+            // Metallicness/gloss hint tuned to v2 weapon palette
+            float rough = (v.color == 2 || v.color == 3 || v.color == 4 || v.color == 5 || v.color == 17 || v.color == 18 || v.color == 19) ? 0.68f : 0.26f;
+            // Convert sRGB palette to LINEAR to match ArchGame Renderer.cpp:1013 pow(c, 2.2f)!
+            uint32_t col = packCol(
+                std::pow(rgb.r / 255.0f, 2.2f),
+                std::pow(rgb.g / 255.0f, 2.2f),
+                std::pow(rgb.b / 255.0f, 2.2f),
+                rough
+            );
+            Vec3 c{
+                (v.z - pivZ) * voxSize,
+                (v.y - pivY) * voxSize,
+               -(v.x - pivX) * voxSize   // +X muzzle -> -Z forward!
+            };
+            addBox(m, c, {voxSize, voxSize, voxSize}, col);
+        }
+        return meshBank_.add(std::move(m));
+    };
 
-    // 2. RPG-7: load from models.pak first, otherwise procedural fallback
-    if (const CookedAsset* rp = modelPak_.find("weapon_rpg7"); rp && rp->lodMesh[0] >= 0) {
-        rpgMesh_ = rp->lodMesh[0];
-        logf("weapon: RPG-7 loaded from data/models.pak (mesh=%d)", rpgMesh_);
-    } else {
-        SmoothMesh m; m.name = "proc_rpg7";
-        uint32_t tube = packCol(0.20f, 0.22f, 0.18f, 0.50f);
-        uint32_t wood = packCol(0.42f, 0.24f, 0.11f, 0.25f);
-        [[maybe_unused]] uint32_t warh = packCol(0.18f, 0.26f, 0.14f, 0.45f);
-        addBox(m, {0, 0,  0.05f}, {0.058f, 0.058f, 0.92f}, tube);
-        addBox(m, {0, 0, -0.05f}, {0.070f, 0.070f, 0.28f}, wood);
-        addBox(m, {0, -0.08f, -0.12f}, {0.032f, 0.11f, 0.042f}, wood);
-        rpgMesh_ = meshBank_.add(std::move(m));
-        logf("weapon: RPG-7 not in models.pak -> using procedural fallback (mesh=%d)", rpgMesh_);
-    }
+    // 1. AK-47 / AKM Kalashnikov v2 (1.5 cm approved micro-voxel model)
+    akMesh_ = buildVoxelModel("voxel_ak47_v2", arsenal::kAk47Voxels, arsenal::kAk47VoxelsCount, 0.015f, 26.0f, 13.5f, 5.0f);
+    logf("weapon: AK-47 v2 loaded from approved VoxelArsenal (mesh=%d, vox=%d)", akMesh_, arsenal::kAk47VoxelsCount);
 
-    // 2b. RPG-7 PG-7V removable warhead (hidden after firing, slides smoothly back in on reload!)
-    if (const CookedAsset* wh = modelPak_.find("ordnance_pg7v"); wh && wh->lodMesh[0] >= 0) {
-        rpgWarheadMesh_ = wh->lodMesh[0];
-        logf("weapon: RPG-7 PG-7V warhead loaded from data/models.pak (mesh=%d)", rpgWarheadMesh_);
-    } else {
-        SmoothMesh m; m.name = "proc_pg7v";
-        uint32_t warh = packCol(0.18f, 0.28f, 0.14f, 0.45f);
-        uint32_t nose = packCol(0.75f, 0.65f, 0.25f, 0.6f);
-        addBox(m, {0, 0, -0.50f}, {0.105f, 0.105f, 0.24f}, warh);
-        addBox(m, {0, 0, -0.66f}, {0.045f, 0.045f, 0.10f}, nose);
-        rpgWarheadMesh_ = meshBank_.add(std::move(m));
-    }
+    // 2. RPG-7 Launcher Body v2 (1.75 cm, split from PG-7V warhead so reload animation works!)
+    rpgMesh_ = buildVoxelModel("voxel_rpg7_body_v2", arsenal::kRpg7BodyVoxels, arsenal::kRpg7BodyVoxelsCount, 0.0175f, 34.0f, 13.0f, 6.0f);
+    logf("weapon: RPG-7 v2 body loaded from approved VoxelArsenal (mesh=%d, vox=%d)", rpgMesh_, arsenal::kRpg7BodyVoxelsCount);
+
+    // 2b. RPG-7 PG-7V removable warhead v2 (slides smoothly back into muzzle on reload)
+    rpgWarheadMesh_ = buildVoxelModel("voxel_pg7v_v2", arsenal::kPg7vWarheadVoxels, arsenal::kPg7vWarheadVoxelsCount, 0.0175f, 34.0f, 13.0f, 6.0f);
+    logf("weapon: PG-7V v2 warhead loaded from approved VoxelArsenal (mesh=%d, vox=%d)", rpgWarheadMesh_, arsenal::kPg7vWarheadVoxelsCount);
+
+    // 2c. C4 Demolition Pack v2 (1.25 cm, Tool::Explosives)
+    c4Mesh_ = buildVoxelModel("voxel_c4_v2", arsenal::kC4Voxels, arsenal::kC4VoxelsCount, 0.0125f, 13.0f, 8.0f, 10.0f);
+    logf("weapon: C4 v2 pack loaded from approved VoxelArsenal (mesh=%d, vox=%d)", c4Mesh_, arsenal::kC4VoxelsCount);
+
+    // 2d. Demolition Sledgehammer v2 (1.5 cm, Tool::Hammer)
+    hammerMesh_ = buildVoxelModel("voxel_hammer_v2", arsenal::kHammerVoxels, arsenal::kHammerVoxelsCount, 0.015f, 22.0f, 10.0f, 6.0f);
+    logf("weapon: Sledgehammer v2 loaded from approved VoxelArsenal (mesh=%d, vox=%d)", hammerMesh_, arsenal::kHammerVoxelsCount);
+
+    // 2e. F-1 Frag Grenade v2 (1.0 cm)
+    grenadeMesh_ = buildVoxelModel("voxel_grenade_v2", arsenal::kGrenadeVoxels, arsenal::kGrenadeVoxelsCount, 0.010f, 8.0f, 10.0f, 8.0f);
 
     // 3. Muzzle flash star
     {
@@ -1789,8 +1956,12 @@ void Game::initWeaponModels() {
 }
 
 void Game::emitWeaponViewModel(FrameData& f) {
-    if (state_ != GameState::Playing || myPlane_ >= 0 || vehicles_.occupiedIndex() >= 0) return;
-    int mesh = (tool_ == Tool::Rifle) ? akMesh_ : (tool_ == Tool::Rocket ? rpgMesh_ : -1);
+    if (state_ != GameState::Playing || myPlane_ >= 0 || vehicles_.occupiedIndex() >= 0 || portEntities_.isOccupied()) return;
+    int mesh = -1;
+    if (tool_ == Tool::Rifle) mesh = akMesh_;
+    else if (tool_ == Tool::Rocket) mesh = rpgMesh_;
+    else if (tool_ == Tool::Explosives) mesh = c4Mesh_;
+    else if (tool_ == Tool::Hammer) mesh = hammerMesh_;
     if (mesh < 0) return;
 
     Vec3 fwd = normalize(camFwd_);
@@ -1812,8 +1983,18 @@ void Game::emitWeaponViewModel(FrameData& f) {
         pos = player_.eye() - Vec3(0, 0.32f, 0) + pf * 0.42f + pr * 0.24f;
         fwd = pf; right = pr; up = Vec3(0, 1, 0);
     } else {
-        // First-person view-model cleanly in front of camera
-        pos = camPos_ + fwd * (0.48f - kickBack) + right * (0.24f + swayX) - up * (0.20f + swayY + reloadDip);
+        // Tuned per-weapon first-person framing so every approved v2 voxel model reads cleanly (no rear-tube clipping!)
+        if (tool_ == Tool::Rocket) {
+            pos = camPos_ + fwd * (0.76f - kickBack) + right * (0.28f + swayX) - up * (0.18f + swayY + reloadDip);
+        } else if (tool_ == Tool::Rifle) {
+            pos = camPos_ + fwd * (0.56f - kickBack) + right * (0.22f + swayX) - up * (0.17f + swayY + reloadDip);
+        } else if (tool_ == Tool::Explosives) {
+            pos = camPos_ + fwd * (0.44f - kickBack) + right * (0.18f + swayX) - up * (0.18f + swayY + reloadDip);
+        } else if (tool_ == Tool::Hammer) {
+            pos = camPos_ + fwd * (0.52f - kickBack) + right * (0.25f + swayX) - up * (0.20f + swayY + reloadDip);
+        } else {
+            pos = camPos_ + fwd * (0.50f - kickBack) + right * (0.24f + swayX) - up * (0.20f + swayY + reloadDip);
+        }
     }
 
     Mat4 m; m.identity();
@@ -1821,6 +2002,39 @@ void Game::emitWeaponViewModel(FrameData& f) {
     m.m[4] = up.x;    m.m[5] = up.y;    m.m[6] = up.z;
     m.m[8] = -fwd.x;  m.m[9] = -fwd.y;  m.m[10] = -fwd.z;
     m.m[12] = pos.x;  m.m[13] = pos.y;  m.m[14] = pos.z;
+
+    if (!photoMode_) {
+        auto rotX = [](float a) {
+            Mat4 r; r.identity();
+            float c = std::cos(a), s = std::sin(a);
+            r.m[5] = c; r.m[6] = s; r.m[9] = -s; r.m[10] = c;
+            return r;
+        };
+        auto rotY = [](float a) {
+            Mat4 r; r.identity();
+            float c = std::cos(a), s = std::sin(a);
+            r.m[0] = c; r.m[2] = -s; r.m[8] = s; r.m[10] = c;
+            return r;
+        };
+        auto rotZ = [](float a) {
+            Mat4 r; r.identity();
+            float c = std::cos(a), s = std::sin(a);
+            r.m[0] = c; r.m[1] = s; r.m[4] = -s; r.m[5] = c;
+            return r;
+        };
+        if (tool_ == Tool::Rocket) {
+            // Slight inward yaw so the PGO-7 scope, wood shield, grips & PG-7V warhead show clearly
+            m = m * rotY(0.14f) * rotX(-0.04f);
+        } else if (tool_ == Tool::Rifle) {
+            m = m * rotY(0.08f);
+        } else if (tool_ == Tool::Explosives) {
+            // Tilt C4 pack toward the eye so the glowing green LCD timer, LEDs & keypad are visible!
+            m = m * rotY(-0.35f) * rotX(0.48f);
+        } else if (tool_ == Tool::Hammer) {
+            // Upright angled swing posture showing forged octagonal head & safety collar
+            m = m * rotY(-0.22f) * rotX(0.65f) * rotZ(0.25f);
+        }
+    }
 
     MeshDraw md;
     md.mesh = mesh;
@@ -1920,11 +2134,7 @@ void Game::executeCommand(const std::string& raw) {
         hint("All water cleared!", 3.0f);
         audio_->play2D(SND_UI_CLICK, 0.8f);
     } else if (cmd == "/tsunami") {
-        if (sim_) {
-            Vec3 fwd = player_.forward();
-            sim_->waterSim().triggerWave(8.5f, 22.0f, Vec2(fwd.x, fwd.z));
-            hint("City-Wide Tsunami Wave launched! (4x4 km, 8.5 m)", 3.5f);
-        }
+        hint("Tsunami feature removed.", 2.5f);
     } else if (cmd == "/rain" || cmd == "/rain on") {
         if (sim_) { weather_.forceRain(2); hint("Heavy Storm Rain ON", 2.5f); }
     } else if (cmd == "/rain light") {

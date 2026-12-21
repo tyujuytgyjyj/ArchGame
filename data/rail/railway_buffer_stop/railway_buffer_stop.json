@@ -1,0 +1,55 @@
+{
+  "id": "railway_buffer_stop",
+  "category": "rail",
+  "voxel_size": 0.0625,
+  "agvox_file": "railway_buffer_stop.agvox",
+  "agvox_bytes": 7856,
+  "dimensions_vox": [
+    37,
+    38,
+    56
+  ],
+  "dimensions_m": [
+    2.3125,
+    2.375,
+    3.5
+  ],
+  "local_bounds_vox": [
+    -18,
+    0,
+    -24,
+    19,
+    38,
+    32
+  ],
+  "pivot_vox": [
+    18.5,
+    0.0,
+    28.0
+  ],
+  "pivot_offset_m": [
+    0.0312,
+    0.0,
+    0.25
+  ],
+  "solid_voxels": 6808,
+  "rle_bytes": 7818,
+  "palette_indices": [
+    93,
+    96,
+    104,
+    182,
+    183,
+    196
+  ],
+  "palette_names": [
+    "steel_dark_0",
+    "steel_grey_0",
+    "steel_red",
+    "paint_red",
+    "paint_white",
+    "light_red_beacon"
+  ],
+  "movable_parts": [],
+  "notes": ""
+}

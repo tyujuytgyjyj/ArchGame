@@ -90,6 +90,7 @@ def _build_distillation_tower(bb, sx, sz, by):
     bb.box(cx - 1, by + h + 3, cz - 1, cx + 1, by + h + 9, cz + 1, P["light_red_beacon"])
     return by + h + 9
 
+    C.add_industrial_catwalk_ladder(bb, sx, sz, by, h, steel_pal=P["steel_dark_0"], rail_pal=P["fuel_amber"], ladder_pal=P["steel_white"])
 
 def _build_pipe_rack(bb, sx, sz, by, axis="x"):
     # Elevated structural steel trestle carrying pipe_steel & flammable_fuel conduits!
@@ -221,7 +222,7 @@ def generate(out_dir, seed=2082, log=print):
     # 4. 3 Tall Distillation Towers (east sector, x: 92..180, z: -145..-60)
     towers = []
     for i, (tx, tz) in enumerate([(95.0, -135.0), (130.0, -135.0), (165.0, -135.0)]):
-        tw = C.make_building(lay, hm, "tower", tx, tz, tx + 18.0, tz + 18.0, _build_distillation_tower,
+        tw = C.make_building(lay, hm, "fuel_tank", tx, tz, tx + 18.0, tz + 18.0, _build_distillation_tower,
                              zone=2, front="-z", floors=4, seed=seed + 200 + i, lod_pal=P["pipe_steel_grey"], glass_pct=0)
         towers.append(tw)
 

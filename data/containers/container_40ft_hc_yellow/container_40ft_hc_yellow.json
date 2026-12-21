@@ -1,0 +1,55 @@
+{
+  "id": "container_40ft_hc_yellow",
+  "category": "containers",
+  "voxel_size": 0.0625,
+  "agvox_file": "container_40ft_hc_yellow.agvox",
+  "agvox_bytes": 113882,
+  "dimensions_vox": [
+    39,
+    46,
+    196
+  ],
+  "dimensions_m": [
+    2.4375,
+    2.875,
+    12.25
+  ],
+  "local_bounds_vox": [
+    -19,
+    0,
+    -98,
+    20,
+    46,
+    98
+  ],
+  "pivot_vox": [
+    19.5,
+    0.0,
+    98.0
+  ],
+  "pivot_offset_m": [
+    0.0312,
+    0.0,
+    0.0
+  ],
+  "solid_voxels": 60786,
+  "rle_bytes": 113844,
+  "palette_indices": [
+    93,
+    102,
+    126,
+    185,
+    213,
+    228
+  ],
+  "palette_names": [
+    "steel_dark_0",
+    "steel_yellow",
+    "wood_dark_1",
+    "paint_silver",
+    "fuel_amber",
+    "lam_black"
+  ],
+  "movable_parts": [],
+  "notes": ""
+}

@@ -1,0 +1,98 @@
+{
+  "id": "diesel_locomotive",
+  "category": "rail",
+  "voxel_size": 0.0625,
+  "agvox_file": "diesel_locomotive.agvox",
+  "agvox_bytes": 139691,
+  "dimensions_vox": [
+    49,
+    74,
+    324
+  ],
+  "dimensions_m": [
+    3.0625,
+    4.625,
+    20.25
+  ],
+  "local_bounds_vox": [
+    -24,
+    0,
+    -162,
+    25,
+    74,
+    162
+  ],
+  "pivot_vox": [
+    24.5,
+    0.0,
+    162.0
+  ],
+  "pivot_offset_m": [
+    0.0312,
+    0.0,
+    0.0
+  ],
+  "solid_voxels": 507886,
+  "rle_bytes": 139653,
+  "palette_indices": [
+    85,
+    93,
+    96,
+    97,
+    98,
+    102,
+    109,
+    116,
+    183,
+    184,
+    198,
+    200,
+    201,
+    205,
+    207,
+    228,
+    236,
+    238
+  ],
+  "palette_names": [
+    "glass_clear",
+    "steel_dark_0",
+    "steel_grey_0",
+    "steel_grey_1",
+    "steel_grey_2",
+    "steel_yellow",
+    "sheet_blue_1",
+    "sheet_white_2",
+    "paint_white",
+    "paint_black",
+    "light_amber",
+    "light_taillight",
+    "light_headlight",
+    "screen_green",
+    "marking_yellow",
+    "lam_black",
+    "lea_black",
+    "pc_black"
+  ],
+  "movable_parts": [
+    {
+      "name": "front_bogie",
+      "type": "bogie",
+      "pivot_m": [
+        0.0,
+        0.5,
+        5.25
+      ]
+    },
+    {
+      "name": "rear_bogie",
+      "type": "bogie",
+      "pivot_m": [
+        0.0,
+        0.5,
+        -5.25
+      ]
+    }
+  ],
+  "notes": ""
+}

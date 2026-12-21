@@ -275,9 +275,9 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE, LPSTR, int) {
 
     bool wantRayDream = false;
 #ifdef SINK_DEV_EDITION
-    // The Development build starts on the standard DX11 renderer (so the Destruction Laboratory shows the volumetric smoke and
-    // the full effects it is there to test); the weak-hardware Dev Test Mode is still there with --dev / --dx10.
-    if (forcedApi == 0) forcedApi = 1;
+    // Default the Development build straight into lightweight DX10 Dev Test Mode (skipped heavy shadows/clouds/AO/FFT/textures, full physics)!
+    // Pass --dx11 on the command line if you want full DX11 effects inside the Dev build.
+    if (forcedApi == 0) { devMode = true; forcedApi = 1; }
 #endif
     if (forcedApi == 0) {
         LaunchChoice choice = showLaunchDialog(inst);

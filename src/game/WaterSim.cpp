@@ -93,17 +93,15 @@ void WaterSim::setRainIntensity(float intensity) {
     stats_.rainIntensity = rainIntensity_;
 }
 
-void WaterSim::triggerWave(float heightM, float durationS, Vec2 dir) {
-    surgeHeightM_ = std::clamp(heightM, 1.0f, 22.0f);
-    surgeTimeLeft_ = std::clamp(durationS, 0.5f, 60.0f);
-    macroActiveTime_ = std::max(macroActiveTime_, surgeTimeLeft_ + 35.0f);
-    float dl = std::sqrt(dir.x * dir.x + dir.y * dir.y);
-    surgeDir_ = (dl > 1e-4f) ? Vec2(dir.x / dl, dir.y / dl) : Vec2(1.0f, 0.0f);
-    waveOriginPending_ = true;   // resolved against the terrain on the next step
-    macroRecenterPending_ = true;
-    macroActiveTime_ = std::max(macroActiveTime_, surgeTimeLeft_ + 150.0f);   // long enough to arrive and run up
-    stats_.surgeTimeLeft = surgeTimeLeft_;
-    stats_.macroTsunamiActive = true;
+void WaterSim::triggerWave(float, float, Vec2) {
+    // Tsunami system permanently disabled per user request.
+    surgeHeightM_ = 0.0f;
+    surgeTimeLeft_ = 0.0f;
+    macroActiveTime_ = 0.0f;
+    waveOriginPending_ = false;
+    macroRecenterPending_ = false;
+    stats_.surgeTimeLeft = 0.0f;
+    stats_.macroTsunamiActive = false;
 }
 
 void WaterSim::injectHoseWater(const Vec3& wp, float volumeM3, const VoxelWorld& voxels, const TerrainSystem& terrain) {
@@ -129,6 +127,12 @@ void WaterSim::initMacroGrid(const TerrainSystem& terrain) {
 }
 
 void WaterSim::stepMacroTsunami(float dt, const TerrainSystem& terrain) {
+    (void)dt; (void)terrain;
+    macroActiveTime_ = 0.0f;
+    stats_.macroTsunamiActive = false;
+    stats_.macroWetCells = 0;
+    stats_.macroMaxDepthM = 0.0f;
+    return;
     if (macroActiveTime_ > 0.0f && surgeTimeLeft_ <= 0.0f) macroActiveTime_ = std::max(0.0f, macroActiveTime_ - dt);
     if (macroActiveTime_ <= 0.0f) {
         stats_.macroTsunamiActive = false;
@@ -588,94 +592,11 @@ void WaterSim::applyOceanAndRain(float dt, const TerrainSystem& terrain) {
     }
 }
 
-void WaterSim::applyHydrodynamicInteraction(float dt, VoxelWorld& voxels, Destruction& destruction,
-                                            Physics& /*physics*/, const Settings& settings) {
-    hydroCooldown_ -= dt;
-    hydroAccum_ += dt;
-    float peakP = 0.0f;
-    int carvedThisFrame = 0;
-    const int dq = std::clamp(settings.video.destructionQuality, 0, 3);
-    const int maxWaveCarves = (dq <= 0) ? 4 : (dq == 1 ? 8 : 16);
-    const int maxImpacts = 6;
-
-    // Wave pressure against the walls: dynamic 1/2 rho v^2 plus hydrostatic rho g h (so the
-    // lowest floors take the most). A wall breaks at once above its material's limit; below it,
-    // sustained pressure over ~40 % of the limit wears it away progressively (erosion of the
-    // ground floor before a building goes).
-    if (hydroCooldown_ <= 0.0f) {
-        const float tick = hydroAccum_;
-        hydroAccum_ = 0;
-        hydroCooldown_ = 0.08f;
-        const int stride = (dq <= 0) ? 2 : 1;
-        for (int z = 2; z < gridN_ - 2 && carvedThisFrame < maxWaveCarves; z += stride) {
-            for (int x = 2; x < gridN_ - 2 && carvedThisFrame < maxWaveCarves; x += stride) {
-                float h = impl_->state->water(z, x);
-                if (h < 0.35f) continue;
-                Vec2 cv = cellVelocity(z, x);
-                float u = cv.x, v = cv.y;
-                float spd2 = u * u + v * v;
-                float pPa = 0.5f * kRhoWater * spd2 + kRhoWater * kGravity * h;
-                if (pPa > peakP) peakP = pPa;
-                if (pPa < 6000.0f) continue;
-
-                float wx = originX_ + (x + 0.5f) * cellSizeM_;
-                float wz = originZ_ + (z + 0.5f) * cellSizeM_;
-                float bed = impl_->state->terrain(z, x);
-                // the wall is downstream: one cell ahead along the flow
-                float spd = std::sqrt(spd2);
-                float ax = spd > 0.5f ? u / spd : 0, az = spd > 0.5f ? v / spd : 0;
-                float hx = wx + ax * cellSizeM_ * 0.75f, hz = wz + az * cellSizeM_ * 0.75f;
-                int vx = (int)std::floor(hx / VS);
-                int vz = (int)std::floor(hz / VS);
-                int vy0 = (int)std::floor((bed + 0.15f) / VS);
-                int vy1 = (int)std::floor((bed + std::min(h, 6.0f)) / VS);
-                for (int vy = vy0; vy <= vy1; ++vy) {
-                    uint8_t pal = voxels.get(vx, vy, vz);
-                    if (!pal) continue;
-                    uint8_t mat = destruction.materials().material[pal];
-                    // hydrodynamic failure limits (Pa): glass / wood / plaster / furniture 12-18 kPa,
-                    // brick 38 kPa, concrete 75 kPa, steel 180 kPa
-                    float threshPa = 75000.0f;
-                    if (mat == 4 || mat == 3) threshPa = 14000.0f;
-                    else if (mat == 2) threshPa = 38000.0f;
-                    else if (mat == 5) threshPa = 180000.0f;
-                    else if (mat >= 16) threshPa = 12000.0f;
-                    // the pressure at this height in the column (deeper = higher)
-                    float depthHere = std::max(0.0f, bed + h - (vy + 0.5f) * VS);
-                    float pHere = 0.5f * kRhoWater * spd2 + kRhoWater * kGravity * depthHere;
-                    Vec3 hitP(hx, (vy + 0.5f) * VS, hz);
-                    int rem = 0;
-                    if (pHere >= threshPa) {
-                        float power = std::clamp(pHere / 30000.0f, 0.7f, 3.2f);
-                        float radius = std::clamp(0.6f + h * 0.25f, 0.75f, 2.2f);
-                        rem = destruction.carve(hitP, radius, power, true);
-                    } else if (pHere > 0.4f * threshPa) {
-                        uint64_t key = ((uint64_t)(uint32_t)(vx + (1 << 20)) << 40) ^ ((uint64_t)(uint32_t)(vz + (1 << 20)) << 16) ^ (uint64_t)(uint16_t)vy;
-                        float& wr = wear_[key];
-                        wr += (pHere / threshPa - 0.4f) / 0.6f * tick * 0.8f;   // ~1.3 s at the limit, longer below
-                        if (wr >= 1.0f) {
-                            wr = 0;
-                            rem = destruction.carve(hitP, 0.55f, 0.8f, true);
-                            stats_.voxelsEroded += (uint64_t)std::max(rem, 0);
-                        }
-                    }
-                    if (rem > 0) {
-                        stats_.voxelsDamaged += (uint64_t)rem;
-                        ++carvedThisFrame;
-                    }
-                    // a fast front against a wall: spray and foam, spaced out along the waterfront
-                    if ((int)impacts_.size() < maxImpacts && spd > 2.5f && pHere > 9000.0f) {
-                        bool near = false;
-                        for (const WaterImpact& o : impacts_) near |= length(o.pos - hitP) < 6.0f;
-                        if (!near) impacts_.push_back({Vec3(hx - ax * 0.3f, bed + h * 0.85f, hz - az * 0.3f), Vec2(u, v), pHere * 0.001f, rem});
-                    }
-                    break;
-                }
-            }
-        }
-        if (wear_.size() > 60000) wear_.clear();
-    }
-    stats_.maxPressureKPa = std::max(stats_.maxPressureKPa * 0.85f, peakP * 0.001f);
+void WaterSim::applyHydrodynamicInteraction(float /*dt*/, VoxelWorld& /*voxels*/, Destruction& /*destruction*/,
+                                            Physics& /*physics*/, const Settings& /*settings*/) {
+    // Water-on-voxel destruction and erosion are completely disabled.
+    stats_.maxPressureKPa = 0.0f;
+    impacts_.clear();
 }
 
 // Hydrodynamics on every dynamic rigid body in the water (building debris, furniture, props,
@@ -942,7 +863,7 @@ void WaterSim::step(float dt, const Vec3& focus, const TerrainSystem& terrain,
                     if (sand_->sandiness(wx, wz) < 0.20f) continue;
                     float cut = std::min(0.035f, (spd - 1.10f) * std::min(h, 1.5f) * edt * 0.018f);
                     if (cut > 0.0015f) {
-                        sand_->erodeAt(wx, wz, 1.35f, cut);
+                        /* disabled water sand erosion */ (void)cut;
                         ++carved;
                     }
                 }
@@ -1474,11 +1395,10 @@ bool WaterSim::loadState(const std::string& path, const VoxelWorld& voxels, cons
                         ++mw;
                     }
                 }
-                if (mw > 0) {
-                    macroActiveTime_ = 10.0f;
-                    stats_.macroTsunamiActive = true;
-                    stats_.macroWetCells = mw;
-                }
+                (void)mw;
+                macroActiveTime_ = 0.0f;
+                stats_.macroTsunamiActive = false;
+                stats_.macroWetCells = 0;
             }
         }
     }

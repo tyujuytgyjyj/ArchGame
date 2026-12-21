@@ -556,3 +556,103 @@ def write_map_world(out_dir, map_meta, hm, lay, templates, generator_name, seed,
     log(f"wrote {out_dir} in {time.time() - t0:.2f}s: {len(lay.buildings)} structures, "
         f"{tot_solid / 1e6:.2f} M solid voxels, {len(pak.index)} regions, {total_bytes / (1024*1024):.2f} MB")
     return total_bytes
+
+
+# --- ArchGame Production Stair, Door & Industrial Helpers ---
+# Verified against real Player capsule: kRadius=0.30m (0.60m wide = 4.8 vox), kHeight=1.80m (14.4 vox).
+MIN_DOOR_W = 10      # 1.25 m (>2x player width)
+MIN_DOOR_H = 18      # 2.25 m (+0.45 m headroom)
+MIN_STAIR_W = 10     # 1.25 m comfortable climbing width
+MIN_HEADROOM = 18    # 2.25 m clear above EVERY step
+
+def add_breakable_voxel_door(bb, x, y, z, axis="x", wall_t=2, width=10, height=18,
+                             frame_pal=None, leaf_pal=None, glass_pal=None, metal_pal=None, brass_pal=None):
+    """Carves a clear doorway and inserts a detailed breakable voxel door (frame, recessed panels, glass+mullions, kickplate, handle)."""
+    frame_pal = frame_pal if frame_pal is not None else P.get("steel_dark_0", 1)
+    leaf_pal = leaf_pal if leaf_pal is not None else P.get("wood_dark_0", 2)
+    glass_pal = glass_pal if glass_pal is not None else P.get("glass_blue", 3)
+    metal_pal = metal_pal if metal_pal is not None else P.get("steel_grey_0", 4)
+    brass_pal = brass_pal if brass_pal is not None else P.get("fuel_amber", 5)
+
+    w = max(MIN_DOOR_W, int(width))
+    h = max(MIN_DOOR_H, int(height))
+    if axis == "x":
+        # Opening along Z in a wall spanning [x, x+wall_t)
+        bb.box(x, y, z, x + wall_t, y + h, z + w, 0)
+        # Wrap-around dark steel frame
+        bb.box(x, y, z - 1, x + wall_t, y + h + 1, z, frame_pal)
+        bb.box(x, y, z + w, x + wall_t, y + h + 1, z + w + 1, frame_pal)
+        bb.box(x, y + h, z - 1, x + wall_t, y + h + 1, z + w + 1, frame_pal)
+        # Open walkable doorway: crisp steel sill strip only (never seal the doorway with solid brown voxels!)
+        bb.box(x, y - 1, z, x + wall_t, y, z + w, metal_pal)
+    else:
+        # Opening along X in a wall spanning [z, z+wall_t)
+        bb.box(x, y, z, x + w, y + h, z + wall_t, 0)
+        bb.box(x - 1, y, z, x, y + h + 1, z + wall_t, frame_pal)
+        bb.box(x + w, y, z, x + w + 1, y + h + 1, z + wall_t, frame_pal)
+        bb.box(x - 1, y + h, z, x + w + 1, y + h + 1, z + wall_t, frame_pal)
+        bb.box(x, y - 1, z, x + w, y, z + wall_t, metal_pal)
+
+
+def add_walkable_stair_flight(bb, x0, y0, z0, steps, width=10, dir_axis="+x",
+                              step_pal=None, rail_pal=None, post_pal=None, min_w=MIN_STAIR_W):
+    """Builds a guaranteed-walkable 1-voxel rise stair flight with carved headroom (>= 18 vox) and safety rail."""
+    step_pal = step_pal if step_pal is not None else P.get("concrete_mid_0", 1)
+    rail_pal = rail_pal if rail_pal is not None else P.get("fuel_amber", 2)
+    post_pal = post_pal if post_pal is not None else P.get("steel_dark_0", 3)
+
+    w = max(int(min_w), int(width))
+    for s in range(int(steps)):
+        sy = y0 + s
+        if dir_axis == "+x":
+            sx = x0 + s
+            # Clear guaranteed headroom above step
+            bb.box(sx, sy + 1, z0, sx + 1, sy + 1 + MIN_HEADROOM, z0 + w, 0)
+            bb.box(sx, sy, z0, sx + 1, sy + 1, z0 + w, step_pal)
+            if s % 3 == 0:
+                bb.box(sx, sy + 1, z0 + w - 1, sx + 1, sy + 7, z0 + w, post_pal)
+            bb.box(sx, sy + 6, z0 + w - 1, sx + 1, sy + 7, z0 + w, rail_pal)
+        elif dir_axis == "-x":
+            sx = x0 - s
+            bb.box(sx, sy + 1, z0, sx + 1, sy + 1 + MIN_HEADROOM, z0 + w, 0)
+            bb.box(sx, sy, z0, sx + 1, sy + 1, z0 + w, step_pal)
+            if s % 3 == 0:
+                bb.box(sx, sy + 1, z0 + w - 1, sx + 1, sy + 7, z0 + w, post_pal)
+            bb.box(sx, sy + 6, z0 + w - 1, sx + 1, sy + 7, z0 + w, rail_pal)
+        elif dir_axis == "+z":
+            sz = z0 + s
+            bb.box(x0, sy + 1, sz, x0 + w, sy + 1 + MIN_HEADROOM, sz + 1, 0)
+            bb.box(x0, sy, sz, x0 + w, sy + 1, sz + 1, step_pal)
+            if s % 3 == 0:
+                bb.box(x0 + w - 1, sy + 1, sz, x0 + w, sy + 7, sz + 1, post_pal)
+            bb.box(x0 + w - 1, sy + 6, sz, x0 + w, sy + 7, sz + 1, rail_pal)
+        else:  # "-z"
+            sz = z0 - s
+            bb.box(x0, sy + 1, sz, x0 + w, sy + 1 + MIN_HEADROOM, sz + 1, 0)
+            bb.box(x0, sy, sz, x0 + w, sy + 1, sz + 1, step_pal)
+            if s % 3 == 0:
+                bb.box(x0 + w - 1, sy + 1, sz, x0 + w, sy + 7, sz + 1, post_pal)
+            bb.box(x0 + w - 1, sy + 6, sz, x0 + w, sy + 7, sz + 1, rail_pal)
+
+
+def add_industrial_catwalk_ladder(bb, sx, sz, by, h, steel_pal=None, rail_pal=None, ladder_pal=None):
+    """Adds maintenance catwalks + safety guardrails + exterior ladder to industrial towers."""
+    steel_pal = steel_pal if steel_pal is not None else P.get("steel_dark_0", 1)
+    rail_pal = rail_pal if rail_pal is not None else P.get("fuel_amber", 2)
+    ladder_pal = ladder_pal if ladder_pal is not None else P.get("steel_white", 3)
+
+    # 3 maintenance catwalk levels with yellow perimeter safety guardrails
+    for frac in (0.30, 0.60, 0.88):
+        cy = by + int(h * frac)
+        bb.box(0, cy, 0, sx, cy + 1, sz, steel_pal)
+        # Clear interior around pipe slightly & add perimeter rails
+        bb.box(0, cy + 1, 0, sx, cy + 5, 1, rail_pal)
+        bb.box(0, cy + 1, sz - 1, sx, cy + 5, sz, rail_pal)
+        bb.box(0, cy + 1, 0, 1, cy + 5, sz, rail_pal)
+        bb.box(sx - 1, cy + 1, 0, sx, cy + 5, sz, rail_pal)
+    # Exterior vertical maintenance ladder on +X face
+    lz0 = sz // 2 - 2
+    bb.box(sx, by + 2, lz0, sx + 1, by + h - 4, lz0 + 1, rail_pal)
+    bb.box(sx, by + 2, lz0 + 3, sx + 1, by + h - 4, lz0 + 4, rail_pal)
+    for y in range(by + 3, by + h - 4, 3):
+        bb.box(sx, y, lz0, sx + 1, y + 1, lz0 + 4, ladder_pal)

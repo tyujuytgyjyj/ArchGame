@@ -1,0 +1,96 @@
+{
+  "id": "rtg_crane",
+  "category": "cranes",
+  "voxel_size": 0.0625,
+  "agvox_file": "rtg_crane.agvox",
+  "agvox_bytes": 240797,
+  "dimensions_vox": [
+    384,
+    318,
+    156
+  ],
+  "dimensions_m": [
+    24.0,
+    19.875,
+    9.75
+  ],
+  "local_bounds_vox": [
+    -192,
+    0,
+    -80,
+    192,
+    318,
+    76
+  ],
+  "pivot_vox": [
+    192.0,
+    0.0,
+    78.0
+  ],
+  "pivot_offset_m": [
+    0.0,
+    0.0,
+    -0.125
+  ],
+  "solid_voxels": 1126440,
+  "rle_bytes": 240759,
+  "palette_indices": [
+    93,
+    96,
+    97,
+    102,
+    103,
+    173,
+    184,
+    185,
+    191,
+    196,
+    207,
+    228
+  ],
+  "palette_names": [
+    "steel_dark_0",
+    "steel_grey_0",
+    "steel_grey_1",
+    "steel_yellow",
+    "steel_white",
+    "rubber_black",
+    "paint_black",
+    "paint_silver",
+    "paint_orange",
+    "light_red_beacon",
+    "marking_yellow",
+    "lam_black"
+  ],
+  "movable_parts": [
+    {
+      "name": "trolley",
+      "agvox": "rtg_crane_trolley.agvox",
+      "pivot_m": [
+        0.0,
+        19.5,
+        0.0
+      ],
+      "travel_axis": "x",
+      "travel_range_m": [
+        -8.0,
+        8.0
+      ]
+    },
+    {
+      "name": "spreader",
+      "agvox": "rtg_crane_spreader.agvox",
+      "pivot_m": [
+        0.0,
+        8.5,
+        0.0
+      ],
+      "travel_axis": "y",
+      "travel_range_m": [
+        3.0,
+        16.0
+      ]
+    }
+  ],
+  "notes": "Frame + trolley + spreader sub-parts"
+}

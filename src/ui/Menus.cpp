@@ -54,8 +54,9 @@ void Game::drawHud() {
     const float W = (float)u.width(), H = (float)u.height();
     const int sm = std::max(1, (int)s - 1);
     const float hair = std::max(1.0f, std::floor(s * 0.5f));
+    const bool drivingVehicle = portEntities_.isOccupied() || vehicles_.occupiedIndex() >= 0;
     // crosshair: four short ticks around a gap
-    if (settings_.gameplay.crosshair && state_ == GameState::Playing) {
+    if (!drivingVehicle && settings_.gameplay.crosshair && state_ == GameState::Playing) {
         float cx = std::floor(W * 0.5f), cy = std::floor(H * 0.5f), g = 3 * s, l = 4 * s;
         uint32_t c = col::alpha(ident::Text, 0.85f);
         u.rect(cx - g - l, cy - hair * 0.5f, l, hair, c);
@@ -69,6 +70,7 @@ void Game::drawHud() {
     const int n = (int)Tool::Count;
     float slot = 20 * s, gap = 2 * s, bw = slot * n + gap * (n - 1);
     float bx = std::floor((W - bw) * 0.5f), by = std::floor(H - slot - 8 * s);
+    if (!drivingVehicle) {
     for (int i = 0; i < n; ++i) {
         float x = bx + i * (slot + gap);
         bool sel = (int)tool_ == i;
@@ -112,6 +114,7 @@ void Game::drawHud() {
         u.textCentered(W * 0.5f, by - 22 * s, toolName(tool_), col::alpha(ident::Text, a), (int)s);
         if (settings_.gameplay.hints) u.textCentered(W * 0.5f, by - 12 * s, help[std::clamp((int)tool_, 0, (int)Tool::Count - 1)],
                                                      col::alpha(ident::TextDim, a), sm);
+    }
     }
     // ---- vitals (bottom left): a thin health line and state tags
     {

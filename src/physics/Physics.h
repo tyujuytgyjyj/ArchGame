@@ -135,6 +135,7 @@ public:
     // ---- queries
     struct RayHit { bool hit = false; JPH::BodyID body; uint64_t userData = 0; Vec3 point, normal; float t = 0; };
     RayHit castRay(const Vec3& origin, const Vec3& dir, float maxDist, bool movingOnly = false);
+    RayHit castRayIgnore(const Vec3& origin, const Vec3& dir, float maxDist, const std::vector<JPH::BodyID>& ignoreBodies);
     // Everything except static voxel chunks (those are ray-cast exactly on the voxel grid).
     RayHit castRayNoChunks(const Vec3& origin, const Vec3& dir, float maxDist, JPH::BodyID ignore = JPH::BodyID());
     void wakeInBox(const Vec3& mn, const Vec3& mx);

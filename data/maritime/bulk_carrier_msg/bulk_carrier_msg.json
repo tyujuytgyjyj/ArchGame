@@ -1,0 +1,87 @@
+{
+  "id": "bulk_carrier_msg",
+  "category": "maritime",
+  "voxel_size": 0.125,
+  "agvox_file": "bulk_carrier_msg.agvox",
+  "agvox_bytes": 838799,
+  "dimensions_vox": [
+    156,
+    199,
+    776
+  ],
+  "dimensions_m": [
+    19.5,
+    24.875,
+    97.0
+  ],
+  "local_bounds_vox": [
+    -69,
+    -20,
+    -384,
+    87,
+    179,
+    392
+  ],
+  "pivot_vox": [
+    78.0,
+    20.0,
+    388.0
+  ],
+  "pivot_offset_m": [
+    1.125,
+    0.0,
+    0.5
+  ],
+  "solid_voxels": 1782768,
+  "rle_bytes": 838761,
+  "palette_indices": [
+    17,
+    18,
+    27,
+    60,
+    81,
+    85,
+    86,
+    93,
+    94,
+    95,
+    96,
+    98,
+    102,
+    103,
+    105,
+    183,
+    184,
+    191,
+    196,
+    197,
+    201,
+    207
+  ],
+  "palette_names": [
+    "brick_red_0",
+    "brick_red_1",
+    "brick_yellow_2",
+    "stucco_ext_white_3",
+    "granite_dark_0",
+    "glass_clear",
+    "glass_blue",
+    "steel_dark_0",
+    "steel_dark_1",
+    "steel_dark_2",
+    "steel_grey_0",
+    "steel_grey_2",
+    "steel_yellow",
+    "steel_white",
+    "sheet_grey_0",
+    "paint_white",
+    "paint_black",
+    "paint_orange",
+    "light_red_beacon",
+    "light_green",
+    "light_headlight",
+    "marking_yellow"
+  ],
+  "movable_parts": [],
+  "notes": "MSG Maybe Safe Cargo bulk ship (Y=0 waterline)"
+}

@@ -550,16 +550,60 @@ void DoorSystem::draw(FrameData& f, const Vec3& cam) const {
         Vec3 c; Quat q;
         d.pose(c, q);
         const Vec3 half(0.5f * d.width, 0.5f * d.height, 0.5f * d.thick);
-        f.cubes.push_back({c, q, half, d.color, 0});
-        const uint32_t dark = 0xFF2A2A2Eu, mid = 0xFF5E5E62u;
+        const uint32_t dark = 0xFF282A2Fu, mid = 0xFF666A70u, steel = 0xFF9AA2ACu;
+        const uint32_t brass = 0xFFD9A640u, glass = 0xCC7FB8D8u;
+        const uint32_t woodDark = 0xFF473120u, woodMid = 0xFF6E4B2Fu;
+        // Core door leaf
+        const uint32_t baseCol = (d.kind == Door::Hinged) ? woodMid : d.color;
+        f.cubes.push_back({c, q, half, baseCol, 0});
         if (d.kind == Door::Hinged) {
-            for (float s : {1.0f, -1.0f}) {   // a lever handle on each face, at the free edge
-                const Vec3 lp(half.x - 0.11f, 1.0f - half.y, s * (half.z + 0.035f));
-                f.cubes.push_back({c + q.rotate(lp), q, Vec3(0.07f, 0.018f, 0.02f), dark, 0});
-                f.cubes.push_back({c + q.rotate(Vec3(half.x - 0.05f, 1.0f - half.y, s * (half.z + 0.015f))), q, Vec3(0.02f, 0.03f, 0.02f), dark, 0});
+            const float ft = 0.055f;  // outer stile/rail border width
+            const float zOff = half.z + 0.008f;
+            // Perimeter dark steel edge frame around the leaf (left, right, top, bottom)
+            f.cubes.push_back({c + q.rotate(Vec3(-half.x + 0.5f * ft, 0, 0)), q, Vec3(0.5f * ft, half.y, half.z + 0.006f), dark, 0});
+            f.cubes.push_back({c + q.rotate(Vec3(half.x - 0.5f * ft, 0, 0)), q, Vec3(0.5f * ft, half.y, half.z + 0.006f), dark, 0});
+            f.cubes.push_back({c + q.rotate(Vec3(0, half.y - 0.5f * ft, 0)), q, Vec3(half.x, 0.5f * ft, half.z + 0.006f), dark, 0});
+            f.cubes.push_back({c + q.rotate(Vec3(0, -half.y + 0.5f * ft, 0)), q, Vec3(half.x, 0.5f * ft, half.z + 0.006f), dark, 0});
+
+            // Both faces: kickplate, recessed lower panels, upper vision glass + mullions, brass lever handle + lock plate
+            const float kickH = std::min(0.24f, d.height * 0.13f);
+            const float winY0 = d.height * 0.56f, winY1 = d.height * 0.88f;
+            const float winHW = std::max(0.08f, half.x - 0.14f);
+            const float winHH = 0.5f * (winY1 - winY0);
+            const float winCY = 0.5f * (winY0 + winY1) - half.y;
+            const float panY0 = kickH + 0.08f, panY1 = d.height * 0.46f;
+            const float panHH = 0.5f * (panY1 - panY0);
+            const float panCY = 0.5f * (panY0 + panY1) - half.y;
+            const float panHW = std::max(0.06f, 0.5f * (half.x - 0.16f));
+
+            for (float s : {1.0f, -1.0f}) {
+                // Brushed steel kickplate
+                f.cubes.push_back({c + q.rotate(Vec3(0, -half.y + 0.5f * kickH, s * zOff)), q, Vec3(half.x - 0.01f, 0.5f * kickH, 0.009f), steel, 0});
+                // Lower recessed wood molding panels (left & right)
+                if (panHH > 0.08f && panHW > 0.06f) {
+                    for (float side : {-1.0f, 1.0f}) {
+                        const float px = side * (panHW + 0.03f);
+                        f.cubes.push_back({c + q.rotate(Vec3(px, panCY, s * (half.z + 0.006f))), q, Vec3(panHW, panHH, 0.007f), woodDark, 0});
+                    }
+                }
+                // Upper glass vision window + steel mullion cross
+                if (winHH > 0.08f && winHW > 0.08f) {
+                    f.cubes.push_back({c + q.rotate(Vec3(0, winCY, s * (half.z + 0.005f))), q, Vec3(winHW + 0.025f, winHH + 0.025f, 0.007f), dark, 0});
+                    f.cubes.push_back({c + q.rotate(Vec3(0, winCY, s * (half.z + 0.011f))), q, Vec3(winHW, winHH, 0.005f), glass, 0});
+                    // Mullions (vertical + horizontal cross)
+                    f.cubes.push_back({c + q.rotate(Vec3(0, winCY, s * (half.z + 0.015f))), q, Vec3(0.015f, winHH, 0.006f), dark, 0});
+                    f.cubes.push_back({c + q.rotate(Vec3(0, winCY, s * (half.z + 0.015f))), q, Vec3(winHW, 0.015f, 0.006f), dark, 0});
+                }
+                // Escutcheon backplate + keyhole + brass lever handle
+                const float hy = std::min(1.02f, d.height * 0.48f) - half.y;
+                f.cubes.push_back({c + q.rotate(Vec3(half.x - 0.11f, hy - 0.02f, s * (half.z + 0.014f))), q, Vec3(0.035f, 0.09f, 0.012f), steel, 0});
+                f.cubes.push_back({c + q.rotate(Vec3(half.x - 0.15f, hy, s * (half.z + 0.038f))), q, Vec3(0.075f, 0.017f, 0.018f), brass, 0});
+                f.cubes.push_back({c + q.rotate(Vec3(half.x - 0.09f, hy, s * (half.z + 0.024f))), q, Vec3(0.022f, 0.024f, 0.020f), brass, 0});
             }
-            for (float yy : {0.25f, d.height - 0.25f})   // the hinges
-                f.cubes.push_back({c + q.rotate(Vec3(-half.x + 0.01f, yy - half.y, 0.0f)), q, Vec3(0.02f, 0.06f, half.z + 0.01f), mid, 0});
+            // Triple steel barrel hinges along hinge edge
+            for (float frac : {0.14f, 0.50f, 0.86f}) {
+                f.cubes.push_back({c + q.rotate(Vec3(-half.x + 0.01f, d.height * frac - half.y, 0.0f)), q, Vec3(0.022f, 0.065f, half.z + 0.014f), mid, 0});
+            }
         } else if (d.kind == Door::RollUp) {
             for (int i = 1; i < 6; ++i)   // the slats
                 f.cubes.push_back({c + q.rotate(Vec3(0, -half.y + d.height * (float)i / 6.0f, 0)), q, Vec3(half.x, 0.015f, half.z + 0.01f), mid, 0});

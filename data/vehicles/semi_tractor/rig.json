@@ -1,0 +1,92 @@
+{
+  "chassis": {
+    "file": "chassis.agvox"
+  },
+  "hitch": {
+    "fifth_wheel_pos": [
+      0.0,
+      1.25,
+      -1.85
+    ]
+  },
+  "driver_exit": [
+    -2.6,
+    0.25,
+    1.6
+  ],
+  "wheels": [
+    {
+      "name": "wheel_fl",
+      "file": "wheel_fl.agvox",
+      "pos": [
+        -1.15,
+        0.5,
+        1.85
+      ],
+      "radius": 0.5,
+      "steerable": true,
+      "driven": false
+    },
+    {
+      "name": "wheel_fr",
+      "file": "wheel_fr.agvox",
+      "pos": [
+        1.15,
+        0.5,
+        1.85
+      ],
+      "radius": 0.5,
+      "steerable": true,
+      "driven": false
+    },
+    {
+      "name": "wheel_ml",
+      "file": "wheel_ml.agvox",
+      "pos": [
+        -1.05,
+        0.5,
+        -1.4
+      ],
+      "radius": 0.5,
+      "steerable": false,
+      "driven": true
+    },
+    {
+      "name": "wheel_mr",
+      "file": "wheel_mr.agvox",
+      "pos": [
+        1.05,
+        0.5,
+        -1.4
+      ],
+      "radius": 0.5,
+      "steerable": false,
+      "driven": true
+    },
+    {
+      "name": "wheel_bl",
+      "file": "wheel_bl.agvox",
+      "pos": [
+        -1.05,
+        0.5,
+        -2.75
+      ],
+      "radius": 0.5,
+      "steerable": false,
+      "driven": true
+    },
+    {
+      "name": "wheel_br",
+      "file": "wheel_br.agvox",
+      "pos": [
+        1.05,
+        0.5,
+        -2.75
+      ],
+      "radius": 0.5,
+      "steerable": false,
+      "driven": true
+    }
+  ],
+  "joints": []
+}

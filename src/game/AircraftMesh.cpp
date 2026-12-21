@@ -700,6 +700,34 @@ void buildAircraftMeshes(const AircraftDef& d, MeshBank& bank, AircraftParts& P,
         P.aim9 = bank.add(std::move(m));
     }
 
+    // ---- Load approved v2 ultra-detail SMESH001 overrides for gear, wheels, GBU-12 & AIM-9M (airframes untouched!)
+    {
+        auto loadAcSmesh = [&](const char* path, const char* nm, int& outId) {
+            std::ifstream sf(path, std::ios::binary);
+            if (!sf) return;
+            char magic[8] = {};
+            uint32_t partCount = 0;
+            sf.read(magic, 8);
+            sf.read(reinterpret_cast<char*>(&partCount), 4);
+            if (!sf || std::memcmp(magic, "SMESH001", 8) != 0 || partCount == 0 || partCount > 4) return;
+            uint32_t nv = 0, ni = 0;
+            sf.read(reinterpret_cast<char*>(&nv), 4);
+            sf.read(reinterpret_cast<char*>(&ni), 4);
+            if (!sf || nv == 0 || ni == 0 || nv > 2000000 || ni > 6000000) return;
+            SmoothMesh sm;
+            sm.name = pre + nm;
+            sm.v.resize(nv);
+            sm.idx.resize(ni);
+            sf.read(reinterpret_cast<char*>(sm.v.data()), (std::streamsize)(nv * sizeof(SmoothVertex)));
+            sf.read(reinterpret_cast<char*>(sm.idx.data()), (std::streamsize)(ni * sizeof(uint32_t)));
+            if (sf) outId = bank.add(std::move(sm));
+        };
+        loadAcSmesh("data/aircraft/gear_strut.smesh", "gear_strut_v2", P.strut);
+        loadAcSmesh("data/aircraft/gear_wheel.smesh", "gear_wheel_v2", P.wheel);
+        if (!d.bombs.empty()) loadAcSmesh("data/aircraft/gbu12.smesh", "gbu12_v2", P.bomb);
+        loadAcSmesh("data/aircraft/aim9m.smesh", "aim9m_v2", P.aim9);
+    }
+
     // ---- 3D Translucent Prandtl-Glauert Transonic Mach Vapor Cone (War Thunder iconic shock cone!)
     {
         SmoothMesh m;

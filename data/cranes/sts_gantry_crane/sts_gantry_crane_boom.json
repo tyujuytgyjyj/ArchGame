@@ -1,0 +1,57 @@
+{
+  "id": "sts_gantry_crane_boom",
+  "category": "cranes_subpart",
+  "voxel_size": 0.0625,
+  "agvox_file": "sts_gantry_crane_boom.agvox",
+  "agvox_bytes": 96389,
+  "dimensions_vox": [
+    646,
+    259,
+    136
+  ],
+  "dimensions_m": [
+    40.375,
+    16.1875,
+    8.5
+  ],
+  "local_bounds_vox": [
+    -178,
+    0,
+    -60,
+    468,
+    259,
+    76
+  ],
+  "pivot_vox": [
+    323.0,
+    0.0,
+    68.0
+  ],
+  "pivot_offset_m": [
+    9.0625,
+    0.0,
+    0.5
+  ],
+  "solid_voxels": 1063376,
+  "rle_bytes": 96351,
+  "palette_indices": [
+    93,
+    96,
+    97,
+    102,
+    103,
+    104,
+    186
+  ],
+  "palette_names": [
+    "steel_dark_0",
+    "steel_grey_0",
+    "steel_grey_1",
+    "steel_yellow",
+    "steel_white",
+    "steel_red",
+    "paint_blue"
+  ],
+  "movable_parts": [],
+  "notes": ""
+}

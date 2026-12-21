@@ -323,6 +323,38 @@ Physics::RayHit Physics::castRay(const Vec3& origin, const Vec3& dir, float maxD
     return h;
 }
 
+Physics::RayHit Physics::castRayIgnore(const Vec3& origin, const Vec3& dir, float maxDist, const std::vector<JPH::BodyID>& ignoreBodies) {
+    RayHit h;
+    JPH::RRayCast ray(toJR(origin), toJ(normalize(dir) * maxDist));
+    JPH::RayCastResult res;
+    class IgnoreListFilter : public JPH::BodyFilter {
+    public:
+        const std::vector<JPH::BodyID>* list = nullptr;
+        bool ShouldCollide(const JPH::BodyID& id) const override {
+            if (!list) return true;
+            for (const auto& ig : *list) if (ig == id) return false;
+            return true;
+        }
+        bool ShouldCollideLocked(const JPH::Body& b) const override { return ShouldCollide(b.GetID()); }
+    } bf;
+    bf.list = &ignoreBodies;
+    JPH::DefaultObjectLayerFilter olf = system_->GetDefaultLayerFilter(Layers::MOVING);
+    if (system_->GetNarrowPhaseQuery().CastRay(ray, res, system_->GetDefaultBroadPhaseLayerFilter(Layers::MOVING), olf, bf)) {
+        h.hit = true;
+        h.body = res.mBodyID;
+        h.t = res.mFraction * maxDist;
+        JPH::RVec3 p = ray.GetPointOnRay(res.mFraction);
+        h.point = Vec3((float)p.GetX(), (float)p.GetY(), (float)p.GetZ());
+        JPH::BodyLockRead lock(system_->GetBodyLockInterface(), res.mBodyID);
+        if (lock.Succeeded()) {
+            const JPH::Body& b = lock.GetBody();
+            h.userData = b.GetUserData();
+            h.normal = fromJ(b.GetWorldSpaceSurfaceNormal(res.mSubShapeID2, p));
+        }
+    }
+    return h;
+}
+
 Physics::RayHit Physics::castRayNoChunks(const Vec3& origin, const Vec3& dir, float maxDist, JPH::BodyID ignore) {
     RayHit h;
     class NoChunks : public JPH::BodyFilter {

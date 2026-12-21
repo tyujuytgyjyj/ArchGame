@@ -1,0 +1,61 @@
+{
+  "id": "container_40ft_open_top",
+  "category": "containers",
+  "voxel_size": 0.0625,
+  "agvox_file": "container_40ft_open_top.agvox",
+  "agvox_bytes": 113000,
+  "dimensions_vox": [
+    39,
+    41,
+    196
+  ],
+  "dimensions_m": [
+    2.4375,
+    2.5625,
+    12.25
+  ],
+  "local_bounds_vox": [
+    -19,
+    0,
+    -98,
+    20,
+    41,
+    98
+  ],
+  "pivot_vox": [
+    19.5,
+    0.0,
+    98.0
+  ],
+  "pivot_offset_m": [
+    0.0312,
+    0.0,
+    0.0
+  ],
+  "solid_voxels": 86451,
+  "rle_bytes": 112962,
+  "palette_indices": [
+    93,
+    96,
+    100,
+    119,
+    123,
+    126,
+    185,
+    228,
+    249
+  ],
+  "palette_names": [
+    "steel_dark_0",
+    "steel_grey_0",
+    "steel_rust_1",
+    "container_orange",
+    "wood_light_1",
+    "wood_dark_1",
+    "paint_silver",
+    "lam_black",
+    "cb_brown"
+  ],
+  "movable_parts": [],
+  "notes": ""
+}

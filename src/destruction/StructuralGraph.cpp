@@ -101,6 +101,15 @@ static const StructMatSpec* materialTable() {
             {world::MAT_PIPE_STEEL,         95.0e6f, 200.0e9f, 70.0e6f},
         };
         for (const X& x : extra) { table[x.id].shearPa = x.shear; table[x.id].youngsPa = x.E; table[x.id].connectionPa = x.joint; }
+        constexpr float kStrengthScale = 0.5f;
+        for (int i = 0; i < world::MAT_COUNT; ++i) {
+            table[i].compressivePa *= kStrengthScale;
+            table[i].tensilePa *= kStrengthScale;
+            table[i].punchingPa *= kStrengthScale;
+            table[i].crushEnergyPerM3 *= kStrengthScale;
+            table[i].shearPa *= kStrengthScale;
+            table[i].connectionPa *= kStrengthScale;
+        }
         built = true;
     }
     return table;

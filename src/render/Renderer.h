@@ -100,6 +100,8 @@ private:
     };
     struct MeshGpu {
         uint32_t vOff = 0, vCount = 0, iOff = 0, iCount = 0, opaque = 0;
+        Vec3 bmin{0, 0, 0}, bmax{0, 0, 0};
+        bool hasBounds = false;
     };
     struct BodyGpu {
         Com<ID3D11Buffer> vb, ib;

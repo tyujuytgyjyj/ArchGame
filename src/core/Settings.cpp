@@ -74,7 +74,7 @@ static const ActionDef kActions[ACT_COUNT] = {
     {"slow_mo", "Slow Motion", CAT_UI, CTX_ALL, 118},
     {"hide_hud", "Hide HUD", CAT_UI, CTX_ALL, 120},
     {"rain", "Rain: Off / Light / Heavy", CAT_WORLD, CTX_ALL, 121},
-    {"tsunami", "Tsunami Wave", CAT_WORLD, CTX_ALL, 'N'},
+    {"tsunami", "Tsunami Wave (Disabled)", CAT_WORLD, CTX_ALL, 0},
     {"veh_fire_mode", "Vehicle: Fire Mode", CAT_VEHICLES, CTX_VEHICLE, 'V'},
     {"aim_left", "Vehicle: Aim Left", CAT_VEHICLES, CTX_VEHICLE, 37},
     {"aim_right", "Vehicle: Aim Right", CAT_VEHICLES, CTX_VEHICLE, 39},

@@ -3,6 +3,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <filesystem>
 #include <fstream>
 #include <sstream>
 
@@ -193,16 +194,34 @@ bool ScriptHost::init(const std::string& dir) {
     lua_setglobal(L_, "print");
     armBudget();
 
+    // Recursively find <name>.lua inside dir (supports organized AAA subfolders like core/, doors/, vehicles/, cranes/)
+    auto findScriptPath = [&](const std::string& name) -> std::string {
+        if (dir.empty()) return {};
+        const std::string target = name + ".lua";
+        std::error_code ec;
+        std::filesystem::path root(dir);
+        if (!std::filesystem::exists(root, ec)) return {};
+        std::filesystem::path flat = root / target;
+        if (std::filesystem::is_regular_file(flat, ec)) return flat.string();
+        for (const auto& entry : std::filesystem::recursive_directory_iterator(root, std::filesystem::directory_options::skip_permission_denied, ec)) {
+            if (entry.is_regular_file(ec) && entry.path().filename().string() == target) {
+                return entry.path().string();
+            }
+        }
+        return {};
+    };
+
     for (const BuiltinScript* b = kBuiltinScripts; b->name; ++b) {
         std::string src = b->src;
         std::string from = "built-in";
-        if (!dir.empty()) {
-            std::ifstream f(dir + "/" + b->name + ".lua", std::ios::binary);
+        std::string path = findScriptPath(b->name);
+        if (!path.empty()) {
+            std::ifstream f(path, std::ios::binary);
             if (f) {
                 std::stringstream ss;
                 ss << f.rdbuf();
                 src = ss.str();
-                from = dir + "/" + b->name + ".lua";
+                from = path;
             }
         }
         bool ok = loadChunk(std::string("@") + b->name + ".lua", src);
@@ -213,14 +232,18 @@ bool ScriptHost::init(const std::string& dir) {
         }
         if (ok) { ++loaded_; logf("script: %s loaded (%s)", b->name, from.c_str()); }
     }
-    // scripts that are never built in: loaded only when their file is there (the Development package ships them)
-    for (const char* name : {"mechanism_controller"}) {
-        if (dir.empty()) break;
-        std::ifstream f(dir + "/" + name + ".lua", std::ios::binary);
+    // external modular gameplay scripts loaded recursively from scripts/ subfolders
+    for (const char* name : {"mechanism_controller", "port_truck_controller", "port_crane_controller"}) {
+        std::string path = findScriptPath(name);
+        if (path.empty()) continue;
+        std::ifstream f(path, std::ios::binary);
         if (!f) continue;
         std::stringstream ss;
         ss << f.rdbuf();
-        if (loadChunk(std::string("@") + name + ".lua", ss.str())) { ++loaded_; logf("script: %s loaded (%s/%s.lua)", name, dir.c_str(), name); }
+        if (loadChunk(std::string("@") + name + ".lua", ss.str())) {
+            ++loaded_;
+            logf("script: %s loaded (%s)", name, path.c_str());
+        }
     }
     stats_.scripts = loaded_;
     return loaded_ > 0;

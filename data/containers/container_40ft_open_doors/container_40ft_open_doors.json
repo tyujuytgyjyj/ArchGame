@@ -1,0 +1,57 @@
+{
+  "id": "container_40ft_open_doors",
+  "category": "containers",
+  "voxel_size": 0.0625,
+  "agvox_file": "container_40ft_open_doors.agvox",
+  "agvox_bytes": 143987,
+  "dimensions_vox": [
+    49,
+    46,
+    210
+  ],
+  "dimensions_m": [
+    3.0625,
+    2.875,
+    13.125
+  ],
+  "local_bounds_vox": [
+    -24,
+    0,
+    -112,
+    25,
+    46,
+    98
+  ],
+  "pivot_vox": [
+    24.5,
+    0.0,
+    105.0
+  ],
+  "pivot_offset_m": [
+    0.0312,
+    0.0,
+    -0.4375
+  ],
+  "solid_voxels": 91750,
+  "rle_bytes": 143949,
+  "palette_indices": [
+    93,
+    120,
+    123,
+    126,
+    163,
+    185,
+    249
+  ],
+  "palette_names": [
+    "steel_dark_0",
+    "container_green",
+    "wood_light_1",
+    "wood_dark_1",
+    "foliage_pine_0",
+    "paint_silver",
+    "cb_brown"
+  ],
+  "movable_parts": [],
+  "notes": ""
+}

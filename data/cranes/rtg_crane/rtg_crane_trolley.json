@@ -1,0 +1,51 @@
+{
+  "id": "rtg_crane_trolley",
+  "category": "cranes_subpart",
+  "voxel_size": 0.0625,
+  "agvox_file": "rtg_crane_trolley.agvox",
+  "agvox_bytes": 24137,
+  "dimensions_vox": [
+    80,
+    88,
+    84
+  ],
+  "dimensions_m": [
+    5.0,
+    5.5,
+    5.25
+  ],
+  "local_bounds_vox": [
+    -36,
+    -68,
+    -32,
+    44,
+    20,
+    52
+  ],
+  "pivot_vox": [
+    40.0,
+    68.0,
+    42.0
+  ],
+  "pivot_offset_m": [
+    0.25,
+    0.0,
+    0.625
+  ],
+  "solid_voxels": 103808,
+  "rle_bytes": 24099,
+  "palette_indices": [
+    85,
+    93,
+    96,
+    103
+  ],
+  "palette_names": [
+    "glass_clear",
+    "steel_dark_0",
+    "steel_grey_0",
+    "steel_white"
+  ],
+  "movable_parts": [],
+  "notes": ""
+}

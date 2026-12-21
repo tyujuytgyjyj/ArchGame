@@ -238,6 +238,10 @@ public:
     void explode(const Vec3& center, float radius, float power = 1.0f);
     // Bullet / fragment hit at a world point; energy in joules.
     void bulletHit(const Vec3& point, const Vec3& dir, float energy);
+    // Teardown-style vehicle bumper ram: carves a truck-shaped voxel hole (ZERO explosion/fire)
+    // and returns fraction of momentum retained [0 = stopped by steel/rock, 0..1 = plowed through].
+    float vehicleRam(const Vec3& center, const Vec3& fwd, const Vec3& right,
+                     float halfWidth, float height, float momentum, int& outRemoved);
     // Generic damage sphere (hammer, impacts); returns voxels removed.
     int carve(const Vec3& center, float radius, float power, bool spawnDebris = true);
     void ignite(const Vec3& point, float radius);

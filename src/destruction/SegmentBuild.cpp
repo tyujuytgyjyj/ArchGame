@@ -15,7 +15,7 @@ namespace ag {
 JointStrength jointStrength(const MaterialTables& mt, uint8_t pal) {
     const uint8_t m = mt.material[pal];
     const StructMatSpec& s = structuralMaterialSpec(m);
-    if (!s.loadBearing) return {0.05e6f, 2.0e6f, 0.10e6f};   // plaster, glass, fittings: they hang on, they do not carry
+    if (!s.loadBearing) return {0.025e6f, 1.0e6f, 0.05e6f};  // 50% adhesion scale (was 0.05/2.0/0.10 MPa)
     // tension / bending across a joint is what its ties, anchors, mortar or welds take (connectionPa); a
     // material without an explicit joint strength (sheet metal, stone) falls back to a quarter of its tensile strength
     const float t = s.connectionPa > 0.0f ? s.connectionPa : 0.25f * s.tensilePa;
@@ -39,9 +39,10 @@ JointStrength jointStrength(const MaterialTables& mt, uint8_t pal) {
         case 10: c = 30.0e6f; tt = 10.0e6f; ss = 5.0e6f; break;   // sheet metal
         case 14: c = 60.0e6f; tt = 3.0e6f; ss = 4.0e6f; break;    // foundation
         case 21: c = 160.0e6f; tt = 120.0e6f; ss = 80.0e6f; break; // pipe steel
-        default: c = std::min(c, 0.45f * s.compressivePa); tt = 0.25f * t; ss = 0.25f * sh; break;
+        default: c = std::min(c, 0.45f * s.compressivePa); tt = 0.25f * t; ss = 0.25f * sh; return {tt, c, ss}; // already scaled 0.5x in materialTable()
     }
-    return {tt, c, ss};
+    constexpr float kJointScale = 0.5f;
+    return {tt * kJointScale, c * kJointScale, ss * kJointScale};
 }
 
 namespace {

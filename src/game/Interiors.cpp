@@ -829,11 +829,11 @@ bool Interiors::init(const world::World& w, const MaterialTables& mt, const std:
 void Interiors::shutdown(Physics& phys) {
     auto& bi = phys.bi();
     for (auto& kv : items_) {
-        if (!kv.second.bodyId.IsInvalid()) {
+        if (!kv.second.bodyId.IsInvalid() && bi.IsAdded(kv.second.bodyId)) {
             bi.RemoveBody(kv.second.bodyId);
             bi.DestroyBody(kv.second.bodyId);
-            kv.second.bodyId = JPH::BodyID();
         }
+        kv.second.bodyId = JPH::BodyID();
     }
     items_.clear();
     itemKeyList_.clear();
@@ -845,6 +845,7 @@ void Interiors::shutdown(Physics& phys) {
     stats_.activeItems = 0;
     stats_.activeColliders = 0;
     stats_.burningItems = 0;
+    loaded_ = false;
 }
 
 float Interiors::effectiveMassKg(int tid) const {

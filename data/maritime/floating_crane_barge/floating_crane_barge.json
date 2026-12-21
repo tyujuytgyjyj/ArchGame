@@ -1,0 +1,63 @@
+{
+  "id": "floating_crane_barge",
+  "category": "maritime",
+  "voxel_size": 0.0625,
+  "agvox_file": "floating_crane_barge.agvox",
+  "agvox_bytes": 515303,
+  "dimensions_vox": [
+    392,
+    388,
+    512
+  ],
+  "dimensions_m": [
+    24.5,
+    24.25,
+    32.0
+  ],
+  "local_bounds_vox": [
+    -112,
+    -24,
+    -256,
+    280,
+    364,
+    256
+  ],
+  "pivot_vox": [
+    196.0,
+    24.0,
+    256.0
+  ],
+  "pivot_offset_m": [
+    5.25,
+    0.0,
+    0.0
+  ],
+  "solid_voxels": 2931764,
+  "rle_bytes": 515265,
+  "palette_indices": [
+    10,
+    17,
+    85,
+    93,
+    102,
+    121,
+    126,
+    184,
+    191,
+    207
+  ],
+  "palette_names": [
+    "concrete_dark_1",
+    "brick_red_0",
+    "glass_clear",
+    "steel_dark_0",
+    "steel_yellow",
+    "container_white",
+    "wood_dark_1",
+    "paint_black",
+    "paint_orange",
+    "marking_yellow"
+  ],
+  "movable_parts": [],
+  "notes": "Industrial floating crane barge (Y=0 waterline)"
+}

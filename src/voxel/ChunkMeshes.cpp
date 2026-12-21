@@ -130,7 +130,8 @@ void ChunkMeshes::schedule(uint64_t key) {
     std::array<uint8_t, 256> nmask = nightMask_;
     const float cM = (float)CH * VS;
     const float ccx = (cx + 0.5f) * cM, ccz = (cz + 0.5f) * cM;
-    const bool needCol = !hasFocus_ || ((ccx - lastFocus_.x) * (ccx - lastFocus_.x) + (ccz - lastFocus_.z) * (ccz - lastFocus_.z) <= physicsRadius_ * physicsRadius_);
+    (void)ccx; (void)ccz; (void)cM;
+    const bool needCol = true;  // keep Jolt collision active for all loaded solid chunks (prevents ghost walls beyond 112m)
     ColliderFn fn = needCol ? colliderFn_ : ColliderFn{};
     SafeQueue<std::unique_ptr<ChunkMeshResult>>* q = &done_;
     uint32_t version = c->version;

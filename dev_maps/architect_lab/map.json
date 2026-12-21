@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "architect_lab",
+  "display_name": "DEV Architect Lab \u2014 Oran Yugoslav R+9 (Interactive)",
+  "description": "DEV-ONLY Oran ZHUN Yugoslav-era R+9 tower with embedded voxel smart sliding entrance door, 41 hinged doors, openable windows, anchored ceiling lamps & wall switches driven by Lua scripts on a 120m x 120m 4-layer voxel ground.",
+  "dev_only": true,
+  "hidden": false,
+  "size_meters": 512,
+  "difficulty": "Laboratory",
+  "generator": "mapgen_architect_lab 4.0",
+  "seed": 8888,
+  "spawn_pos": [
+    -26.0,
+    1.5,
+    0.0
+  ],
+  "spawn_heading": 90.0,
+  "time_of_day": 14.0,
+  "weather": "clear",
+  "sea_level": -40.0,
+  "has_water": false,
+  "desert_sand": false,
+  "ambient_audio": "city",
+  "preview_image": "preview.ppm",
+  "lua_script": "scripts/architect_lab.lua",
+  "allowed_tools": [
+    "explosives",
+    "rocket",
+    "rifle",
+    "wrecking_ball",
+    "car_launcher",
+    "hammer",
+    "hose",
+    "extinguisher"
+  ],
+  "allowed_vehicles": [
+    "humvee",
+    "yukon",
+    "savana"
+  ]
+}

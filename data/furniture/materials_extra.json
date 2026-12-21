@@ -1,0 +1,722 @@
+{
+ "_comment": "Additions proposed by the furniture pack. The existing material table (20 entries, ids 0..19) and palette entries 0..207 are NOT changed. Merge these into materials.py/materials.bin to enable the 'ext' output; the 'base' output needs none of it.",
+ "format": "same fields as docs/WORLD_FORMAT.md materials.bin: id, name, density (effective kg/m3 for a 12.5 cm voxel), hardness, strength, flammability, soundClass, debris",
+ "soundClass": {
+  "0": "concrete",
+  "1": "brick",
+  "2": "glass",
+  "3": "metal",
+  "4": "wood",
+  "5": "soft"
+ },
+ "debris": {
+  "0": "dust",
+  "1": "chunks",
+  "2": "shatter",
+  "3": "splinter",
+  "4": "bend",
+  "5": "leaves"
+ },
+ "materials": [
+  {
+   "id": 23,
+   "name": "wood_panel",
+   "density": 120,
+   "hardness": 0.25,
+   "strength": 0.3,
+   "flammability": 0.8,
+   "soundClass": 4,
+   "debris": 3,
+   "fallback_material": "wood",
+   "rationale": "18 mm chipboard/MDF panel inside a 125 mm voxel: 650 kg/m3 * 18/125 + hardware -> ~120 kg/m3"
+  },
+  {
+   "id": 24,
+   "name": "steel_tube",
+   "density": 260,
+   "hardness": 0.8,
+   "strength": 0.9,
+   "flammability": 0.0,
+   "soundClass": 3,
+   "debris": 4,
+   "fallback_material": "metal_sheet",
+   "rationale": "3 cm square tube (2 mm wall) legs/frames: ~260 kg/m3 effective in a 125 mm voxel"
+  },
+  {
+   "id": 25,
+   "name": "foam_cushion",
+   "density": 45,
+   "hardness": 0.03,
+   "strength": 0.03,
+   "flammability": 0.9,
+   "soundClass": 5,
+   "debris": 5,
+   "fallback_material": "fabric",
+   "rationale": "PU foam (30-40 kg/m3) with a cover; mattresses and cushions"
+  },
+  {
+   "id": 26,
+   "name": "leather",
+   "density": 80,
+   "hardness": 0.05,
+   "strength": 0.05,
+   "flammability": 0.5,
+   "soundClass": 5,
+   "debris": 5,
+   "fallback_material": "fabric",
+   "rationale": "upholstery leather over foam"
+  },
+  {
+   "id": 27,
+   "name": "ceramic",
+   "density": 320,
+   "hardness": 0.35,
+   "strength": 0.25,
+   "flammability": 0.0,
+   "soundClass": 1,
+   "debris": 2,
+   "fallback_material": "plaster",
+   "rationale": "1.2 cm sanitary ceramic shell (toilet, sink, bath)"
+  },
+  {
+   "id": 28,
+   "name": "plastic_casing",
+   "density": 130,
+   "hardness": 0.3,
+   "strength": 0.25,
+   "flammability": 0.6,
+   "soundClass": 5,
+   "debris": 1,
+   "fallback_material": "metal_sheet",
+   "rationale": "2-3 mm ABS casings of electronics, bins, printers"
+  },
+  {
+   "id": 29,
+   "name": "paper_books",
+   "density": 420,
+   "hardness": 0.05,
+   "strength": 0.08,
+   "flammability": 1.0,
+   "soundClass": 5,
+   "debris": 5,
+   "fallback_material": "wood",
+   "rationale": "packed pages: book density ~700 kg/m3, ~60% fill on a shelf -> 420"
+  },
+  {
+   "id": 30,
+   "name": "laminate",
+   "density": 230,
+   "hardness": 0.35,
+   "strength": 0.3,
+   "flammability": 0.5,
+   "soundClass": 4,
+   "debris": 3,
+   "fallback_material": "wood",
+   "rationale": "38 mm worktop board / office desk top"
+  },
+  {
+   "id": 31,
+   "name": "cardboard",
+   "density": 50,
+   "hardness": 0.03,
+   "strength": 0.05,
+   "flammability": 1.0,
+   "soundClass": 5,
+   "debris": 0,
+   "fallback_material": "fabric",
+   "rationale": "corrugated carton with light contents (empty-ish); loaded cartons use paper_books"
+  },
+  {
+   "id": 32,
+   "name": "textile_thin",
+   "density": 15,
+   "hardness": 0.02,
+   "strength": 0.02,
+   "flammability": 1.0,
+   "soundClass": 5,
+   "debris": 5,
+   "fallback_material": "fabric",
+   "rationale": "rugs, curtains, towels: 1-2 cm of fabric inside a 125 mm voxel (~1.5 kg/m2 -> 15 kg/m3)"
+  },
+  {
+   "id": 33,
+   "name": "plastic_thin",
+   "density": 40,
+   "hardness": 0.25,
+   "strength": 0.2,
+   "flammability": 0.6,
+   "soundClass": 5,
+   "debris": 1,
+   "fallback_material": "metal_sheet",
+   "rationale": "2-3 mm moulded plastic or sheet-metal panels (bins, shelf boards, whiteboards): ~40 kg/m3"
+  }
+ ],
+ "palette_first_index": 221,
+ "palette_last_index": 255,
+ "palette_free_after": [
+  256,
+  255
+ ],
+ "palette": [
+  {
+   "index": 221,
+   "name": "fp_oak",
+   "material": 23,
+   "material_name": "wood_panel",
+   "rgb": [
+    196,
+    156,
+    106
+   ],
+   "emissive": 0,
+   "roughness": 165,
+   "flags": 0,
+   "base_mode_index": 124,
+   "base_mode_name": "wood_light_2"
+  },
+  {
+   "index": 222,
+   "name": "fp_walnut",
+   "material": 23,
+   "material_name": "wood_panel",
+   "rgb": [
+    104,
+    70,
+    46
+   ],
+   "emissive": 0,
+   "roughness": 165,
+   "flags": 0,
+   "base_mode_index": 127,
+   "base_mode_name": "wood_dark_2"
+  },
+  {
+   "index": 223,
+   "name": "fp_white",
+   "material": 23,
+   "material_name": "wood_panel",
+   "rgb": [
+    238,
+    236,
+    230
+   ],
+   "emissive": 0,
+   "roughness": 165,
+   "flags": 0,
+   "base_mode_index": 129,
+   "base_mode_name": "wood_painted_white_1"
+  },
+  {
+   "index": 224,
+   "name": "fp_black",
+   "material": 23,
+   "material_name": "wood_panel",
+   "rgb": [
+    44,
+    42,
+    42
+   ],
+   "emissive": 0,
+   "roughness": 165,
+   "flags": 0,
+   "base_mode_index": 168,
+   "base_mode_name": "bark_0"
+  },
+  {
+   "index": 225,
+   "name": "fp_grey",
+   "material": 23,
+   "material_name": "wood_panel",
+   "rgb": [
+    150,
+    150,
+    148
+   ],
+   "emissive": 0,
+   "roughness": 165,
+   "flags": 0,
+   "base_mode_index": 172,
+   "base_mode_name": "palm_trunk_1"
+  },
+  {
+   "index": 226,
+   "name": "lam_white",
+   "material": 30,
+   "material_name": "laminate",
+   "rgb": [
+    232,
+    232,
+    228
+   ],
+   "emissive": 0,
+   "roughness": 89,
+   "flags": 0,
+   "base_mode_index": 129,
+   "base_mode_name": "wood_painted_white_1"
+  },
+  {
+   "index": 227,
+   "name": "lam_grey",
+   "material": 30,
+   "material_name": "laminate",
+   "rgb": [
+    118,
+    122,
+    126
+   ],
+   "emissive": 0,
+   "roughness": 89,
+   "flags": 0,
+   "base_mode_index": 130,
+   "base_mode_name": "wood_painted_blue_0"
+  },
+  {
+   "index": 228,
+   "name": "lam_black",
+   "material": 30,
+   "material_name": "laminate",
+   "rgb": [
+    40,
+    42,
+    46
+   ],
+   "emissive": 0,
+   "roughness": 89,
+   "flags": 0,
+   "base_mode_index": 168,
+   "base_mode_name": "bark_0"
+  },
+  {
+   "index": 229,
+   "name": "up_grey",
+   "material": 25,
+   "material_name": "foam_cushion",
+   "rgb": [
+    132,
+    134,
+    140
+   ],
+   "emissive": 0,
+   "roughness": 242,
+   "flags": 0,
+   "base_mode_index": 179,
+   "base_mode_name": "fabric_blue"
+  },
+  {
+   "index": 230,
+   "name": "up_beige",
+   "material": 25,
+   "material_name": "foam_cushion",
+   "rgb": [
+    208,
+    192,
+    160
+   ],
+   "emissive": 0,
+   "roughness": 242,
+   "flags": 0,
+   "base_mode_index": 180,
+   "base_mode_name": "fabric_stripe_white"
+  },
+  {
+   "index": 231,
+   "name": "up_navy",
+   "material": 25,
+   "material_name": "foam_cushion",
+   "rgb": [
+    38,
+    52,
+    92
+   ],
+   "emissive": 0,
+   "roughness": 242,
+   "flags": 0,
+   "base_mode_index": 179,
+   "base_mode_name": "fabric_blue"
+  },
+  {
+   "index": 232,
+   "name": "up_charcoal",
+   "material": 25,
+   "material_name": "foam_cushion",
+   "rgb": [
+    62,
+    64,
+    68
+   ],
+   "emissive": 0,
+   "roughness": 242,
+   "flags": 0,
+   "base_mode_index": 178,
+   "base_mode_name": "fabric_green"
+  },
+  {
+   "index": 233,
+   "name": "up_burgundy",
+   "material": 25,
+   "material_name": "foam_cushion",
+   "rgb": [
+    112,
+    38,
+    50
+   ],
+   "emissive": 0,
+   "roughness": 242,
+   "flags": 0,
+   "base_mode_index": 177,
+   "base_mode_name": "fabric_red"
+  },
+  {
+   "index": 234,
+   "name": "up_teal",
+   "material": 25,
+   "material_name": "foam_cushion",
+   "rgb": [
+    46,
+    118,
+    120
+   ],
+   "emissive": 0,
+   "roughness": 242,
+   "flags": 0,
+   "base_mode_index": 178,
+   "base_mode_name": "fabric_green"
+  },
+  {
+   "index": 235,
+   "name": "lea_brown",
+   "material": 26,
+   "material_name": "leather",
+   "rgb": [
+    110,
+    64,
+    38
+   ],
+   "emissive": 0,
+   "roughness": 140,
+   "flags": 0,
+   "base_mode_index": 177,
+   "base_mode_name": "fabric_red"
+  },
+  {
+   "index": 236,
+   "name": "lea_black",
+   "material": 26,
+   "material_name": "leather",
+   "rgb": [
+    30,
+    28,
+    28
+   ],
+   "emissive": 0,
+   "roughness": 140,
+   "flags": 0,
+   "base_mode_index": 178,
+   "base_mode_name": "fabric_green"
+  },
+  {
+   "index": 237,
+   "name": "cer_white",
+   "material": 27,
+   "material_name": "ceramic",
+   "rgb": [
+    240,
+    240,
+    238
+   ],
+   "emissive": 0,
+   "roughness": 30,
+   "flags": 0,
+   "base_mode_index": 32,
+   "base_mode_name": "plaster_white_3"
+  },
+  {
+   "index": 238,
+   "name": "pc_black",
+   "material": 28,
+   "material_name": "plastic_casing",
+   "rgb": [
+    30,
+    32,
+    36
+   ],
+   "emissive": 0,
+   "roughness": 127,
+   "flags": 0,
+   "base_mode_index": 120,
+   "base_mode_name": "container_green"
+  },
+  {
+   "index": 239,
+   "name": "pc_white",
+   "material": 28,
+   "material_name": "plastic_casing",
+   "rgb": [
+    226,
+    228,
+    230
+   ],
+   "emissive": 0,
+   "roughness": 127,
+   "flags": 0,
+   "base_mode_index": 115,
+   "base_mode_name": "sheet_white_1"
+  },
+  {
+   "index": 240,
+   "name": "pc_grey",
+   "material": 28,
+   "material_name": "plastic_casing",
+   "rgb": [
+    120,
+    124,
+    130
+   ],
+   "emissive": 0,
+   "roughness": 127,
+   "flags": 0,
+   "base_mode_index": 105,
+   "base_mode_name": "sheet_grey_0"
+  },
+  {
+   "index": 241,
+   "name": "bk_red",
+   "material": 29,
+   "material_name": "paper_books",
+   "rgb": [
+    150,
+    40,
+    40
+   ],
+   "emissive": 0,
+   "roughness": 229,
+   "flags": 0,
+   "base_mode_index": 127,
+   "base_mode_name": "wood_dark_2"
+  },
+  {
+   "index": 242,
+   "name": "bk_blue",
+   "material": 29,
+   "material_name": "paper_books",
+   "rgb": [
+    40,
+    64,
+    120
+   ],
+   "emissive": 0,
+   "roughness": 229,
+   "flags": 0,
+   "base_mode_index": 130,
+   "base_mode_name": "wood_painted_blue_0"
+  },
+  {
+   "index": 243,
+   "name": "bk_green",
+   "material": 29,
+   "material_name": "paper_books",
+   "rgb": [
+    44,
+    100,
+    60
+   ],
+   "emissive": 0,
+   "roughness": 229,
+   "flags": 0,
+   "base_mode_index": 169,
+   "base_mode_name": "bark_1"
+  },
+  {
+   "index": 244,
+   "name": "bk_brown",
+   "material": 29,
+   "material_name": "paper_books",
+   "rgb": [
+    110,
+    80,
+    50
+   ],
+   "emissive": 0,
+   "roughness": 229,
+   "flags": 0,
+   "base_mode_index": 127,
+   "base_mode_name": "wood_dark_2"
+  },
+  {
+   "index": 245,
+   "name": "bk_cream",
+   "material": 29,
+   "material_name": "paper_books",
+   "rgb": [
+    224,
+    214,
+    190
+   ],
+   "emissive": 0,
+   "roughness": 229,
+   "flags": 0,
+   "base_mode_index": 128,
+   "base_mode_name": "wood_painted_white_0"
+  },
+  {
+   "index": 246,
+   "name": "tube_grey",
+   "material": 24,
+   "material_name": "steel_tube",
+   "rgb": [
+    150,
+    154,
+    160
+   ],
+   "emissive": 0,
+   "roughness": 102,
+   "flags": 0,
+   "base_mode_index": 106,
+   "base_mode_name": "sheet_grey_1"
+  },
+  {
+   "index": 247,
+   "name": "tube_dark",
+   "material": 24,
+   "material_name": "steel_tube",
+   "rgb": [
+    56,
+    58,
+    64
+   ],
+   "emissive": 0,
+   "roughness": 102,
+   "flags": 0,
+   "base_mode_index": 111,
+   "base_mode_name": "sheet_green_0"
+  },
+  {
+   "index": 248,
+   "name": "tube_yellow",
+   "material": 24,
+   "material_name": "steel_tube",
+   "rgb": [
+    220,
+    170,
+    40
+   ],
+   "emissive": 0,
+   "roughness": 102,
+   "flags": 0,
+   "base_mode_index": 119,
+   "base_mode_name": "container_orange"
+  },
+  {
+   "index": 249,
+   "name": "cb_brown",
+   "material": 31,
+   "material_name": "cardboard",
+   "rgb": [
+    176,
+    136,
+    92
+   ],
+   "emissive": 0,
+   "roughness": 242,
+   "flags": 0,
+   "base_mode_index": 181,
+   "base_mode_name": "fabric_orange"
+  },
+  {
+   "index": 250,
+   "name": "tx_red",
+   "material": 32,
+   "material_name": "textile_thin",
+   "rgb": [
+    176,
+    52,
+    48
+   ],
+   "emissive": 0,
+   "roughness": 242,
+   "flags": 0,
+   "base_mode_index": 177,
+   "base_mode_name": "fabric_red"
+  },
+  {
+   "index": 251,
+   "name": "tx_blue",
+   "material": 32,
+   "material_name": "textile_thin",
+   "rgb": [
+    52,
+    84,
+    150
+   ],
+   "emissive": 0,
+   "roughness": 242,
+   "flags": 0,
+   "base_mode_index": 179,
+   "base_mode_name": "fabric_blue"
+  },
+  {
+   "index": 252,
+   "name": "tx_cream",
+   "material": 32,
+   "material_name": "textile_thin",
+   "rgb": [
+    232,
+    224,
+    204
+   ],
+   "emissive": 0,
+   "roughness": 242,
+   "flags": 0,
+   "base_mode_index": 180,
+   "base_mode_name": "fabric_stripe_white"
+  },
+  {
+   "index": 253,
+   "name": "pt_white",
+   "material": 33,
+   "material_name": "plastic_thin",
+   "rgb": [
+    232,
+    232,
+    230
+   ],
+   "emissive": 0,
+   "roughness": 140,
+   "flags": 0,
+   "base_mode_index": 115,
+   "base_mode_name": "sheet_white_1"
+  },
+  {
+   "index": 254,
+   "name": "pt_black",
+   "material": 33,
+   "material_name": "plastic_thin",
+   "rgb": [
+    34,
+    36,
+    40
+   ],
+   "emissive": 0,
+   "roughness": 140,
+   "flags": 0,
+   "base_mode_index": 120,
+   "base_mode_name": "container_green"
+  },
+  {
+   "index": 255,
+   "name": "mirror",
+   "material": 4,
+   "material_name": "glass",
+   "rgb": [
+    200,
+    214,
+    222
+   ],
+   "emissive": 0,
+   "roughness": 5,
+   "flags": 0,
+   "base_mode_index": 91,
+   "base_mode_name": "glass_lit_cool"
+  }
+ ]
+}

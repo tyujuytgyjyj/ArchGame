@@ -162,7 +162,7 @@ public:
     using LaunchSfxFn = std::function<void(const Vec3& pos)>;
 
     void shutdown(Simulation* sim);
-    void init(MeshBank& bank, const ModelPak& pak, Simulation* sim, const Vec3& airbaseOrigin);
+    void init(MeshBank& bank, const ModelPak& pak, Simulation* sim, const Vec3& airbaseOrigin, bool spawnIcbm = false, const Vec3* icbmPosOverride = nullptr, bool skipDefaultVehicles = false);
     void spawnConvoy(const Vec3& nearPos, int count, Simulation* sim);
     void syncTrafficCap(int qualityPreset, bool ambientTrafficEnabled, Simulation* sim, const Vec3& focus);
 
@@ -186,6 +186,7 @@ public:
     const TrajectoryPreview& lastPreview() const { return lastPreview_; }
 
     // ICBM controls
+    bool hasIcbm() const { return icbmActive_; }
     IcbmSilo& icbm() { return icbm_; }
     const IcbmSilo& icbm() const { return icbm_; }
     void setIcbmTarget(const Vec3& tgt) { icbm_.targetPos = tgt; icbm_.hasTarget = true; }
@@ -222,6 +223,7 @@ private:
     std::vector<Vehicle> vehicles_;
     std::vector<GradRocket> gradRockets_;
     IcbmSilo icbm_;
+    bool icbmActive_ = false;
     TrajectoryPreview lastPreview_;
     int activeIdx_ = -1;
     uint32_t rng_ = 0x51A7BEEFu;

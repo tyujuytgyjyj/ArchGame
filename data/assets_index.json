@@ -1,0 +1,2324 @@
+{
+  "semi_tractor": {
+    "id": "semi_tractor",
+    "category": "vehicles",
+    "voxel_size": 0.03125,
+    "agvox_file": "semi_tractor.agvox",
+    "agvox_bytes": 178211,
+    "dimensions_vox": [
+      98,
+      112,
+      202
+    ],
+    "dimensions_m": [
+      3.0625,
+      3.5,
+      6.3125
+    ],
+    "local_bounds_vox": [
+      -49,
+      0,
+      -99,
+      49,
+      112,
+      103
+    ],
+    "pivot_vox": [
+      49.0,
+      0.0,
+      101.0
+    ],
+    "pivot_offset_m": [
+      0.0,
+      0.0,
+      0.0625
+    ],
+    "solid_voxels": 367067,
+    "rle_bytes": 178173,
+    "palette_indices": [
+      85,
+      93,
+      96,
+      98,
+      103,
+      115,
+      173,
+      182,
+      183,
+      185,
+      198,
+      200,
+      201,
+      205,
+      207,
+      228,
+      235,
+      236,
+      238,
+      240,
+      255
+    ],
+    "palette_names": [
+      "glass_clear",
+      "steel_dark_0",
+      "steel_grey_0",
+      "steel_grey_2",
+      "steel_white",
+      "sheet_white_1",
+      "rubber_black",
+      "paint_red",
+      "paint_white",
+      "paint_silver",
+      "light_amber",
+      "light_taillight",
+      "light_headlight",
+      "screen_green",
+      "marking_yellow",
+      "lam_black",
+      "lea_brown",
+      "lea_black",
+      "pc_black",
+      "pc_grey",
+      "mirror"
+    ],
+    "movable_parts": [
+      {
+        "name": "front_wheels",
+        "type": "wheel_steer",
+        "pivot_m": [
+          0.0,
+          0.5,
+          1.78
+        ]
+      },
+      {
+        "name": "rear_wheels",
+        "type": "wheel_drive",
+        "pivot_m": [
+          0.0,
+          0.5,
+          -1.72
+        ]
+      },
+      {
+        "name": "fifth_wheel",
+        "type": "hitch",
+        "pivot_m": [
+          0.0,
+          1.25,
+          -1.72
+        ]
+      }
+    ],
+    "notes": "Cab-over port tractor w/ hollow interior"
+  },
+  "semi_tractor_red": {
+    "id": "semi_tractor_red",
+    "category": "vehicles",
+    "voxel_size": 0.03125,
+    "agvox_file": "semi_tractor_red.agvox",
+    "agvox_bytes": 178211,
+    "dimensions_vox": [
+      98,
+      112,
+      202
+    ],
+    "dimensions_m": [
+      3.0625,
+      3.5,
+      6.3125
+    ],
+    "local_bounds_vox": [
+      -49,
+      0,
+      -99,
+      49,
+      112,
+      103
+    ],
+    "pivot_vox": [
+      49.0,
+      0.0,
+      101.0
+    ],
+    "pivot_offset_m": [
+      0.0,
+      0.0,
+      0.0625
+    ],
+    "solid_voxels": 367067,
+    "rle_bytes": 178173,
+    "palette_indices": [
+      85,
+      93,
+      96,
+      98,
+      103,
+      115,
+      173,
+      182,
+      183,
+      185,
+      198,
+      200,
+      201,
+      205,
+      207,
+      228,
+      235,
+      236,
+      238,
+      240,
+      255
+    ],
+    "palette_names": [
+      "glass_clear",
+      "steel_dark_0",
+      "steel_grey_0",
+      "steel_grey_2",
+      "steel_white",
+      "sheet_white_1",
+      "rubber_black",
+      "paint_red",
+      "paint_white",
+      "paint_silver",
+      "light_amber",
+      "light_taillight",
+      "light_headlight",
+      "screen_green",
+      "marking_yellow",
+      "lam_black",
+      "lea_brown",
+      "lea_black",
+      "pc_black",
+      "pc_grey",
+      "mirror"
+    ],
+    "movable_parts": [
+      {
+        "name": "front_wheels",
+        "type": "wheel_steer",
+        "pivot_m": [
+          0.0,
+          0.5,
+          1.78
+        ]
+      },
+      {
+        "name": "rear_wheels",
+        "type": "wheel_drive",
+        "pivot_m": [
+          0.0,
+          0.5,
+          -1.72
+        ]
+      },
+      {
+        "name": "fifth_wheel",
+        "type": "hitch",
+        "pivot_m": [
+          0.0,
+          1.25,
+          -1.72
+        ]
+      }
+    ],
+    "notes": "Red cab variant"
+  },
+  "chassis_trailer": {
+    "id": "chassis_trailer",
+    "category": "vehicles",
+    "voxel_size": 0.03125,
+    "agvox_file": "chassis_trailer.agvox",
+    "agvox_bytes": 156467,
+    "dimensions_vox": [
+      80,
+      45,
+      401
+    ],
+    "dimensions_m": [
+      2.5,
+      1.4062,
+      12.5312
+    ],
+    "local_bounds_vox": [
+      -40,
+      0,
+      -203,
+      40,
+      45,
+      198
+    ],
+    "pivot_vox": [
+      40.0,
+      0.0,
+      200.5
+    ],
+    "pivot_offset_m": [
+      0.0,
+      0.0,
+      -0.0781
+    ],
+    "solid_voxels": 207164,
+    "rle_bytes": 156429,
+    "palette_indices": [
+      93,
+      96,
+      102,
+      103,
+      173,
+      182,
+      185,
+      200,
+      207,
+      228
+    ],
+    "palette_names": [
+      "steel_dark_0",
+      "steel_grey_0",
+      "steel_yellow",
+      "steel_white",
+      "rubber_black",
+      "paint_red",
+      "paint_silver",
+      "light_taillight",
+      "marking_yellow",
+      "lam_black"
+    ],
+    "movable_parts": [
+      {
+        "name": "kingpin",
+        "type": "hitch",
+        "pivot_m": [
+          0.0,
+          0.78,
+          5.25
+        ]
+      },
+      {
+        "name": "container_mount",
+        "type": "cargo_mount",
+        "pivot_m": [
+          0.0,
+          1.375,
+          0.0
+        ]
+      }
+    ],
+    "notes": "40ft skeletal gooseneck trailer"
+  },
+  "flatbed_truck_pipes": {
+    "id": "flatbed_truck_pipes",
+    "category": "vehicles",
+    "voxel_size": 0.03125,
+    "agvox_file": "flatbed_truck_pipes.agvox",
+    "agvox_bytes": 427097,
+    "dimensions_vox": [
+      96,
+      102,
+      307
+    ],
+    "dimensions_m": [
+      3.0,
+      3.1875,
+      9.5938
+    ],
+    "local_bounds_vox": [
+      -48,
+      0,
+      -155,
+      48,
+      102,
+      152
+    ],
+    "pivot_vox": [
+      48.0,
+      0.0,
+      153.5
+    ],
+    "pivot_offset_m": [
+      0.0,
+      0.0,
+      -0.0469
+    ],
+    "solid_voxels": 623264,
+    "rle_bytes": 427059,
+    "palette_indices": [
+      85,
+      93,
+      96,
+      100,
+      103,
+      115,
+      117,
+      119,
+      123,
+      126,
+      173,
+      185,
+      198,
+      200,
+      201,
+      228,
+      236,
+      238,
+      240
+    ],
+    "palette_names": [
+      "glass_clear",
+      "steel_dark_0",
+      "steel_grey_0",
+      "steel_rust_1",
+      "steel_white",
+      "sheet_white_1",
+      "container_blue",
+      "container_orange",
+      "wood_light_1",
+      "wood_dark_1",
+      "rubber_black",
+      "paint_silver",
+      "light_amber",
+      "light_taillight",
+      "light_headlight",
+      "lam_black",
+      "lea_black",
+      "pc_black",
+      "pc_grey"
+    ],
+    "movable_parts": [
+      {
+        "name": "front_wheels",
+        "type": "wheel_steer",
+        "pivot_m": [
+          0.0,
+          0.5,
+          3.19
+        ]
+      }
+    ],
+    "notes": ""
+  },
+  "flatbed_truck_crates": {
+    "id": "flatbed_truck_crates",
+    "category": "vehicles",
+    "voxel_size": 0.03125,
+    "agvox_file": "flatbed_truck_crates.agvox",
+    "agvox_bytes": 289049,
+    "dimensions_vox": [
+      96,
+      102,
+      307
+    ],
+    "dimensions_m": [
+      3.0,
+      3.1875,
+      9.5938
+    ],
+    "local_bounds_vox": [
+      -48,
+      0,
+      -155,
+      48,
+      102,
+      152
+    ],
+    "pivot_vox": [
+      48.0,
+      0.0,
+      153.5
+    ],
+    "pivot_offset_m": [
+      0.0,
+      0.0,
+      -0.0469
+    ],
+    "solid_voxels": 767184,
+    "rle_bytes": 289011,
+    "palette_indices": [
+      85,
+      93,
+      96,
+      103,
+      115,
+      117,
+      119,
+      123,
+      126,
+      173,
+      185,
+      198,
+      200,
+      201,
+      228,
+      236,
+      238,
+      240,
+      249
+    ],
+    "palette_names": [
+      "glass_clear",
+      "steel_dark_0",
+      "steel_grey_0",
+      "steel_white",
+      "sheet_white_1",
+      "container_blue",
+      "container_orange",
+      "wood_light_1",
+      "wood_dark_1",
+      "rubber_black",
+      "paint_silver",
+      "light_amber",
+      "light_taillight",
+      "light_headlight",
+      "lam_black",
+      "lea_black",
+      "pc_black",
+      "pc_grey",
+      "cb_brown"
+    ],
+    "movable_parts": [
+      {
+        "name": "front_wheels",
+        "type": "wheel_steer",
+        "pivot_m": [
+          0.0,
+          0.5,
+          3.19
+        ]
+      }
+    ],
+    "notes": ""
+  },
+  "forklift": {
+    "id": "forklift",
+    "category": "vehicles",
+    "voxel_size": 0.03125,
+    "agvox_file": "forklift.agvox",
+    "agvox_bytes": 54416,
+    "dimensions_vox": [
+      50,
+      86,
+      171
+    ],
+    "dimensions_m": [
+      1.5625,
+      2.6875,
+      5.3438
+    ],
+    "local_bounds_vox": [
+      -25,
+      0,
+      -71,
+      25,
+      86,
+      100
+    ],
+    "pivot_vox": [
+      25.0,
+      0.0,
+      85.5
+    ],
+    "pivot_offset_m": [
+      0.0,
+      0.0,
+      0.4531
+    ],
+    "solid_voxels": 150734,
+    "rle_bytes": 54378,
+    "palette_indices": [
+      93,
+      96,
+      98,
+      103,
+      104,
+      173,
+      182,
+      184,
+      185,
+      198,
+      200,
+      201,
+      207,
+      228,
+      236,
+      238
+    ],
+    "palette_names": [
+      "steel_dark_0",
+      "steel_grey_0",
+      "steel_grey_2",
+      "steel_white",
+      "steel_red",
+      "rubber_black",
+      "paint_red",
+      "paint_black",
+      "paint_silver",
+      "light_amber",
+      "light_taillight",
+      "light_headlight",
+      "marking_yellow",
+      "lam_black",
+      "lea_black",
+      "pc_black"
+    ],
+    "movable_parts": [
+      {
+        "name": "mast_carriage",
+        "type": "vertical_lift",
+        "pivot_m": [
+          0.0,
+          0.25,
+          1.35
+        ],
+        "travel_m": [
+          0.0,
+          3.2
+        ]
+      },
+      {
+        "name": "rear_wheels",
+        "type": "wheel_steer",
+        "pivot_m": [
+          0.0,
+          0.31,
+          -1.19
+        ]
+      }
+    ],
+    "notes": "Counterweight port forklift w/ tapered tines"
+  },
+  "reach_stacker": {
+    "id": "reach_stacker",
+    "category": "vehicles",
+    "voxel_size": 0.03125,
+    "agvox_file": "reach_stacker.agvox",
+    "agvox_bytes": 315608,
+    "dimensions_vox": [
+      146,
+      249,
+      332
+    ],
+    "dimensions_m": [
+      4.5625,
+      7.7812,
+      10.375
+    ],
+    "local_bounds_vox": [
+      -73,
+      0,
+      -164,
+      73,
+      249,
+      168
+    ],
+    "pivot_vox": [
+      73.0,
+      0.0,
+      166.0
+    ],
+    "pivot_offset_m": [
+      0.0,
+      0.0,
+      0.0625
+    ],
+    "solid_voxels": 1757448,
+    "rle_bytes": 315570,
+    "palette_indices": [
+      85,
+      93,
+      96,
+      98,
+      102,
+      103,
+      173,
+      184,
+      185,
+      198,
+      200,
+      201,
+      207,
+      228,
+      236,
+      240
+    ],
+    "palette_names": [
+      "glass_clear",
+      "steel_dark_0",
+      "steel_grey_0",
+      "steel_grey_2",
+      "steel_yellow",
+      "steel_white",
+      "rubber_black",
+      "paint_black",
+      "paint_silver",
+      "light_amber",
+      "light_taillight",
+      "light_headlight",
+      "marking_yellow",
+      "lam_black",
+      "lea_black",
+      "pc_grey"
+    ],
+    "movable_parts": [
+      {
+        "name": "boom",
+        "type": "hinge_x",
+        "pivot_m": [
+          0.0,
+          3.5,
+          -3.0
+        ]
+      },
+      {
+        "name": "spreader",
+        "type": "rotator_y",
+        "pivot_m": [
+          0.0,
+          6.1875,
+          4.5
+        ]
+      }
+    ],
+    "notes": "Kalmar-style container reach stacker"
+  },
+  "container_20ft_dry_red": {
+    "id": "container_20ft_dry_red",
+    "category": "containers",
+    "voxel_size": 0.0625,
+    "agvox_file": "container_20ft_dry_red.agvox",
+    "agvox_bytes": 50702,
+    "dimensions_vox": [
+      39,
+      41,
+      98
+    ],
+    "dimensions_m": [
+      2.4375,
+      2.5625,
+      6.125
+    ],
+    "local_bounds_vox": [
+      -19,
+      0,
+      -49,
+      20,
+      41,
+      49
+    ],
+    "pivot_vox": [
+      19.5,
+      0.0,
+      49.0
+    ],
+    "pivot_offset_m": [
+      0.0312,
+      0.0,
+      0.0
+    ],
+    "solid_voxels": 31085,
+    "rle_bytes": 50664,
+    "palette_indices": [
+      17,
+      93,
+      118,
+      126,
+      185,
+      228
+    ],
+    "palette_names": [
+      "brick_red_0",
+      "steel_dark_0",
+      "container_red",
+      "wood_dark_1",
+      "paint_silver",
+      "lam_black"
+    ],
+    "movable_parts": [],
+    "notes": ""
+  },
+  "container_40ft_hc_blue": {
+    "id": "container_40ft_hc_blue",
+    "category": "containers",
+    "voxel_size": 0.0625,
+    "agvox_file": "container_40ft_hc_blue.agvox",
+    "agvox_bytes": 113882,
+    "dimensions_vox": [
+      39,
+      46,
+      196
+    ],
+    "dimensions_m": [
+      2.4375,
+      2.875,
+      12.25
+    ],
+    "local_bounds_vox": [
+      -19,
+      0,
+      -98,
+      20,
+      46,
+      98
+    ],
+    "pivot_vox": [
+      19.5,
+      0.0,
+      98.0
+    ],
+    "pivot_offset_m": [
+      0.0312,
+      0.0,
+      0.0
+    ],
+    "solid_voxels": 60786,
+    "rle_bytes": 113844,
+    "palette_indices": [
+      93,
+      117,
+      126,
+      185,
+      193,
+      228
+    ],
+    "palette_names": [
+      "steel_dark_0",
+      "container_blue",
+      "wood_dark_1",
+      "paint_silver",
+      "paint_police_navy",
+      "lam_black"
+    ],
+    "movable_parts": [],
+    "notes": ""
+  },
+  "container_40ft_hc_green": {
+    "id": "container_40ft_hc_green",
+    "category": "containers",
+    "voxel_size": 0.0625,
+    "agvox_file": "container_40ft_hc_green.agvox",
+    "agvox_bytes": 113882,
+    "dimensions_vox": [
+      39,
+      46,
+      196
+    ],
+    "dimensions_m": [
+      2.4375,
+      2.875,
+      12.25
+    ],
+    "local_bounds_vox": [
+      -19,
+      0,
+      -98,
+      20,
+      46,
+      98
+    ],
+    "pivot_vox": [
+      19.5,
+      0.0,
+      98.0
+    ],
+    "pivot_offset_m": [
+      0.0312,
+      0.0,
+      0.0
+    ],
+    "solid_voxels": 60786,
+    "rle_bytes": 113844,
+    "palette_indices": [
+      93,
+      120,
+      126,
+      163,
+      185,
+      228
+    ],
+    "palette_names": [
+      "steel_dark_0",
+      "container_green",
+      "wood_dark_1",
+      "foliage_pine_0",
+      "paint_silver",
+      "lam_black"
+    ],
+    "movable_parts": [],
+    "notes": ""
+  },
+  "container_40ft_hc_orange": {
+    "id": "container_40ft_hc_orange",
+    "category": "containers",
+    "voxel_size": 0.0625,
+    "agvox_file": "container_40ft_hc_orange.agvox",
+    "agvox_bytes": 113882,
+    "dimensions_vox": [
+      39,
+      46,
+      196
+    ],
+    "dimensions_m": [
+      2.4375,
+      2.875,
+      12.25
+    ],
+    "local_bounds_vox": [
+      -19,
+      0,
+      -98,
+      20,
+      46,
+      98
+    ],
+    "pivot_vox": [
+      19.5,
+      0.0,
+      98.0
+    ],
+    "pivot_offset_m": [
+      0.0312,
+      0.0,
+      0.0
+    ],
+    "solid_voxels": 60786,
+    "rle_bytes": 113844,
+    "palette_indices": [
+      93,
+      100,
+      119,
+      126,
+      185,
+      228
+    ],
+    "palette_names": [
+      "steel_dark_0",
+      "steel_rust_1",
+      "container_orange",
+      "wood_dark_1",
+      "paint_silver",
+      "lam_black"
+    ],
+    "movable_parts": [],
+    "notes": ""
+  },
+  "container_40ft_hc_yellow": {
+    "id": "container_40ft_hc_yellow",
+    "category": "containers",
+    "voxel_size": 0.0625,
+    "agvox_file": "container_40ft_hc_yellow.agvox",
+    "agvox_bytes": 113882,
+    "dimensions_vox": [
+      39,
+      46,
+      196
+    ],
+    "dimensions_m": [
+      2.4375,
+      2.875,
+      12.25
+    ],
+    "local_bounds_vox": [
+      -19,
+      0,
+      -98,
+      20,
+      46,
+      98
+    ],
+    "pivot_vox": [
+      19.5,
+      0.0,
+      98.0
+    ],
+    "pivot_offset_m": [
+      0.0312,
+      0.0,
+      0.0
+    ],
+    "solid_voxels": 60786,
+    "rle_bytes": 113844,
+    "palette_indices": [
+      93,
+      102,
+      126,
+      185,
+      213,
+      228
+    ],
+    "palette_names": [
+      "steel_dark_0",
+      "steel_yellow",
+      "wood_dark_1",
+      "paint_silver",
+      "fuel_amber",
+      "lam_black"
+    ],
+    "movable_parts": [],
+    "notes": ""
+  },
+  "container_40ft_hc_navy": {
+    "id": "container_40ft_hc_navy",
+    "category": "containers",
+    "voxel_size": 0.0625,
+    "agvox_file": "container_40ft_hc_navy.agvox",
+    "agvox_bytes": 113870,
+    "dimensions_vox": [
+      39,
+      46,
+      196
+    ],
+    "dimensions_m": [
+      2.4375,
+      2.875,
+      12.25
+    ],
+    "local_bounds_vox": [
+      -19,
+      0,
+      -98,
+      20,
+      46,
+      98
+    ],
+    "pivot_vox": [
+      19.5,
+      0.0,
+      98.0
+    ],
+    "pivot_offset_m": [
+      0.0312,
+      0.0,
+      0.0
+    ],
+    "solid_voxels": 60786,
+    "rle_bytes": 113832,
+    "palette_indices": [
+      93,
+      126,
+      185,
+      193,
+      228
+    ],
+    "palette_names": [
+      "steel_dark_0",
+      "wood_dark_1",
+      "paint_silver",
+      "paint_police_navy",
+      "lam_black"
+    ],
+    "movable_parts": [],
+    "notes": ""
+  },
+  "container_40ft_open_doors": {
+    "id": "container_40ft_open_doors",
+    "category": "containers",
+    "voxel_size": 0.0625,
+    "agvox_file": "container_40ft_open_doors.agvox",
+    "agvox_bytes": 143987,
+    "dimensions_vox": [
+      49,
+      46,
+      210
+    ],
+    "dimensions_m": [
+      3.0625,
+      2.875,
+      13.125
+    ],
+    "local_bounds_vox": [
+      -24,
+      0,
+      -112,
+      25,
+      46,
+      98
+    ],
+    "pivot_vox": [
+      24.5,
+      0.0,
+      105.0
+    ],
+    "pivot_offset_m": [
+      0.0312,
+      0.0,
+      -0.4375
+    ],
+    "solid_voxels": 91750,
+    "rle_bytes": 143949,
+    "palette_indices": [
+      93,
+      120,
+      123,
+      126,
+      163,
+      185,
+      249
+    ],
+    "palette_names": [
+      "steel_dark_0",
+      "container_green",
+      "wood_light_1",
+      "wood_dark_1",
+      "foliage_pine_0",
+      "paint_silver",
+      "cb_brown"
+    ],
+    "movable_parts": [],
+    "notes": ""
+  },
+  "container_40ft_reefer": {
+    "id": "container_40ft_reefer",
+    "category": "containers",
+    "voxel_size": 0.0625,
+    "agvox_file": "container_40ft_reefer.agvox",
+    "agvox_bytes": 52976,
+    "dimensions_vox": [
+      39,
+      46,
+      196
+    ],
+    "dimensions_m": [
+      2.4375,
+      2.875,
+      12.25
+    ],
+    "local_bounds_vox": [
+      -19,
+      0,
+      -98,
+      20,
+      46,
+      98
+    ],
+    "pivot_vox": [
+      19.5,
+      0.0,
+      98.0
+    ],
+    "pivot_offset_m": [
+      0.0312,
+      0.0,
+      0.0
+    ],
+    "solid_voxels": 75004,
+    "rle_bytes": 52938,
+    "palette_indices": [
+      93,
+      96,
+      98,
+      106,
+      121,
+      126,
+      185,
+      197,
+      207,
+      228,
+      238
+    ],
+    "palette_names": [
+      "steel_dark_0",
+      "steel_grey_0",
+      "steel_grey_2",
+      "sheet_grey_1",
+      "container_white",
+      "wood_dark_1",
+      "paint_silver",
+      "light_green",
+      "marking_yellow",
+      "lam_black",
+      "pc_black"
+    ],
+    "movable_parts": [],
+    "notes": ""
+  },
+  "container_40ft_open_top": {
+    "id": "container_40ft_open_top",
+    "category": "containers",
+    "voxel_size": 0.0625,
+    "agvox_file": "container_40ft_open_top.agvox",
+    "agvox_bytes": 113000,
+    "dimensions_vox": [
+      39,
+      41,
+      196
+    ],
+    "dimensions_m": [
+      2.4375,
+      2.5625,
+      12.25
+    ],
+    "local_bounds_vox": [
+      -19,
+      0,
+      -98,
+      20,
+      41,
+      98
+    ],
+    "pivot_vox": [
+      19.5,
+      0.0,
+      98.0
+    ],
+    "pivot_offset_m": [
+      0.0312,
+      0.0,
+      0.0
+    ],
+    "solid_voxels": 86451,
+    "rle_bytes": 112962,
+    "palette_indices": [
+      93,
+      96,
+      100,
+      119,
+      123,
+      126,
+      185,
+      228,
+      249
+    ],
+    "palette_names": [
+      "steel_dark_0",
+      "steel_grey_0",
+      "steel_rust_1",
+      "container_orange",
+      "wood_light_1",
+      "wood_dark_1",
+      "paint_silver",
+      "lam_black",
+      "cb_brown"
+    ],
+    "movable_parts": [],
+    "notes": ""
+  },
+  "container_20ft_tank": {
+    "id": "container_20ft_tank",
+    "category": "containers",
+    "voxel_size": 0.0625,
+    "agvox_file": "container_20ft_tank.agvox",
+    "agvox_bytes": 24389,
+    "dimensions_vox": [
+      39,
+      42,
+      97
+    ],
+    "dimensions_m": [
+      2.4375,
+      2.625,
+      6.0625
+    ],
+    "local_bounds_vox": [
+      -19,
+      0,
+      -48,
+      20,
+      42,
+      49
+    ],
+    "pivot_vox": [
+      19.5,
+      0.0,
+      48.5
+    ],
+    "pivot_offset_m": [
+      0.0312,
+      0.0,
+      0.0312
+    ],
+    "solid_voxels": 82797,
+    "rle_bytes": 24351,
+    "palette_indices": [
+      93,
+      96,
+      98,
+      100,
+      185,
+      193,
+      207
+    ],
+    "palette_names": [
+      "steel_dark_0",
+      "steel_grey_0",
+      "steel_grey_2",
+      "steel_rust_1",
+      "paint_silver",
+      "paint_police_navy",
+      "marking_yellow"
+    ],
+    "movable_parts": [],
+    "notes": ""
+  },
+  "container_40ft_ever_stuck": {
+    "id": "container_40ft_ever_stuck",
+    "category": "containers",
+    "voxel_size": 0.0625,
+    "agvox_file": "container_40ft_ever_stuck.agvox",
+    "agvox_bytes": 112970,
+    "dimensions_vox": [
+      39,
+      46,
+      196
+    ],
+    "dimensions_m": [
+      2.4375,
+      2.875,
+      12.25
+    ],
+    "local_bounds_vox": [
+      -19,
+      0,
+      -98,
+      20,
+      46,
+      98
+    ],
+    "pivot_vox": [
+      19.5,
+      0.0,
+      98.0
+    ],
+    "pivot_offset_m": [
+      0.0312,
+      0.0,
+      0.0
+    ],
+    "solid_voxels": 63090,
+    "rle_bytes": 112932,
+    "palette_indices": [
+      93,
+      111,
+      112,
+      126,
+      183,
+      185,
+      228
+    ],
+    "palette_names": [
+      "steel_dark_0",
+      "sheet_green_0",
+      "sheet_green_1",
+      "wood_dark_1",
+      "paint_white",
+      "paint_silver",
+      "lam_black"
+    ],
+    "movable_parts": [],
+    "notes": ""
+  },
+  "container_40ft_msg": {
+    "id": "container_40ft_msg",
+    "category": "containers",
+    "voxel_size": 0.0625,
+    "agvox_file": "container_40ft_msg.agvox",
+    "agvox_bytes": 113678,
+    "dimensions_vox": [
+      39,
+      46,
+      196
+    ],
+    "dimensions_m": [
+      2.4375,
+      2.875,
+      12.25
+    ],
+    "local_bounds_vox": [
+      -19,
+      0,
+      -98,
+      20,
+      46,
+      98
+    ],
+    "pivot_vox": [
+      19.5,
+      0.0,
+      98.0
+    ],
+    "pivot_offset_m": [
+      0.0312,
+      0.0,
+      0.0
+    ],
+    "solid_voxels": 61786,
+    "rle_bytes": 113640,
+    "palette_indices": [
+      81,
+      93,
+      94,
+      102,
+      126,
+      185,
+      228
+    ],
+    "palette_names": [
+      "granite_dark_0",
+      "steel_dark_0",
+      "steel_dark_1",
+      "steel_yellow",
+      "wood_dark_1",
+      "paint_silver",
+      "lam_black"
+    ],
+    "movable_parts": [],
+    "notes": ""
+  },
+  "diesel_locomotive": {
+    "id": "diesel_locomotive",
+    "category": "rail",
+    "voxel_size": 0.0625,
+    "agvox_file": "diesel_locomotive.agvox",
+    "agvox_bytes": 139691,
+    "dimensions_vox": [
+      49,
+      74,
+      324
+    ],
+    "dimensions_m": [
+      3.0625,
+      4.625,
+      20.25
+    ],
+    "local_bounds_vox": [
+      -24,
+      0,
+      -162,
+      25,
+      74,
+      162
+    ],
+    "pivot_vox": [
+      24.5,
+      0.0,
+      162.0
+    ],
+    "pivot_offset_m": [
+      0.0312,
+      0.0,
+      0.0
+    ],
+    "solid_voxels": 507886,
+    "rle_bytes": 139653,
+    "palette_indices": [
+      85,
+      93,
+      96,
+      97,
+      98,
+      102,
+      109,
+      116,
+      183,
+      184,
+      198,
+      200,
+      201,
+      205,
+      207,
+      228,
+      236,
+      238
+    ],
+    "palette_names": [
+      "glass_clear",
+      "steel_dark_0",
+      "steel_grey_0",
+      "steel_grey_1",
+      "steel_grey_2",
+      "steel_yellow",
+      "sheet_blue_1",
+      "sheet_white_2",
+      "paint_white",
+      "paint_black",
+      "light_amber",
+      "light_taillight",
+      "light_headlight",
+      "screen_green",
+      "marking_yellow",
+      "lam_black",
+      "lea_black",
+      "pc_black"
+    ],
+    "movable_parts": [
+      {
+        "name": "front_bogie",
+        "type": "bogie",
+        "pivot_m": [
+          0.0,
+          0.5,
+          5.25
+        ]
+      },
+      {
+        "name": "rear_bogie",
+        "type": "bogie",
+        "pivot_m": [
+          0.0,
+          0.5,
+          -5.25
+        ]
+      }
+    ],
+    "notes": ""
+  },
+  "flatcar_single": {
+    "id": "flatcar_single",
+    "category": "rail",
+    "voxel_size": 0.0625,
+    "agvox_file": "flatcar_single.agvox",
+    "agvox_bytes": 166991,
+    "dimensions_vox": [
+      43,
+      70,
+      252
+    ],
+    "dimensions_m": [
+      2.6875,
+      4.375,
+      15.75
+    ],
+    "local_bounds_vox": [
+      -21,
+      0,
+      -126,
+      22,
+      70,
+      126
+    ],
+    "pivot_vox": [
+      21.5,
+      0.0,
+      126.0
+    ],
+    "pivot_offset_m": [
+      0.0312,
+      0.0,
+      0.0
+    ],
+    "solid_voxels": 127592,
+    "rle_bytes": 166953,
+    "palette_indices": [
+      93,
+      96,
+      97,
+      98,
+      111,
+      112,
+      126,
+      182,
+      183,
+      185,
+      207,
+      228
+    ],
+    "palette_names": [
+      "steel_dark_0",
+      "steel_grey_0",
+      "steel_grey_1",
+      "steel_grey_2",
+      "sheet_green_0",
+      "sheet_green_1",
+      "wood_dark_1",
+      "paint_red",
+      "paint_white",
+      "paint_silver",
+      "marking_yellow",
+      "lam_black"
+    ],
+    "movable_parts": [],
+    "notes": ""
+  },
+  "flatcar_double_stack": {
+    "id": "flatcar_double_stack",
+    "category": "rail",
+    "voxel_size": 0.0625,
+    "agvox_file": "flatcar_double_stack.agvox",
+    "agvox_bytes": 295796,
+    "dimensions_vox": [
+      51,
+      94,
+      292
+    ],
+    "dimensions_m": [
+      3.1875,
+      5.875,
+      18.25
+    ],
+    "local_bounds_vox": [
+      -25,
+      0,
+      -146,
+      26,
+      94,
+      146
+    ],
+    "pivot_vox": [
+      25.5,
+      0.0,
+      146.0
+    ],
+    "pivot_offset_m": [
+      0.0312,
+      0.0,
+      0.0
+    ],
+    "solid_voxels": 190322,
+    "rle_bytes": 295758,
+    "palette_indices": [
+      81,
+      93,
+      94,
+      96,
+      97,
+      98,
+      102,
+      126,
+      183,
+      185,
+      191,
+      207,
+      213,
+      228
+    ],
+    "palette_names": [
+      "granite_dark_0",
+      "steel_dark_0",
+      "steel_dark_1",
+      "steel_grey_0",
+      "steel_grey_1",
+      "steel_grey_2",
+      "steel_yellow",
+      "wood_dark_1",
+      "paint_white",
+      "paint_silver",
+      "paint_orange",
+      "marking_yellow",
+      "fuel_amber",
+      "lam_black"
+    ],
+    "movable_parts": [],
+    "notes": ""
+  },
+  "grain_hopper_wagon": {
+    "id": "grain_hopper_wagon",
+    "category": "rail",
+    "voxel_size": 0.0625,
+    "agvox_file": "grain_hopper_wagon.agvox",
+    "agvox_bytes": 129308,
+    "dimensions_vox": [
+      43,
+      72,
+      252
+    ],
+    "dimensions_m": [
+      2.6875,
+      4.5,
+      15.75
+    ],
+    "local_bounds_vox": [
+      -21,
+      0,
+      -126,
+      22,
+      72,
+      126
+    ],
+    "pivot_vox": [
+      21.5,
+      0.0,
+      126.0
+    ],
+    "pivot_offset_m": [
+      0.0312,
+      0.0,
+      0.0
+    ],
+    "solid_voxels": 304058,
+    "rle_bytes": 129270,
+    "palette_indices": [
+      3,
+      27,
+      93,
+      96,
+      97,
+      98,
+      100,
+      109
+    ],
+    "palette_names": [
+      "concrete_light_2",
+      "brick_yellow_2",
+      "steel_dark_0",
+      "steel_grey_0",
+      "steel_grey_1",
+      "steel_grey_2",
+      "steel_rust_1",
+      "sheet_blue_1"
+    ],
+    "movable_parts": [],
+    "notes": ""
+  },
+  "railway_buffer_stop": {
+    "id": "railway_buffer_stop",
+    "category": "rail",
+    "voxel_size": 0.0625,
+    "agvox_file": "railway_buffer_stop.agvox",
+    "agvox_bytes": 7856,
+    "dimensions_vox": [
+      37,
+      38,
+      56
+    ],
+    "dimensions_m": [
+      2.3125,
+      2.375,
+      3.5
+    ],
+    "local_bounds_vox": [
+      -18,
+      0,
+      -24,
+      19,
+      38,
+      32
+    ],
+    "pivot_vox": [
+      18.5,
+      0.0,
+      28.0
+    ],
+    "pivot_offset_m": [
+      0.0312,
+      0.0,
+      0.25
+    ],
+    "solid_voxels": 6808,
+    "rle_bytes": 7818,
+    "palette_indices": [
+      93,
+      96,
+      104,
+      182,
+      183,
+      196
+    ],
+    "palette_names": [
+      "steel_dark_0",
+      "steel_grey_0",
+      "steel_red",
+      "paint_red",
+      "paint_white",
+      "light_red_beacon"
+    ],
+    "movable_parts": [],
+    "notes": ""
+  },
+  "rtg_crane": {
+    "id": "rtg_crane",
+    "category": "cranes",
+    "voxel_size": 0.0625,
+    "agvox_file": "rtg_crane.agvox",
+    "agvox_bytes": 240797,
+    "dimensions_vox": [
+      384,
+      318,
+      156
+    ],
+    "dimensions_m": [
+      24.0,
+      19.875,
+      9.75
+    ],
+    "local_bounds_vox": [
+      -192,
+      0,
+      -80,
+      192,
+      318,
+      76
+    ],
+    "pivot_vox": [
+      192.0,
+      0.0,
+      78.0
+    ],
+    "pivot_offset_m": [
+      0.0,
+      0.0,
+      -0.125
+    ],
+    "solid_voxels": 1126440,
+    "rle_bytes": 240759,
+    "palette_indices": [
+      93,
+      96,
+      97,
+      102,
+      103,
+      173,
+      184,
+      185,
+      191,
+      196,
+      207,
+      228
+    ],
+    "palette_names": [
+      "steel_dark_0",
+      "steel_grey_0",
+      "steel_grey_1",
+      "steel_yellow",
+      "steel_white",
+      "rubber_black",
+      "paint_black",
+      "paint_silver",
+      "paint_orange",
+      "light_red_beacon",
+      "marking_yellow",
+      "lam_black"
+    ],
+    "movable_parts": [
+      {
+        "name": "trolley",
+        "agvox": "rtg_crane_trolley.agvox",
+        "pivot_m": [
+          0.0,
+          19.5,
+          0.0
+        ],
+        "travel_axis": "x",
+        "travel_range_m": [
+          -8.0,
+          8.0
+        ]
+      },
+      {
+        "name": "spreader",
+        "agvox": "rtg_crane_spreader.agvox",
+        "pivot_m": [
+          0.0,
+          8.5,
+          0.0
+        ],
+        "travel_axis": "y",
+        "travel_range_m": [
+          3.0,
+          16.0
+        ]
+      }
+    ],
+    "notes": "Frame + trolley + spreader sub-parts"
+  },
+  "sts_gantry_crane": {
+    "id": "sts_gantry_crane",
+    "category": "cranes",
+    "voxel_size": 0.0625,
+    "agvox_file": "sts_gantry_crane.agvox",
+    "agvox_bytes": 750707,
+    "dimensions_vox": [
+      576,
+      784,
+      360
+    ],
+    "dimensions_m": [
+      36.0,
+      49.0,
+      22.5
+    ],
+    "local_bounds_vox": [
+      -388,
+      0,
+      -180,
+      188,
+      784,
+      180
+    ],
+    "pivot_vox": [
+      288.0,
+      0.0,
+      180.0
+    ],
+    "pivot_offset_m": [
+      -6.25,
+      0.0,
+      0.0
+    ],
+    "solid_voxels": 4059670,
+    "rle_bytes": 750669,
+    "palette_indices": [
+      93,
+      96,
+      97,
+      103,
+      104,
+      186,
+      196,
+      207
+    ],
+    "palette_names": [
+      "steel_dark_0",
+      "steel_grey_0",
+      "steel_grey_1",
+      "steel_white",
+      "steel_red",
+      "paint_blue",
+      "light_red_beacon",
+      "marking_yellow"
+    ],
+    "movable_parts": [
+      {
+        "name": "boom",
+        "agvox": "sts_gantry_crane_boom.agvox",
+        "pivot_m": [
+          11.0,
+          32.0,
+          0.0
+        ],
+        "hinge_axis": "z",
+        "hinge_deg_range": [
+          0.0,
+          80.0
+        ]
+      },
+      {
+        "name": "trolley",
+        "agvox": "sts_gantry_crane_trolley.agvox",
+        "pivot_m": [
+          24.0,
+          34.75,
+          0.0
+        ],
+        "travel_axis": "x",
+        "travel_range_m": [
+          -20.0,
+          36.0
+        ]
+      },
+      {
+        "name": "spreader",
+        "agvox": "sts_gantry_crane_spreader.agvox",
+        "pivot_m": [
+          24.0,
+          21.0,
+          0.0
+        ],
+        "travel_axis": "y",
+        "travel_range_m": [
+          2.0,
+          30.0
+        ]
+      }
+    ],
+    "notes": "Frame + hinged boom + trolley + spreader"
+  },
+  "container_ship_ever_stuck": {
+    "id": "container_ship_ever_stuck",
+    "category": "maritime",
+    "voxel_size": 0.125,
+    "agvox_file": "container_ship_ever_stuck.agvox",
+    "agvox_bytes": 2135645,
+    "dimensions_vox": [
+      161,
+      247,
+      842
+    ],
+    "dimensions_m": [
+      20.125,
+      30.875,
+      105.25
+    ],
+    "local_bounds_vox": [
+      -80,
+      -22,
+      -412,
+      81,
+      225,
+      430
+    ],
+    "pivot_vox": [
+      80.5,
+      22.0,
+      421.0
+    ],
+    "pivot_offset_m": [
+      0.0625,
+      0.0,
+      1.125
+    ],
+    "solid_voxels": 5911793,
+    "rle_bytes": 2135607,
+    "palette_indices": [
+      17,
+      18,
+      60,
+      85,
+      86,
+      93,
+      96,
+      100,
+      102,
+      105,
+      106,
+      111,
+      112,
+      117,
+      118,
+      119,
+      121,
+      183,
+      191,
+      193,
+      196,
+      197,
+      201,
+      213
+    ],
+    "palette_names": [
+      "brick_red_0",
+      "brick_red_1",
+      "stucco_ext_white_3",
+      "glass_clear",
+      "glass_blue",
+      "steel_dark_0",
+      "steel_grey_0",
+      "steel_rust_1",
+      "steel_yellow",
+      "sheet_grey_0",
+      "sheet_grey_1",
+      "sheet_green_0",
+      "sheet_green_1",
+      "container_blue",
+      "container_red",
+      "container_orange",
+      "container_white",
+      "paint_white",
+      "paint_orange",
+      "paint_police_navy",
+      "light_red_beacon",
+      "light_green",
+      "light_headlight",
+      "fuel_amber"
+    ],
+    "movable_parts": [],
+    "notes": "EVER-STUCK teal container ship (Y=0 waterline)"
+  },
+  "bulk_carrier_msg": {
+    "id": "bulk_carrier_msg",
+    "category": "maritime",
+    "voxel_size": 0.125,
+    "agvox_file": "bulk_carrier_msg.agvox",
+    "agvox_bytes": 838799,
+    "dimensions_vox": [
+      156,
+      199,
+      776
+    ],
+    "dimensions_m": [
+      19.5,
+      24.875,
+      97.0
+    ],
+    "local_bounds_vox": [
+      -69,
+      -20,
+      -384,
+      87,
+      179,
+      392
+    ],
+    "pivot_vox": [
+      78.0,
+      20.0,
+      388.0
+    ],
+    "pivot_offset_m": [
+      1.125,
+      0.0,
+      0.5
+    ],
+    "solid_voxels": 1782768,
+    "rle_bytes": 838761,
+    "palette_indices": [
+      17,
+      18,
+      27,
+      60,
+      81,
+      85,
+      86,
+      93,
+      94,
+      95,
+      96,
+      98,
+      102,
+      103,
+      105,
+      183,
+      184,
+      191,
+      196,
+      197,
+      201,
+      207
+    ],
+    "palette_names": [
+      "brick_red_0",
+      "brick_red_1",
+      "brick_yellow_2",
+      "stucco_ext_white_3",
+      "granite_dark_0",
+      "glass_clear",
+      "glass_blue",
+      "steel_dark_0",
+      "steel_dark_1",
+      "steel_dark_2",
+      "steel_grey_0",
+      "steel_grey_2",
+      "steel_yellow",
+      "steel_white",
+      "sheet_grey_0",
+      "paint_white",
+      "paint_black",
+      "paint_orange",
+      "light_red_beacon",
+      "light_green",
+      "light_headlight",
+      "marking_yellow"
+    ],
+    "movable_parts": [],
+    "notes": "MSG Maybe Safe Cargo bulk ship (Y=0 waterline)"
+  },
+  "harbor_tugboat": {
+    "id": "harbor_tugboat",
+    "category": "maritime",
+    "voxel_size": 0.0625,
+    "agvox_file": "harbor_tugboat.agvox",
+    "agvox_bytes": 509627,
+    "dimensions_vox": [
+      160,
+      229,
+      390
+    ],
+    "dimensions_m": [
+      10.0,
+      14.3125,
+      24.375
+    ],
+    "local_bounds_vox": [
+      -80,
+      -32,
+      -192,
+      80,
+      197,
+      198
+    ],
+    "pivot_vox": [
+      80.0,
+      32.0,
+      195.0
+    ],
+    "pivot_offset_m": [
+      0.0,
+      0.0,
+      0.1875
+    ],
+    "solid_voxels": 1033979,
+    "rle_bytes": 509589,
+    "palette_indices": [
+      17,
+      60,
+      85,
+      93,
+      96,
+      102,
+      104,
+      105,
+      111,
+      173,
+      183,
+      196,
+      197,
+      201
+    ],
+    "palette_names": [
+      "brick_red_0",
+      "stucco_ext_white_3",
+      "glass_clear",
+      "steel_dark_0",
+      "steel_grey_0",
+      "steel_yellow",
+      "steel_red",
+      "sheet_grey_0",
+      "sheet_green_0",
+      "rubber_black",
+      "paint_white",
+      "light_red_beacon",
+      "light_green",
+      "light_headlight"
+    ],
+    "movable_parts": [],
+    "notes": "Azimuth harbor tugboat (Y=0 waterline)"
+  },
+  "floating_crane_barge": {
+    "id": "floating_crane_barge",
+    "category": "maritime",
+    "voxel_size": 0.0625,
+    "agvox_file": "floating_crane_barge.agvox",
+    "agvox_bytes": 515303,
+    "dimensions_vox": [
+      392,
+      388,
+      512
+    ],
+    "dimensions_m": [
+      24.5,
+      24.25,
+      32.0
+    ],
+    "local_bounds_vox": [
+      -112,
+      -24,
+      -256,
+      280,
+      364,
+      256
+    ],
+    "pivot_vox": [
+      196.0,
+      24.0,
+      256.0
+    ],
+    "pivot_offset_m": [
+      5.25,
+      0.0,
+      0.0
+    ],
+    "solid_voxels": 2931764,
+    "rle_bytes": 515265,
+    "palette_indices": [
+      10,
+      17,
+      85,
+      93,
+      102,
+      121,
+      126,
+      184,
+      191,
+      207
+    ],
+    "palette_names": [
+      "concrete_dark_1",
+      "brick_red_0",
+      "glass_clear",
+      "steel_dark_0",
+      "steel_yellow",
+      "container_white",
+      "wood_dark_1",
+      "paint_black",
+      "paint_orange",
+      "marking_yellow"
+    ],
+    "movable_parts": [],
+    "notes": "Industrial floating crane barge (Y=0 waterline)"
+  },
+  "nav_buoy_red": {
+    "id": "nav_buoy_red",
+    "category": "maritime",
+    "voxel_size": 0.0625,
+    "agvox_file": "nav_buoy_red.agvox",
+    "agvox_bytes": 8129,
+    "dimensions_vox": [
+      32,
+      80,
+      32
+    ],
+    "dimensions_m": [
+      2.0,
+      5.0,
+      2.0
+    ],
+    "local_bounds_vox": [
+      -16,
+      -24,
+      -16,
+      16,
+      56,
+      16
+    ],
+    "pivot_vox": [
+      16.0,
+      24.0,
+      16.0
+    ],
+    "pivot_offset_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "solid_voxels": 23320,
+    "rle_bytes": 8091,
+    "palette_indices": [
+      93,
+      182,
+      196
+    ],
+    "palette_names": [
+      "steel_dark_0",
+      "paint_red",
+      "light_red_beacon"
+    ],
+    "movable_parts": [],
+    "notes": ""
+  },
+  "nav_buoy_green": {
+    "id": "nav_buoy_green",
+    "category": "maritime",
+    "voxel_size": 0.0625,
+    "agvox_file": "nav_buoy_green.agvox",
+    "agvox_bytes": 8129,
+    "dimensions_vox": [
+      32,
+      80,
+      32
+    ],
+    "dimensions_m": [
+      2.0,
+      5.0,
+      2.0
+    ],
+    "local_bounds_vox": [
+      -16,
+      -24,
+      -16,
+      16,
+      56,
+      16
+    ],
+    "pivot_vox": [
+      16.0,
+      24.0,
+      16.0
+    ],
+    "pivot_offset_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "solid_voxels": 23320,
+    "rle_bytes": 8091,
+    "palette_indices": [
+      93,
+      188,
+      197
+    ],
+    "palette_names": [
+      "steel_dark_0",
+      "paint_green",
+      "light_green"
+    ],
+    "movable_parts": [],
+    "notes": ""
+  }
+}

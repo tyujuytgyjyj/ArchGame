@@ -1,0 +1,71 @@
+{
+  "id": "harbor_tugboat",
+  "category": "maritime",
+  "voxel_size": 0.0625,
+  "agvox_file": "harbor_tugboat.agvox",
+  "agvox_bytes": 509627,
+  "dimensions_vox": [
+    160,
+    229,
+    390
+  ],
+  "dimensions_m": [
+    10.0,
+    14.3125,
+    24.375
+  ],
+  "local_bounds_vox": [
+    -80,
+    -32,
+    -192,
+    80,
+    197,
+    198
+  ],
+  "pivot_vox": [
+    80.0,
+    32.0,
+    195.0
+  ],
+  "pivot_offset_m": [
+    0.0,
+    0.0,
+    0.1875
+  ],
+  "solid_voxels": 1033979,
+  "rle_bytes": 509589,
+  "palette_indices": [
+    17,
+    60,
+    85,
+    93,
+    96,
+    102,
+    104,
+    105,
+    111,
+    173,
+    183,
+    196,
+    197,
+    201
+  ],
+  "palette_names": [
+    "brick_red_0",
+    "stucco_ext_white_3",
+    "glass_clear",
+    "steel_dark_0",
+    "steel_grey_0",
+    "steel_yellow",
+    "steel_red",
+    "sheet_grey_0",
+    "sheet_green_0",
+    "rubber_black",
+    "paint_white",
+    "light_red_beacon",
+    "light_green",
+    "light_headlight"
+  ],
+  "movable_parts": [],
+  "notes": "Azimuth harbor tugboat (Y=0 waterline)"
+}

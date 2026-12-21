@@ -1602,7 +1602,7 @@ VSOut VSMain(VSIn i) {
 float4 PSMain(VSOut i) : SV_Target {
     float3 col = (i.flags & 1u) ? i.c.rgb * 6 : shade(i.c.rgb, normalize(i.n), 0.85, i.wp);
     col = applyFog(col, i.wp);
-    return float4(col, 1);
+    return float4(col, i.c.a);
 }
 )HLSL";
 

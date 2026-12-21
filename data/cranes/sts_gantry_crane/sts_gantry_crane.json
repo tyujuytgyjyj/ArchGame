@@ -1,0 +1,102 @@
+{
+  "id": "sts_gantry_crane",
+  "category": "cranes",
+  "voxel_size": 0.0625,
+  "agvox_file": "sts_gantry_crane.agvox",
+  "agvox_bytes": 750707,
+  "dimensions_vox": [
+    576,
+    784,
+    360
+  ],
+  "dimensions_m": [
+    36.0,
+    49.0,
+    22.5
+  ],
+  "local_bounds_vox": [
+    -388,
+    0,
+    -180,
+    188,
+    784,
+    180
+  ],
+  "pivot_vox": [
+    288.0,
+    0.0,
+    180.0
+  ],
+  "pivot_offset_m": [
+    -6.25,
+    0.0,
+    0.0
+  ],
+  "solid_voxels": 4059670,
+  "rle_bytes": 750669,
+  "palette_indices": [
+    93,
+    96,
+    97,
+    103,
+    104,
+    186,
+    196,
+    207
+  ],
+  "palette_names": [
+    "steel_dark_0",
+    "steel_grey_0",
+    "steel_grey_1",
+    "steel_white",
+    "steel_red",
+    "paint_blue",
+    "light_red_beacon",
+    "marking_yellow"
+  ],
+  "movable_parts": [
+    {
+      "name": "boom",
+      "agvox": "sts_gantry_crane_boom.agvox",
+      "pivot_m": [
+        11.0,
+        32.0,
+        0.0
+      ],
+      "hinge_axis": "z",
+      "hinge_deg_range": [
+        0.0,
+        80.0
+      ]
+    },
+    {
+      "name": "trolley",
+      "agvox": "sts_gantry_crane_trolley.agvox",
+      "pivot_m": [
+        24.0,
+        34.75,
+        0.0
+      ],
+      "travel_axis": "x",
+      "travel_range_m": [
+        -20.0,
+        36.0
+      ]
+    },
+    {
+      "name": "spreader",
+      "agvox": "sts_gantry_crane_spreader.agvox",
+      "pivot_m": [
+        24.0,
+        21.0,
+        0.0
+      ],
+      "travel_axis": "y",
+      "travel_range_m": [
+        2.0,
+        30.0
+      ]
+    }
+  ],
+  "notes": "Frame + hinged boom + trolley + spreader"
+}

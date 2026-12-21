@@ -1,0 +1,68 @@
+{
+  "chassis": {
+    "file": "chassis.agvox"
+  },
+  "hitch": {
+    "kingpin_pos": [
+      0.0,
+      1.25,
+      6.2
+    ]
+  },
+  "driver_exit": [
+    -2.8,
+    0.25,
+    0.0
+  ],
+  "wheels": [
+    {
+      "name": "wheel_tfl",
+      "file": "wheel_tfl.agvox",
+      "pos": [
+        -1.1,
+        0.5,
+        -3.9
+      ],
+      "radius": 0.5,
+      "steerable": false,
+      "driven": false
+    },
+    {
+      "name": "wheel_tfr",
+      "file": "wheel_tfr.agvox",
+      "pos": [
+        1.1,
+        0.5,
+        -3.9
+      ],
+      "radius": 0.5,
+      "steerable": false,
+      "driven": false
+    },
+    {
+      "name": "wheel_tbl",
+      "file": "wheel_tbl.agvox",
+      "pos": [
+        -1.1,
+        0.5,
+        -5.3
+      ],
+      "radius": 0.5,
+      "steerable": false,
+      "driven": false
+    },
+    {
+      "name": "wheel_tbr",
+      "file": "wheel_tbr.agvox",
+      "pos": [
+        1.1,
+        0.5,
+        -5.3
+      ],
+      "radius": 0.5,
+      "steerable": false,
+      "driven": false
+    }
+  ],
+  "joints": []
+}
