@@ -1,0 +1,82 @@
+{
+  "id": "chassis_trailer",
+  "category": "vehicles",
+  "voxel_size": 0.03125,
+  "agvox_file": "chassis_trailer.agvox",
+  "agvox_bytes": 156467,
+  "dimensions_vox": [
+    80,
+    45,
+    401
+  ],
+  "dimensions_m": [
+    2.5,
+    1.4062,
+    12.5312
+  ],
+  "local_bounds_vox": [
+    -40,
+    0,
+    -203,
+    40,
+    45,
+    198
+  ],
+  "pivot_vox": [
+    40.0,
+    0.0,
+    200.5
+  ],
+  "pivot_offset_m": [
+    0.0,
+    0.0,
+    -0.0781
+  ],
+  "solid_voxels": 207164,
+  "rle_bytes": 156429,
+  "palette_indices": [
+    93,
+    96,
+    102,
+    103,
+    173,
+    182,
+    185,
+    200,
+    207,
+    228
+  ],
+  "palette_names": [
+    "steel_dark_0",
+    "steel_grey_0",
+    "steel_yellow",
+    "steel_white",
+    "rubber_black",
+    "paint_red",
+    "paint_silver",
+    "light_taillight",
+    "marking_yellow",
+    "lam_black"
+  ],
+  "movable_parts": [
+    {
+      "name": "kingpin",
+      "type": "hitch",
+      "pivot_m": [
+        0.0,
+        0.78,
+        5.25
+      ]
+    },
+    {
+      "name": "container_mount",
+      "type": "cargo_mount",
+      "pivot_m": [
+        0.0,
+        1.375,
+        0.0
+      ]
+    }
+  ],
+  "notes": "Monolithic fallback"
+}

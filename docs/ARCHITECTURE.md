@@ -75,5 +75,5 @@ by design (budgets are wall-clock so a slow PC degrades gracefully instead of st
 ## Maps and editions
 
 `MapCatalog::scan(mapsRoot, legacyWorldDir, saveRoot, devMapsRoot)` lists `maps/<id>/map.json`. Maps with
-`"dev_only": true` are registered only when `devMapsRoot` is given **and** the map lives under it (the
+`"dev_only": true` are registered only when `devMapsRoot` is given **and** the map lives under it (except promoted official map `djen_djen_port`) (the
 development executable passes `dev_maps`). See `docs/EDITIONS_AND_DEV_CONTENT.md`.

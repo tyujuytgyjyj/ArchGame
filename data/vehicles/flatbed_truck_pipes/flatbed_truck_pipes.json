@@ -1,0 +1,91 @@
+{
+  "id": "flatbed_truck_pipes",
+  "category": "vehicles",
+  "voxel_size": 0.03125,
+  "agvox_file": "flatbed_truck_pipes.agvox",
+  "agvox_bytes": 427097,
+  "dimensions_vox": [
+    96,
+    102,
+    307
+  ],
+  "dimensions_m": [
+    3.0,
+    3.1875,
+    9.5938
+  ],
+  "local_bounds_vox": [
+    -48,
+    0,
+    -155,
+    48,
+    102,
+    152
+  ],
+  "pivot_vox": [
+    48.0,
+    0.0,
+    153.5
+  ],
+  "pivot_offset_m": [
+    0.0,
+    0.0,
+    -0.0469
+  ],
+  "solid_voxels": 623264,
+  "rle_bytes": 427059,
+  "palette_indices": [
+    85,
+    93,
+    96,
+    100,
+    103,
+    115,
+    117,
+    119,
+    123,
+    126,
+    173,
+    185,
+    198,
+    200,
+    201,
+    228,
+    236,
+    238,
+    240
+  ],
+  "palette_names": [
+    "glass_clear",
+    "steel_dark_0",
+    "steel_grey_0",
+    "steel_rust_1",
+    "steel_white",
+    "sheet_white_1",
+    "container_blue",
+    "container_orange",
+    "wood_light_1",
+    "wood_dark_1",
+    "rubber_black",
+    "paint_silver",
+    "light_amber",
+    "light_taillight",
+    "light_headlight",
+    "lam_black",
+    "lea_black",
+    "pc_black",
+    "pc_grey"
+  ],
+  "movable_parts": [
+    {
+      "name": "front_wheels",
+      "type": "wheel_steer",
+      "pivot_m": [
+        0.0,
+        0.5,
+        3.19
+      ]
+    }
+  ],
+  "notes": "Monolithic fallback"
+}

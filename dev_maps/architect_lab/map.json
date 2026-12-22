@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "id": "architect_lab",
-  "display_name": "DEV Architect Lab \u2014 Oran Yugoslav R+9 (Interactive)",
-  "description": "DEV-ONLY Oran ZHUN Yugoslav-era R+9 tower with embedded voxel smart sliding entrance door, 41 hinged doors, openable windows, anchored ceiling lamps & wall switches driven by Lua scripts on a 120m x 120m 4-layer voxel ground.",
+  "display_name": "Oran Tower",
+  "description": "Nine-story tower with interior rooms and interactive doors.",
   "dev_only": true,
   "hidden": false,
   "size_meters": 512,

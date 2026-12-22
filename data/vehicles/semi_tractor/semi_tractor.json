@@ -1,0 +1,113 @@
+{
+  "id": "semi_tractor",
+  "category": "vehicles",
+  "voxel_size": 0.03125,
+  "agvox_file": "semi_tractor.agvox",
+  "agvox_bytes": 178211,
+  "dimensions_vox": [
+    98,
+    112,
+    202
+  ],
+  "dimensions_m": [
+    3.0625,
+    3.5,
+    6.3125
+  ],
+  "local_bounds_vox": [
+    -49,
+    0,
+    -99,
+    49,
+    112,
+    103
+  ],
+  "pivot_vox": [
+    49.0,
+    0.0,
+    101.0
+  ],
+  "pivot_offset_m": [
+    0.0,
+    0.0,
+    0.0625
+  ],
+  "solid_voxels": 367067,
+  "rle_bytes": 178173,
+  "palette_indices": [
+    85,
+    93,
+    96,
+    98,
+    103,
+    115,
+    173,
+    182,
+    183,
+    185,
+    198,
+    200,
+    201,
+    205,
+    207,
+    228,
+    235,
+    236,
+    238,
+    240,
+    255
+  ],
+  "palette_names": [
+    "glass_clear",
+    "steel_dark_0",
+    "steel_grey_0",
+    "steel_grey_2",
+    "steel_white",
+    "sheet_white_1",
+    "rubber_black",
+    "paint_red",
+    "paint_white",
+    "paint_silver",
+    "light_amber",
+    "light_taillight",
+    "light_headlight",
+    "screen_green",
+    "marking_yellow",
+    "lam_black",
+    "lea_brown",
+    "lea_black",
+    "pc_black",
+    "pc_grey",
+    "mirror"
+  ],
+  "movable_parts": [
+    {
+      "name": "front_wheels",
+      "type": "wheel_steer",
+      "pivot_m": [
+        0.0,
+        0.5,
+        1.78
+      ]
+    },
+    {
+      "name": "rear_wheels",
+      "type": "wheel_drive",
+      "pivot_m": [
+        0.0,
+        0.5,
+        -1.72
+      ]
+    },
+    {
+      "name": "fifth_wheel",
+      "type": "hitch",
+      "pivot_m": [
+        0.0,
+        1.25,
+        -1.72
+      ]
+    }
+  ],
+  "notes": "Monolithic fallback"
+}

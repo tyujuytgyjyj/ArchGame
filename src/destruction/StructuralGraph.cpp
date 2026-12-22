@@ -69,8 +69,8 @@ inline uint64_t cellKey2D(int cx, int cz) {
 }
 
 inline float structuralBudgetMs(int quality) {
-    // Strictly within the existing Destruction Quality per-frame budgets
-    static const float kMs[4] = {0.0f, 1.5f, 3.0f, 5.0f};
+    // Phase 14: tighter main-thread cap so rapid explosions never stall a 60 FPS frame
+    static const float kMs[4] = {0.0f, 1.0f, 1.8f, 2.5f};
     return kMs[std::clamp(quality, 0, 3)];
 }
 
@@ -1543,15 +1543,18 @@ void StructuralManager::update(float dt, std::vector<StructuralFailRequest>& out
 
     integrateBuiltGraphs();
 
-    // 1. Time-sliced incremental re-solve of dirty building graphs
+    // 1. Time-sliced incremental re-solve of dirty building graphs (capped per frame in realtime mode)
+    int solvedThisFrame = 0;
+    const int maxSolvesPerFrame = deterministic_ ? 1024 : 2;
     while (!dirtyQueue_.empty()) {
         uint32_t id = dirtyQueue_.back();
         dirtyQueue_.pop_back();
         auto it = graphs_.find(id);
         if (it != graphs_.end() && it->second->dirty) {
             refreshDamageAndSolve(*it->second, it->second->silentMode, outFails);
+            ++solvedThisFrame;
         }
-        if (nowSeconds() > deadline) break;
+        if (solvedThisFrame >= maxSolvesPerFrame || nowSeconds() > deadline) break;
     }
 
     // 2. Step pre-failure timers (0.3..2.0 s buildup: creaks, dust trickle, light shake -> detach)

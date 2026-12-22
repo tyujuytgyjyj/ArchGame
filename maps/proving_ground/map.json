@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "proving_ground",
   "display_name": "Proving Ground",
-  "description": "Tutorial range: movement yard, weapons range, demolition pavilion, test pool, shore pad and airstrip.",
+  "description": "Test range for movement, weapons, demolition, and vehicles.",
   "hidden": true,
   "size_meters": 2048,
   "difficulty": "Tutorial",
@@ -156,5 +156,6 @@
     "silver_seconds": 1500.0,
     "bronze_seconds": 2400.0
   },
-  "objectives": []
+  "objectives": [],
+  "dev_only": false
 }

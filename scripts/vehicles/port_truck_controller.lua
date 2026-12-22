@@ -14,6 +14,8 @@ local LABELS = {
   flatbed_truck_crates = "Flatbed Truck (Crates)",
   chassis_trailer      = "Container Trailer",
   man_tgx_trailer      = "MAN TGX Trailer",
+  forklift_big         = "Heavy Forklift",
+  telehandler          = "Telehandler",
 }
 
 function PortTruck.label(t)

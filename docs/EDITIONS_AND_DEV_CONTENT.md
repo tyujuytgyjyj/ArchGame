@@ -16,8 +16,8 @@ else asks the running object: `Game::devEdition()` is `!devMapsRoot_.empty()`.
 
 | | Official | Development |
 |---|---|---|
-| `dev_maps/` scanned | no | yes |
-| Maps tagged `"dev_only": true` | refused with a warning | registered (sorted last, tagged DEV ONLY) |
+| `dev_maps/` scanned | promoted official maps only (`djen_djen_port`) | yes |
+| Maps tagged `"dev_only": true` | refused with a warning (except promoted `djen_djen_port`) | registered (sorted last, tagged DEV ONLY) |
 | Main menu | Play, Sandbox, Maps, Tutorial; Options, Exit | + Destruction Lab tile, Dev tools pill, "Development build" chip |
 | Options tabs | Video, Audio, Controls, Gameplay, Effects, Destruction | + Debug, full SICD (replaces Destruction) |
 | Package contents | no `dev_maps/`, no lab files | `dev_maps/destruction_lab/` included |
@@ -31,12 +31,12 @@ dev-only.
 Four independent layers keep the lab out of the official edition:
 
 1. **Registration** (`MapCatalog::scan`): a `dev_only` map is registered only when `devMapsRoot` is non-empty
-   **and** the map comes from that root. A `dev_only` map found anywhere else (for example copied into
-   `maps/`) is refused with `development-only map '<id>' not registered (not a development build)`. An
-   unflagged map inside the dev root is refused too.
-2. **Direct load** (`Game::start`): a `world/map.json` marked `dev_only` in a non-dev build is rejected
-   *before* the catalog scan and the world directory resets to `world`, so a command-line argument or the
-   legacy `world/` fallback cannot open it.
+   **and** the map comes from that root. Exception: `djen_djen_port` (`Djen Djen Port`) is promoted into the
+   official catalog from either `maps/` or `dev_maps/`. Any other `dev_only` map found outside the dev root
+   is refused with `development-only map '<id>' not registered (not a development build)`. An unflagged map
+   inside the dev root (other than `djen_djen_port`) is refused too.
+2. **Direct load** (`Game::start`): a `world/map.json` marked `dev_only` (except `djen_djen_port`) in a
+   non-dev build is rejected *before* the catalog scan and the world directory resets to `world`.
 3. **Build config**: the dev root is a compile-time opt-in on `archgame_dev` only.
 4. **Packaging** (`tools/package/package_build.py`): builds each package from an allow-list, then *verifies*
    the official tree contains no `dev_maps/`, no file named like the lab, no `map.json` with `dev_only`, and

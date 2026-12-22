@@ -88,7 +88,7 @@ void Game::start(const std::string& worldDir, const std::string& settingsPath, b
         world::MapInfo peek;
         std::string perr;
         std::filesystem::path pj = std::filesystem::path(worldDir_) / "map.json";
-        if (std::filesystem::exists(pj, ec0) && world::parseMapJson(pj.string(), peek, perr) && peek.devOnly && !devEdition()) {
+        if (std::filesystem::exists(pj, ec0) && world::parseMapJson(pj.string(), peek, perr) && peek.devOnly && !devEdition() && peek.id != "djen_djen_port") {
             logf("map '%s' is development-only content: refused (not a development build)", peek.id.c_str());
             worldDir_ = "world";
         }
@@ -169,9 +169,10 @@ void Game::beginLoading() {
 void Game::onLoaded() {
     if (loader_.joinable()) loader_.join();
     Simulation& S = *sim_;
-    const bool pureDev = (devEdition() && activeMap_.devOnly && activeMap_.pureVoxelTerrain);
+    const bool isPortOrDev = (activeMap_.id == "djen_djen_port") || (devEdition() && activeMap_.devOnly);
+    const bool pureDev = (isPortOrDev && activeMap_.pureVoxelTerrain);
     pureDevPrefabsLoaded_ = false;
-    if (devEdition() && activeMap_.devOnly && !worldDir_.empty()) {
+    if (isPortOrDev && !worldDir_.empty()) {
         world::PrefabLoadStats pst;
         std::string perr;
         if (world::loadMapPrefabs(worldDir_, S.data(), pureDev, pst, perr)) {
@@ -200,7 +201,7 @@ void Game::onLoaded() {
     scripts_->onLog = [](const std::string& m) { logf("script: %s", m.c_str()); };
     scripts_->init("scripts");
     doors_ = std::make_unique<DoorSystem>(S.voxels(), S.physics(), S.destruction(), &S.volumeSmoke(), scripts_.get());
-    if (devEdition() && activeMap_.devOnly && !worldDir_.empty()) {
+    if (isPortOrDev && !worldDir_.empty()) {
         std::filesystem::path mp = std::filesystem::path(worldDir_) / "building_entities.manifest";
         std::error_code ecBe;
         if (std::filesystem::exists(mp, ecBe)) {
@@ -251,7 +252,7 @@ void Game::onLoaded() {
     }
     campaign_.init(S.data().missionSites, "world_save/profile.sav");
     logf("init: vehicles...");
-    vehicles_.init(meshBank_, modelPak_, sim_.get(), spawn_.feet, activeMap_.spawnIcbm, activeMap_.hasIcbmPos ? &activeMap_.icbmPos : nullptr, devEdition() && activeMap_.devOnly && activeMap_.pureVoxelTerrain);
+    vehicles_.init(meshBank_, modelPak_, sim_.get(), spawn_.feet, activeMap_.spawnIcbm, activeMap_.hasIcbmPos ? &activeMap_.icbmPos : nullptr, isPortOrDev && activeMap_.pureVoxelTerrain);
     logf("init: bots...");
     bots_.init(meshBank_);
     logf("init: aircraft...");
@@ -427,8 +428,12 @@ void Game::setPaused(bool p) {
 }
 
 void Game::hint(const std::string& s, float seconds) {
+    if (portEntities_.isOccupied() && s.rfind("WASD Drive", 0) == 0) return;  // Phase 13: never duplicate live driving bar
+    for (auto& h : hints_) {
+        if (h.first == s) { h.second = seconds; return; }
+    }
     hints_.push_back({s, seconds});
-    if (hints_.size() > 4) hints_.erase(hints_.begin());
+    if (hints_.size() > 2) hints_.erase(hints_.begin());
 }
 
 void Game::shake(float amount) { trauma_ = std::min(1.0f, trauma_ + amount * settings_.gameplay.cameraShake / 100.0f); }
@@ -813,7 +818,7 @@ void Game::updatePlaying(float dt, Input& in) {
                                shake(std::min(0.35f, impactSpeed * 0.022f));
                                if (sim_ && isWorldVoxel && impactSpeed >= 2.5f) {
                                    int removed = 0;
-                                   const float momentum = impactSpeed * 12.0f;  // heavy port truck momentum (plows through walls!)
+                                   const float momentum = impactSpeed * 16.5f;  // heavy Teardown truck/forklift momentum (snaps poles & walls!)
                                    return sim_->destruction().vehicleRam(hitPos, moveDir, rightVec, halfW * 0.95f, 2.4f, momentum, removed);
                                }
                                return 0.0f;
@@ -829,7 +834,15 @@ void Game::updatePlaying(float dt, Input& in) {
                                const Vec3 vel = moveDir * pushSpeed + Vec3(0.0f, std::min(3.5f, impactSpeed * 0.18f), 0.0f);
                                const Vec3 spinAxis(-moveDir.z, 0.35f, moveDir.x);
                                const Vec3 angVel = spinAxis * std::clamp(impactSpeed * 0.18f * (1.0f - keepFrac + 0.3f), 0.25f, 3.2f);
-                               if (props_.convert(propIndex, sim_->destruction(), sim_->physics(), vel, angVel) != 0) {
+                               if (uint32_t bodyId = props_.convert(propIndex, sim_->destruction(), sim_->physics(), vel, angVel); bodyId != 0) {
+                                   // Instant directional voxel tunnel carved along impact direction (shaped to hit vector, zero stall!)
+                                   const float dentRadius = std::clamp(0.55f + impactSpeed * 0.07f, 0.60f, 1.35f);
+                                   const float dentPower  = std::clamp(1.15f + impactSpeed * 0.12f, 1.20f, 2.40f);
+                                   sim_->destruction().damageBody(bodyId, hitPos, dentRadius, dentPower);
+                                   sim_->destruction().damageBody(bodyId, hitPos + moveDir * 0.45f, dentRadius * 0.90f, dentPower * 0.95f);
+                                   if (impactSpeed >= 4.0f) {
+                                       sim_->destruction().damageBody(bodyId, hitPos + moveDir * 0.95f, dentRadius * 0.78f, dentPower * 0.85f);
+                                   }
                                    if (audio_) audio_->play(SND_IMPACT_HEAVY, hitPos, std::min(1.5f, 0.4f + impactSpeed * 0.07f), 0.78f, SndCat::Effects, 20.0f);
                                    shake(std::min(0.40f, impactSpeed * 0.025f));
                                    return keepFrac;
@@ -1753,11 +1766,11 @@ void Game::buildFrame(float) {
             ++added;
         }
     }
-    const bool pureDevFrame = (devEdition() && activeMap_.devOnly && activeMap_.pureVoxelTerrain);
+    const bool pureDevFrame = (((activeMap_.id == "djen_djen_port") || (devEdition() && activeMap_.devOnly)) && activeMap_.pureVoxelTerrain);
     F.props.clear();
     if (!pureDevFrame || pureDevPrefabsLoaded_) {
         props_.visible(camPos_, std::min((float)settings_.video.farDistance, 350.0f), F.props);
-        portEntities_.emitArticulatedDraws(F.props);
+        portEntities_.emitArticulatedDraws(F.props, props_);
     }
     F.furniture.clear();
     if (!pureDevFrame && settings_.gameplay.interiorDetail > 0) {

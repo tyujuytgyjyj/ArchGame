@@ -293,8 +293,12 @@ void Game::updateRockets(float dt) {
                 particles_.splash(Vec3(r.p.x, sim_->data().terrain.seaLevel, r.p.z), 3.0f);
                 audio_->play(SND_SPLASH, r.p, 1.2f);
             }
-            if (int pi = props_.instanceFromUserData(h.body); pi >= 0)
-                props_.convert((uint32_t)pi, sim_->destruction(), sim_->physics(), normalize(r.v) * 15.0f, rng_.unitSphere() * 3.0f);
+            if (int pi = props_.instanceFromUserData(h.body); pi >= 0) {
+                if (props_.isLargeDestructible(props_.tmplOf((uint32_t)pi)))
+                    props_.carveAt((uint32_t)pi, h.point, 1.85f, 1.25f, sim_->destruction(), sim_->physics());
+                else
+                    props_.convert((uint32_t)pi, sim_->destruction(), sim_->physics(), normalize(r.v) * 15.0f, rng_.unitSphere() * 3.0f);
+            }
             else if (uint64_t fk = interiors_.itemKeyFromUserData(h.body); fk != 0)
                 interiors_.bulletHit(h.point, normalize(r.v), 12000.0f, sim_->destruction(), sim_->physics(), settings_, fk);
             explodeAt(at, 2.3f, 1.15f);
@@ -357,7 +361,10 @@ void Game::fireRifle() {
         D.damageBody(b->id, h.point + dir * 0.1f, 0.15f, 0.35f);
         particles_.dust(h.point, 0.2f, rgba(0.6f, 0.6f, 0.6f, 1), 2);
     } else if (int pi = props_.instanceFromUserData(h.body); pi >= 0) {
-        props_.convert((uint32_t)pi, D, sim_->physics(), dir * 2.0f, rng_.unitSphere());
+        if (props_.isLargeDestructible(props_.tmplOf((uint32_t)pi)))
+            props_.carveAt((uint32_t)pi, h.point + dir * 0.08f, 0.30f, 0.8f, D, sim_->physics());
+        else
+            props_.convert((uint32_t)pi, D, sim_->physics(), dir * 2.0f, rng_.unitSphere());
     } else if (uint64_t fk = interiors_.itemKeyFromUserData(h.body); fk != 0) {
         interiors_.bulletHit(h.point, dir, 4000.0f, D, sim_->physics(), settings_, fk);
     } else if (h.terrain) {
@@ -383,7 +390,10 @@ void Game::hammer() {
         D.damageBody(b->id, h.point + camFwd_ * 0.1f, 0.45f, 0.8f);
         sim_->physics().bi().AddImpulse(b->body, toJ(camFwd_ * 700.0f), toJR(h.point));
     } else if (int pi = props_.instanceFromUserData(h.body); pi >= 0) {
-        props_.convert((uint32_t)pi, D, sim_->physics(), camFwd_ * 5.0f, rng_.unitSphere() * 2.0f);
+        if (props_.isLargeDestructible(props_.tmplOf((uint32_t)pi)))
+            props_.carveAt((uint32_t)pi, h.point + camFwd_ * 0.12f, 0.65f, 1.35f, D, sim_->physics());
+        else
+            props_.convert((uint32_t)pi, D, sim_->physics(), camFwd_ * 5.0f, rng_.unitSphere() * 2.0f);
     } else if (uint64_t fk = interiors_.itemKeyFromUserData(h.body); fk != 0) {
         interiors_.bulletHit(h.point, camFwd_, 9000.0f, D, sim_->physics(), settings_, fk);
     } else if (!h.terrain) {

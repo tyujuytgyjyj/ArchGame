@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "id": "desert_base",
-  "display_name": "Desert Military Base",
-  "description": "1.2 km arid airbase surrounded by dunes and wadis: 4 hangars, radar dome, fuel depot, 3 ammo bunkers, and supply village.",
+  "display_name": "Desert Base",
+  "description": "Arid airbase with hangars, radar dome, fuel depot, and bunkers.",
   "size_meters": 1200,
   "difficulty": "Easy",
   "generator": "mapgen_desert 1.0",
@@ -223,5 +223,6 @@
       "reward_money": 1800,
       "reward_xp": 180
     }
-  ]
+  ],
+  "dev_only": false
 }

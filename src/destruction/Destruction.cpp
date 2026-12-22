@@ -363,7 +363,7 @@ float Destruction::vehicleRam(const Vec3& center, const Vec3& fwd, const Vec3& r
 
     const int nW = std::clamp((int)std::ceil((halfWidth * 2.0f) / VS), 2, 14);
     const int nH = std::clamp((int)std::ceil(height / VS), 2, 12);
-    const int nD = 3; // ~0.75 m slice ahead of bumper
+    const int nD = 5; // ~1.25 m slice ahead of bumper/forks so poles & walls snap cleanly
     int minX = 1e9, minY = 1e9, minZ = 1e9, maxX = -1e9, maxY = -1e9, maxZ = -1e9;
     bool hitUnbreakable = false;
 
@@ -381,13 +381,16 @@ float Destruction::vehicleRam(const Vec3& center, const Vec3& fwd, const Vec3& r
                 if (!v) continue;
                 if (mt_.material[v] == world::MAT_FOUNDATION) { hitUnbreakable = true; budget = 0.0f; continue; }
                 const float h = mt_.hardness[v];
-                // Teardown-style 4-tier feel: Soft breaks effortlessly, Medium shatters cleanly, Hard stops vehicle
-                if (h >= 0.78f) {
+                // Teardown-style tiered demolition: only MAT_FOUNDATION/bedrock is indestructible.
+                // Concrete poles & reinforced walls shatter cleanly under heavy momentum instead of wedging the cab.
+                if (h >= 0.96f) {
                     hitUnbreakable = true;
-                    budget -= 2.5f;
+                    budget -= 2.0f;
                     continue;
                 }
-                const float cost = (h < 0.35f) ? (0.020f + 0.05f * h) : (0.09f + 0.28f * h * h);
+                const float cost = (h < 0.35f) ? (0.015f + 0.04f * h)
+                                 : (h < 0.78f) ? (0.070f + 0.18f * h * h)
+                                               : (0.28f + 0.16f * h);
                 if (budget < cost) continue;
                 budget -= cost;
                 rem.push_back({vx, vy, vz, v});
@@ -403,8 +406,11 @@ float Destruction::vehicleRam(const Vec3& center, const Vec3& fwd, const Vec3& r
         // Zero fire/explosion: throw broken voxel chunks straight forward in the truck's travel direction
         const float debrisSpeed = std::clamp(3.0f + momentum * 0.12f, 3.0f, 12.0f);
         removeVoxels(rem, center - f * 0.7f, std::max(1.2f, halfWidth + 0.8f), debrisSpeed, true);
-        onWorldCarved(Vec3((float)minX - 2, (float)minY - 2, (float)minZ - 2),
-                      Vec3((float)maxX + 2, (float)maxY + 2, (float)maxZ + 2));
+        // Fire carve hook directly without aborting the running island integrity search so severed poles drop immediately!
+        if (onCarveHook) {
+            onCarveHook(Vec3((float)(minX - 2) * VS, (float)(minY - 2) * VS, (float)(minZ - 2) * VS),
+                        Vec3((float)(maxX + 3) * VS, (float)(maxY + 3) * VS, (float)(maxZ + 3) * VS));
+        }
     }
     if (hitUnbreakable && outRemoved == 0) return 0.0f;
     return std::clamp(budget / maxBudget, 0.0f, 0.92f);

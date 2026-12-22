@@ -1,0 +1,96 @@
+{
+  "chassis": {
+    "file": "chassis.agvox"
+  },
+  "driver_exit": [
+    -2.2,
+    0.25,
+    0.0
+  ],
+  "wheels": [
+    {
+      "name": "wheel_fl",
+      "file": "wheel_fl.agvox",
+      "pos": [
+        0.75,
+        0.4,
+        1.4
+      ],
+      "radius": 0.4,
+      "steerable": true,
+      "driven": true
+    },
+    {
+      "name": "wheel_fr",
+      "file": "wheel_fr.agvox",
+      "pos": [
+        -0.65,
+        0.4,
+        1.4
+      ],
+      "radius": 0.4,
+      "steerable": true,
+      "driven": true
+    },
+    {
+      "name": "wheel_bl",
+      "file": "wheel_bl.agvox",
+      "pos": [
+        0.75,
+        0.4,
+        -0.9
+      ],
+      "radius": 0.4,
+      "steerable": false,
+      "driven": true
+    },
+    {
+      "name": "wheel_br",
+      "file": "wheel_br.agvox",
+      "pos": [
+        -0.65,
+        0.4,
+        -0.9
+      ],
+      "radius": 0.4,
+      "steerable": false,
+      "driven": true
+    }
+  ],
+  "joints": [
+    {
+      "name": "boom",
+      "type": "hinge",
+      "file": "arm.agvox",
+      "pivot": [
+        0.1,
+        0.7,
+        0.45
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "min": -0.15,
+      "max": 0.85
+    },
+    {
+      "name": "forks",
+      "type": "prismatic",
+      "file": "fork.agvox",
+      "pivot": [
+        0.1,
+        0.45,
+        2.9
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "min": -0.15,
+      "max": 2.6
+    }
+  ]
+}

@@ -988,6 +988,8 @@ void Renderer::setWorld(Simulation* sim, Props* props, Interiors* interiors) {
     bodies_.clear();
     for (auto& m : propMeshes_) poolFree(m);
     propMeshes_.clear();
+    propMeshVer_.clear();
+    propsRef_ = nullptr;
     for (auto& m : furnMeshes_) poolFree(m);
     furnMeshes_.clear();
     furnMeshGen_ = 0;
@@ -1045,8 +1047,11 @@ void Renderer::setWorld(Simulation* sim, Props* props, Interiors* interiors) {
     rdHasPalette_ = true;
     if (rdCtx_ && rdSetPalette_) rdSetPalette_(rdCtx_, &rdPaletteCache_[0][0]);
     if (props) {
+        propsRef_ = props;
         propMeshes_.resize(props->templateCount());
+        propMeshVer_.assign(props->templateCount(), 0);
         for (int t = 0; t < props->templateCount(); ++t) {
+            propMeshVer_[t] = props->meshVersion(t);
             const MeshData& md = props->mesh(t);
             poolUpload(md, propMeshes_[t]);
             if (!md.verts.empty()) {
@@ -1577,6 +1582,31 @@ void Renderer::render(const FrameData& f, const Ui& ui, Simulation* sim) {
                 }
             }
         };
+        if (propsRef_ && propMeshVer_.size() == propMeshes_.size()) {
+            for (int t = 0; t < (int)propMeshes_.size(); ++t) {
+                uint32_t v = propsRef_->meshVersion(t);
+                if (v != propMeshVer_[t]) {
+                    poolFree(propMeshes_[t]);
+                    const MeshData& md = propsRef_->mesh(t);
+                    poolUpload(md, propMeshes_[t]);
+                    if (!md.verts.empty()) {
+                        Vec3 mn((float)md.verts[0].x, (float)md.verts[0].y, (float)md.verts[0].z);
+                        Vec3 mx = mn;
+                        for (const MeshVertex& vx : md.verts) {
+                            Vec3 pv((float)vx.x, (float)vx.y, (float)vx.z);
+                            mn = Vec3(std::min(mn.x, pv.x), std::min(mn.y, pv.y), std::min(mn.z, pv.z));
+                            mx = Vec3(std::max(mx.x, pv.x), std::max(mx.y, pv.y), std::max(mx.z, pv.z));
+                        }
+                        propMeshes_[t].bmin = mn;
+                        propMeshes_[t].bmax = mx;
+                        propMeshes_[t].hasBounds = true;
+                    } else {
+                        propMeshes_[t].hasBounds = false;
+                    }
+                    propMeshVer_[t] = v;
+                }
+            }
+        }
         batchProps(f.props, propMeshes_, 9.5f);
         batchProps(f.furniture, furnMeshes_, 3.5f);
         if (!instData_.empty())

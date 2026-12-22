@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "id": "oil_refinery",
-  "display_name": "Coastal Oil Refinery",
-  "description": "1 km industrial refinery with a 10-tank flammable fuel farm, pipe racks, 3 distillation towers, flare stack, and sea jetty.",
+  "display_name": "Oil Refinery",
+  "description": "Industrial refinery with fuel tanks, pipe racks, and distillation towers.",
   "size_meters": 1024,
   "difficulty": "Hard",
   "generator": "mapgen_refinery 1.0",
@@ -191,5 +191,6 @@
       "reward_money": 1500,
       "reward_xp": 150
     }
-  ]
+  ],
+  "dev_only": false
 }

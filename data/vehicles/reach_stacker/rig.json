@@ -1,0 +1,102 @@
+{
+  "voxel_size": 0.03125,
+  "chassis": {
+    "file": "chassis.agvox",
+    "pivot": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "wheels": [
+    {
+      "name": "wheel_fl",
+      "file": "wheel_fl.agvox",
+      "pos": [
+        -1.75,
+        0.9375,
+        2.3125
+      ],
+      "radius": 0.9375,
+      "steerable": false,
+      "driven": true
+    },
+    {
+      "name": "wheel_fr",
+      "file": "wheel_fr.agvox",
+      "pos": [
+        1.75,
+        0.9375,
+        2.3125
+      ],
+      "radius": 0.9375,
+      "steerable": false,
+      "driven": true
+    },
+    {
+      "name": "wheel_rl",
+      "file": "wheel_rl.agvox",
+      "pos": [
+        -1.46875,
+        0.6875,
+        -3.03125
+      ],
+      "radius": 0.6875,
+      "steerable": true,
+      "driven": false
+    },
+    {
+      "name": "wheel_rr",
+      "file": "wheel_rr.agvox",
+      "pos": [
+        1.46875,
+        0.6875,
+        -3.03125
+      ],
+      "radius": 0.6875,
+      "steerable": true,
+      "driven": false
+    }
+  ],
+  "joints": [
+    {
+      "name": "boom",
+      "type": "hinge",
+      "file": "boom.agvox",
+      "pivot": [
+        0.0,
+        3.5,
+        -3.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "min": -0.45,
+      "max": 0.78
+    },
+    {
+      "name": "spreader",
+      "type": "hinge",
+      "file": "spreader.agvox",
+      "pivot": [
+        0.0,
+        7.5,
+        4.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "min": -3.14159,
+      "max": 3.14159
+    }
+  ],
+  "driver_exit": [
+    -1.84375,
+    0.0,
+    0.5
+  ]
+}

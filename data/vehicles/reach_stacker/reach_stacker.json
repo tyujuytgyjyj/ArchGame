@@ -1,0 +1,94 @@
+{
+  "id": "reach_stacker",
+  "category": "vehicles",
+  "voxel_size": 0.03125,
+  "agvox_file": "reach_stacker.agvox",
+  "agvox_bytes": 315608,
+  "dimensions_vox": [
+    146,
+    249,
+    332
+  ],
+  "dimensions_m": [
+    4.5625,
+    7.7812,
+    10.375
+  ],
+  "local_bounds_vox": [
+    -73,
+    0,
+    -164,
+    73,
+    249,
+    168
+  ],
+  "pivot_vox": [
+    73.0,
+    0.0,
+    166.0
+  ],
+  "pivot_offset_m": [
+    0.0,
+    0.0,
+    0.0625
+  ],
+  "solid_voxels": 1757448,
+  "rle_bytes": 315570,
+  "palette_indices": [
+    85,
+    93,
+    96,
+    98,
+    102,
+    103,
+    173,
+    184,
+    185,
+    198,
+    200,
+    201,
+    207,
+    228,
+    236,
+    240
+  ],
+  "palette_names": [
+    "glass_clear",
+    "steel_dark_0",
+    "steel_grey_0",
+    "steel_grey_2",
+    "steel_yellow",
+    "steel_white",
+    "rubber_black",
+    "paint_black",
+    "paint_silver",
+    "light_amber",
+    "light_taillight",
+    "light_headlight",
+    "marking_yellow",
+    "lam_black",
+    "lea_black",
+    "pc_grey"
+  ],
+  "movable_parts": [
+    {
+      "name": "boom",
+      "type": "hinge_x",
+      "pivot_m": [
+        0.0,
+        3.5,
+        -3.0
+      ]
+    },
+    {
+      "name": "spreader",
+      "type": "rotator_y",
+      "pivot_m": [
+        0.0,
+        6.1875,
+        4.5
+      ]
+    }
+  ],
+  "notes": "Monolithic fallback"
+}

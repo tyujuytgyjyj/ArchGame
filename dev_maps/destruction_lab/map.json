@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "id": "destruction_lab",
-  "display_name": "ArchGame Structural Destruction Laboratory",
-  "description": "Development test range: a 20-storey reinforced-concrete tower, six test zones (materials, structure, explosions, impacts, progressive collapse, debris) on a huge flat plain.",
+  "display_name": "Test Range",
+  "description": "Structural demolition range with a twenty-story concrete tower.",
   "dev_only": true,
   "hidden": false,
   "size_meters": 2048,

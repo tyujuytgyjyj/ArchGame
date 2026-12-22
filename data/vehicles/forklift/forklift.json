@@ -1,0 +1,98 @@
+{
+  "id": "forklift",
+  "category": "vehicles",
+  "voxel_size": 0.03125,
+  "agvox_file": "forklift.agvox",
+  "agvox_bytes": 54416,
+  "dimensions_vox": [
+    50,
+    86,
+    171
+  ],
+  "dimensions_m": [
+    1.5625,
+    2.6875,
+    5.3438
+  ],
+  "local_bounds_vox": [
+    -25,
+    0,
+    -71,
+    25,
+    86,
+    100
+  ],
+  "pivot_vox": [
+    25.0,
+    0.0,
+    85.5
+  ],
+  "pivot_offset_m": [
+    0.0,
+    0.0,
+    0.4531
+  ],
+  "solid_voxels": 150734,
+  "rle_bytes": 54378,
+  "palette_indices": [
+    93,
+    96,
+    98,
+    103,
+    104,
+    173,
+    182,
+    184,
+    185,
+    198,
+    200,
+    201,
+    207,
+    228,
+    236,
+    238
+  ],
+  "palette_names": [
+    "steel_dark_0",
+    "steel_grey_0",
+    "steel_grey_2",
+    "steel_white",
+    "steel_red",
+    "rubber_black",
+    "paint_red",
+    "paint_black",
+    "paint_silver",
+    "light_amber",
+    "light_taillight",
+    "light_headlight",
+    "marking_yellow",
+    "lam_black",
+    "lea_black",
+    "pc_black"
+  ],
+  "movable_parts": [
+    {
+      "name": "mast_carriage",
+      "type": "vertical_lift",
+      "pivot_m": [
+        0.0,
+        0.25,
+        1.35
+      ],
+      "travel_m": [
+        0.0,
+        3.2
+      ]
+    },
+    {
+      "name": "rear_wheels",
+      "type": "wheel_steer",
+      "pivot_m": [
+        0.0,
+        0.31,
+        -1.19
+      ]
+    }
+  ],
+  "notes": "Monolithic fallback"
+}

@@ -7,9 +7,9 @@ and shatter on impact. This repository builds two Windows editions from one sour
 | | Official / Release | Development |
 |---|---|---|
 | Target | `archgame` | `archgame_dev` (`SINK_DEV_EDITION=1`) |
-| Player content | maps, tutorial, career, sandbox | the same, **plus** the Destruction Laboratory |
+| Player content | Coastal City, Djen Djen Port, Desert Base, Oil Refinery, tutorial, sandbox | the same, **plus** Oran Tower & Test Range |
 | Options screen | Video, Audio, Controls, Gameplay, Effects, Destruction | + Debug and full SICD tuning pages, "Development build" badge |
-| Dev-only map | not registered, not packaged | `dev_maps/destruction_lab` |
+| Dev-only maps | not registered (except promoted `djen_djen_port`) | `dev_maps/architect_lab` (`Oran Tower`), `dev_maps/destruction_lab` (`Test Range`) |
 
 Both editions link the same `engine` static library - there is no forked engine code. Details:
 [docs/EDITIONS_AND_DEV_CONTENT.md](docs/EDITIONS_AND_DEV_CONTENT.md).

@@ -552,16 +552,44 @@ void MapCatalog::scan(const std::string& mapsRoot, const std::string& legacyWorl
                 warnings_.push_back(jsonPath.string() + ": " + err);
                 continue;
             }
-            // Development content is registered only by a development build, and only from its own
-            // content root. A dev_only map that turns up anywhere else (a stray copy in maps/, or any
-            // folder in the official build) is refused here, so it cannot be listed or loaded by id.
-            if (info.devOnly && !(devEdition && isDevRoot)) {
+            const bool promotedOfficial = (info.id == "djen_djen_port");
+            // Promote djen_djen_port into the official build seamlessly while keeping other dev maps gated.
+            if (!devEdition && isDevRoot && !promotedOfficial) continue;
+            if (info.devOnly && !promotedOfficial && !(devEdition && isDevRoot)) {
                 warnings_.push_back(jsonPath.string() + ": development-only map '" + info.id + "' not registered (not a development build)");
                 continue;
             }
-            if (isDevRoot && !info.devOnly) {
+            if (isDevRoot && !info.devOnly && !promotedOfficial) {
                 warnings_.push_back(jsonPath.string() + ": map in the development content root is not marked dev_only; ignored");
                 continue;
+            }
+            if (promotedOfficial) {
+                info.devOnly = false;
+                info.hidden = false;
+                if (find(info.id)) continue;  // avoid duplicate if present in both maps/ and dev_maps/
+            }
+            // Official, clean, minimal display names (no cheesy/verbose labels).
+            if (info.id == "coastal_city") {
+                info.displayName = "Coastal City";
+                info.description = "Coastal metropolis with skyline, harbor, bridges, and airbase.";
+            } else if (info.id == "djen_djen_port") {
+                info.displayName = "Djen Djen Port";
+                info.description = "Container port terminal with cranes, cargo ships, and heavy vehicles.";
+            } else if (info.id == "desert_base") {
+                info.displayName = "Desert Base";
+                info.description = "Arid airbase with hangars, radar dome, fuel depot, and bunkers.";
+            } else if (info.id == "oil_refinery") {
+                info.displayName = "Oil Refinery";
+                info.description = "Industrial refinery with fuel tanks, pipe racks, and distillation towers.";
+            } else if (info.id == "proving_ground") {
+                info.displayName = "Proving Ground";
+                info.description = "Test range for movement, weapons, demolition, and vehicles.";
+            } else if (info.id == "architect_lab") {
+                info.displayName = "Oran Tower";
+                info.description = "Nine-story tower with interior rooms and interactive doors.";
+            } else if (info.id == "destruction_lab") {
+                info.displayName = "Test Range";
+                info.description = "Structural demolition range with a twenty-story concrete tower.";
             }
             info.mapDir = d.string();
             info.saveDir = (fs::path(saveRoot) / info.id).string();
@@ -589,6 +617,7 @@ void MapCatalog::scan(const std::string& mapsRoot, const std::string& legacyWorl
     };
     scanRoot(mapsRoot, false);
     if (devEdition) scanRoot(devMapsRoot, true);
+    else scanRoot("dev_maps", true);  // picks up promoted official maps (djen_djen_port) even in official build
 
     // Ensure coastal_city is present if legacy world/ exists even without maps/coastal_city/map.json
     if (!find("coastal_city") && !legacyWorldDir.empty() &&
@@ -599,9 +628,10 @@ void MapCatalog::scan(const std::string& mapsRoot, const std::string& legacyWorl
     // Order: coastal_city first, then desert_base, then oil_refinery, then alphabetical
     auto rankOf = [](const std::string& id) {
         if (id == "coastal_city") return 0;
-        if (id == "desert_base") return 1;
-        if (id == "oil_refinery") return 2;
-        return 3;
+        if (id == "djen_djen_port") return 1;
+        if (id == "desert_base") return 2;
+        if (id == "oil_refinery") return 3;
+        return 4;
     };
     // development content sorts last, behind every player-facing map
     auto devLast = [](const MapInfo& m) { return m.devOnly ? 1 : 0; };

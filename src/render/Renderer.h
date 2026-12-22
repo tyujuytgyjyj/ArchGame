@@ -221,6 +221,8 @@ private:
     std::unordered_map<uint64_t, MeshGpu> chunks_;
     std::unordered_map<uint64_t, Vec3> chunkOrigin_;
     std::vector<MeshGpu> propMeshes_;
+    std::vector<uint32_t> propMeshVer_;
+    const Props* propsRef_ = nullptr;
     std::vector<MeshGpu> furnMeshes_;
     uint32_t furnMeshGen_ = 0;
     std::unordered_map<uint32_t, BodyGpu> bodies_;

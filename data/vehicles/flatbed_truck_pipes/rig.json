@@ -1,0 +1,91 @@
+{
+  "voxel_size": 0.03125,
+  "chassis": {
+    "file": "chassis.agvox",
+    "pivot": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "wheels": [
+    {
+      "name": "wheel_fl",
+      "file": "wheel_fl.agvox",
+      "pos": [
+        -1.0625,
+        0.5,
+        3.1875
+      ],
+      "radius": 0.5,
+      "steerable": true,
+      "driven": false
+    },
+    {
+      "name": "wheel_fr",
+      "file": "wheel_fr.agvox",
+      "pos": [
+        1.0625,
+        0.5,
+        3.1875
+      ],
+      "radius": 0.5,
+      "steerable": true,
+      "driven": false
+    },
+    {
+      "name": "wheel_ml",
+      "file": "wheel_ml.agvox",
+      "pos": [
+        -0.84375,
+        0.5,
+        -1.8125
+      ],
+      "radius": 0.5,
+      "steerable": false,
+      "driven": true
+    },
+    {
+      "name": "wheel_mr",
+      "file": "wheel_mr.agvox",
+      "pos": [
+        0.84375,
+        0.5,
+        -1.8125
+      ],
+      "radius": 0.5,
+      "steerable": false,
+      "driven": true
+    },
+    {
+      "name": "wheel_rl",
+      "file": "wheel_rl.agvox",
+      "pos": [
+        -0.84375,
+        0.5,
+        -3.1875
+      ],
+      "radius": 0.5,
+      "steerable": false,
+      "driven": true
+    },
+    {
+      "name": "wheel_rr",
+      "file": "wheel_rr.agvox",
+      "pos": [
+        0.84375,
+        0.5,
+        -3.1875
+      ],
+      "radius": 0.5,
+      "steerable": false,
+      "driven": true
+    }
+  ],
+  "joints": [],
+  "driver_exit": [
+    -1.84375,
+    0.0,
+    3.1875
+  ]
+}

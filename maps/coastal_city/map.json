@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "coastal_city",
   "display_name": "Coastal City",
-  "description": "8 km coastal metropolis with downtown skyscrapers, harbor marina, river bridges, and military airbase.",
+  "description": "Coastal metropolis with skyline, harbor, bridges, and airbase.",
   "size_meters": 8192,
   "difficulty": "Medium",
   "generator": "citygen 2.0",
@@ -169,5 +169,6 @@
       "reward_money": 2000,
       "reward_xp": 200
     }
-  ]
+  ],
+  "dev_only": false
 }

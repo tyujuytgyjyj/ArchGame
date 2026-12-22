@@ -1,0 +1,68 @@
+# Boeing B-52H Stratofortress (eight-engine strategic bomber) - the bomber of the original game,
+# now flying with the full flight model. TF33-P-3 turbofans, 28 x Mk82 in the bomb bay.
+name B-52H Stratofortress
+mass_empty 83250
+fuel 140000 42000
+inertia 1.25e7 3.1e7 1.95e7 140000   # pitch, yaw, roll at 140 t
+iyz 4.0e5
+g_limit 2.5 -1
+flap_speed 330
+gear_speed 560
+vne 720
+stiffen_q 30000
+airbrake 0 0
+fuse_drag 0.06 160
+parasite_cda 0.55             # eight engine pods and pylons, outrigger fairings
+canopy 19.0 3.2 1.4 0.9 1.6
+eye -0.6 1.95 19.6
+paint 0.36 0.38 0.34 0.35
+wreck_radius 14
+
+airfoil name=boeing cla=6.0 a0=-1.5 clmax=1.35 clmin=-0.9 width=4 cd0=0.0062 cdk=0.004 cm=-0.04 mcrit=0.80
+airfoil name=tail cla=5.6 a0=0 clmax=1.1 clmin=-1.1 width=5 cd0=0.007 cdk=0.005 mcrit=0.82
+
+# 35 deg swept, high aspect ratio wing; the B-52 rolls with spoilers + small ailerons
+surface name=wing_in_L  pos=-7.5,1.3,1.6 normal=0.04,1,0 area=125 chord=8.5 ar=8.56 incidence=6 airfoil=boeing control=flap flap_dcl=0.9 flap_dcd=0.08 taper=0.7 sweep=5.0 thick=0.12
+surface name=wing_in_R  pos=7.5,1.3,1.6 normal=-0.04,1,0 area=125 chord=8.5 ar=8.56 incidence=6 airfoil=boeing control=flap flap_dcl=0.9 flap_dcd=0.08 taper=0.7 sweep=5.0 thick=0.12
+surface name=wing_out_L pos=-20.0,1.6,-5.9 normal=0.04,1,0 area=60 chord=4.6 ar=8.56 incidence=4 airfoil=boeing control=aileron sign=1 cf=0.25 up=25 down=25 taper=0.45 sweep=4.0 thick=0.09
+surface name=wing_out_R pos=20.0,1.6,-5.9 normal=-0.04,1,0 area=60 chord=4.6 ar=8.56 incidence=4 airfoil=boeing control=aileron sign=-1 cf=0.25 up=25 down=25 taper=0.45 sweep=4.0 thick=0.09
+surface name=stab_L pos=-6.0,1.0,-21.0 normal=0,1,0 area=42 chord=5.0 ar=3.4 incidence=0.5 airfoil=tail control=elevator sign=-1 cf=0.5 up=20 down=20 tail=1 taper=0.4 sweep=3.0 thick=0.08
+surface name=stab_R pos=6.0,1.0,-21.0 normal=0,1,0 area=42 chord=5.0 ar=3.4 incidence=0.5 airfoil=tail control=elevator sign=-1 cf=0.5 up=20 down=20 tail=1 taper=0.4 sweep=3.0 thick=0.08
+surface name=fin pos=0,5.5,-20.0 normal=1,0,0 area=51 chord=6.5 ar=1.2 airfoil=tail control=rudder sign=-1 cf=0.15 up=25 down=25 tail=1 taper=0.4 sweep=4.5 thick=0.08
+
+engine type=jet pos=-8.6,-0.9,1.0 axis=0,0,1 thrust_kn=75.6 spool=6.5 tsfc=0.52 nozzle_r=0.45 ram1=-0.55 ram2=0.35
+engine type=jet pos=-10.0,-0.9,0.3 axis=0,0,1 thrust_kn=75.6 spool=6.5 tsfc=0.52 nozzle_r=0.45 ram1=-0.55 ram2=0.35
+engine type=jet pos=-16.0,-0.6,-3.5 axis=0,0,1 thrust_kn=75.6 spool=6.5 tsfc=0.52 nozzle_r=0.45 ram1=-0.55 ram2=0.35
+engine type=jet pos=-17.4,-0.6,-4.2 axis=0,0,1 thrust_kn=75.6 spool=6.5 tsfc=0.52 nozzle_r=0.45 ram1=-0.55 ram2=0.35
+engine type=jet pos=8.6,-0.9,1.0 axis=0,0,1 thrust_kn=75.6 spool=6.5 tsfc=0.52 nozzle_r=0.45 ram1=-0.55 ram2=0.35
+engine type=jet pos=10.0,-0.9,0.3 axis=0,0,1 thrust_kn=75.6 spool=6.5 tsfc=0.52 nozzle_r=0.45 ram1=-0.55 ram2=0.35
+engine type=jet pos=16.0,-0.6,-3.5 axis=0,0,1 thrust_kn=75.6 spool=6.5 tsfc=0.52 nozzle_r=0.45 ram1=-0.55 ram2=0.35
+engine type=jet pos=17.4,-0.6,-4.2 axis=0,0,1 thrust_kn=75.6 spool=6.5 tsfc=0.52 nozzle_r=0.45 ram1=-0.55 ram2=0.35
+
+# bicycle gear (four twin-wheel trucks) with outrigger wheels near the wing tips
+gear name=front_L pos=-1.4,-1.0,7.5 rest=1.2 k=4.2e6 c=7.5e5 radius=0.56 width=0.4 brake=1 steer=1 steer_max=12
+gear name=front_R pos=1.4,-1.0,7.5 rest=1.2 k=4.2e6 c=7.5e5 radius=0.56 width=0.4 brake=1 steer=1 steer_max=12
+gear name=rear_L  pos=-1.4,-1.0,-6.0 rest=1.2 k=4.2e6 c=7.5e5 radius=0.56 width=0.4 brake=1
+gear name=rear_R  pos=1.4,-1.0,-6.0 rest=1.2 k=4.2e6 c=7.5e5 radius=0.56 width=0.4 brake=1
+gear name=outrigger_L pos=-22.5,0.8,-11.0 rest=1.3 k=4.0e5 c=8e4 radius=0.35 width=0.2
+gear name=outrigger_R pos=22.5,0.8,-11.0 rest=1.3 k=4.0e5 c=8e4 radius=0.35 width=0.2
+
+contact pos=-27.5,2.2,-14.0
+contact pos=27.5,2.2,-14.0
+contact pos=0,0,23.5
+contact pos=0,-1.8,0
+contact pos=0,10.5,-22.0
+contact pos=0,-0.8,-23.5
+
+bombs pos=0,-1.6,-1.0 count=28 mass=227 spacing=0.35
+
+station 24.0 0.20 0.25 0.6
+station 22.5 1.35 1.45 0.5
+station 19.0 1.70 1.90 0.6
+station 12.0 1.75 2.05 0.6
+station 4.0 1.75 2.10 0.6
+station -4.0 1.70 2.05 0.6
+station -12.0 1.50 1.85 0.8
+station -18.0 1.10 1.50 1.0
+station -23.0 0.70 1.10 1.3
+station -25.5 0.35 0.60 1.5

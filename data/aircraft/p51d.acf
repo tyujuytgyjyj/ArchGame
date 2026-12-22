@@ -1,0 +1,69 @@
+# North American P-51D Mustang (single-seat piston fighter)
+# Body axes: x right, y up, z forward, metres from the centre of gravity.
+# Sources for the numbers: public P-51D data (dimensions, weights, V-1650-7 rating, flight
+# manual speeds); inertias estimated from the mass distribution.
+name P-51D Mustang
+mass_empty 3466
+fuel 650 420                 # kg: internal max, at spawn
+inertia 15500 23500 9800 4300   # pitch, yaw, roll (kg m2) at the reference mass
+iyz 300
+g_limit 8 -4
+flap_speed 265               # km/h IAS (165 mph)
+gear_speed 270
+vne 813                      # 505 mph IAS dive limit
+stiffen_q 17000              # elevator / ailerons get heavy above ~600 km/h IAS
+fuse_drag 0.065 7.5
+parasite_cda 0.08             # radiator scoop, cooling, interference, antennas
+canopy 0.45 1.9 0.38 0.42 0.62
+eye 0 0.78 -0.3
+paint 0.66 0.68 0.7 0.75     # natural metal
+wreck_radius 5
+
+airfoil name=naa_laminar cla=6.1 a0=-1.0 clmax=1.55 clmin=-1.05 width=3.0 cd0=0.0058 cdk=0.0045 cm=-0.03 mcrit=0.70
+airfoil name=tail cla=6.0 a0=0 clmax=1.2 clmin=-1.2 width=5 cd0=0.0075 cdk=0.006 mcrit=0.72
+
+# wing: inner panels carry the flaps, outer panels the ailerons; 5 deg dihedral
+surface name=wing_in_L  pos=-1.5,-0.42,0.12 normal=0.087,0.996,0 area=5.45 chord=2.35 ar=5.86 e=0.86 incidence=1.0 airfoil=naa_laminar control=flap flap_dcl=0.85 flap_dcd=0.07 propwash=0.25 taper=0.85 sweep=0.05 thick=0.15
+surface name=wing_in_R  pos=1.5,-0.42,0.12 normal=-0.087,0.996,0 area=5.45 chord=2.35 ar=5.86 e=0.86 incidence=1.0 airfoil=naa_laminar control=flap flap_dcl=0.85 flap_dcd=0.07 propwash=0.25 taper=0.85 sweep=0.05 thick=0.15
+surface name=wing_out_L pos=-4.1,-0.2,0 normal=0.087,0.996,0 area=5.35 chord=1.7 ar=5.86 e=0.86 incidence=0.0 airfoil=naa_laminar control=aileron sign=1 cf=0.22 up=15 down=15 taper=0.6 sweep=0.25 thick=0.11
+surface name=wing_out_R pos=4.1,-0.2,0 normal=-0.087,0.996,0 area=5.35 chord=1.7 ar=5.86 e=0.86 incidence=0.0 airfoil=naa_laminar control=aileron sign=-1 cf=0.22 up=15 down=15 taper=0.6 sweep=0.25 thick=0.11
+# tailplane + elevator, fin + rudder (in the propeller slipstream)
+surface name=stab_L pos=-1.0,0.15,-4.75 normal=0,1,0 area=1.95 chord=1.05 ar=4.2 incidence=0.6 airfoil=tail control=elevator sign=-1 cf=0.4 up=25 down=18 tail=1 propwash=0.55 taper=0.55 sweep=0.2 thick=0.1
+surface name=stab_R pos=1.0,0.15,-4.75 normal=0,1,0 area=1.95 chord=1.05 ar=4.2 incidence=0.6 airfoil=tail control=elevator sign=-1 cf=0.4 up=25 down=18 tail=1 propwash=0.55 taper=0.55 sweep=0.2 thick=0.1
+surface name=fin pos=0,0.95,-5.0 normal=1,0,0 area=1.95 chord=1.35 ar=1.6 incidence=-0.5 airfoil=tail control=rudder sign=-1 cf=0.45 up=30 down=30 tail=1 propwash=0.6 taper=0.55 sweep=0.45 thick=0.1
+
+engine type=piston pos=0,0.1,2.6 axis=0,0,1 power_hp=1490 crit_alt=7300 rpm=3000 prop_d=3.40 prop_inertia=32 prop_eff=0.86 prop_gear=0.479 spin=1 blades=4 bsfc=0.29
+
+# tail-dragger: main gear ahead of the CG, steerable tail wheel
+gear name=main_L pos=-1.85,-0.65,0.45 rest=0.95 k=150000 c=16000 radius=0.36 width=0.2 brake=1
+gear name=main_R pos=1.85,-0.65,0.45 rest=0.95 k=150000 c=16000 radius=0.36 width=0.2 brake=1
+gear name=tail   pos=0,-0.22,-6.45 rest=0.35 k=60000 c=7000 radius=0.16 width=0.1 steer=1 steer_max=6 retract=1
+
+contact pos=-5.6,0.2,-0.3
+contact pos=5.6,0.2,-0.3
+contact pos=0,0.05,4.3
+contact pos=0,-0.85,-0.8
+contact pos=0,1.75,-6.2
+contact pos=0,-0.45,-6.6
+
+# six .50 cal M2 machine guns in the wings
+gun pos=-2.3,-0.3,0.9 dir=0,0,1 rate=13 speed=870 damage=40 ammo=400
+gun pos=-2.6,-0.28,0.9 dir=0,0,1 rate=13 speed=870 damage=40 ammo=270
+gun pos=-2.9,-0.26,0.9 dir=0,0,1 rate=13 speed=870 damage=40 ammo=270
+gun pos=2.3,-0.3,0.9 dir=0,0,1 rate=13 speed=870 damage=40 ammo=400
+gun pos=2.6,-0.28,0.9 dir=0,0,1 rate=13 speed=870 damage=40 ammo=270
+gun pos=2.9,-0.26,0.9 dir=0,0,1 rate=13 speed=870 damage=40 ammo=270
+bombs pos=0,-0.48,0.12 count=2 mass=227 spacing=3.8
+
+# fuselage loft: z (forward), half width, half height, centre height
+station 4.35 0.10 0.10 0.10
+station 4.05 0.36 0.38 0.10
+station 3.40 0.48 0.55 0.08
+station 2.20 0.50 0.62 0.05
+station 1.00 0.48 0.72 0.02
+station 0.00 0.45 0.78 -0.02
+station -1.20 0.42 0.74 0.00
+station -2.60 0.33 0.58 0.05
+station -4.00 0.22 0.42 0.12
+station -5.30 0.13 0.30 0.22
+station -6.20 0.06 0.20 0.30

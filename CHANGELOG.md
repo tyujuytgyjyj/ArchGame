@@ -1,5 +1,33 @@
 # Changelog
 
+## v18.7 — Official Port Release, Destructible Cargo Ships & Collision Overhaul
+
+Verified via Linux `x86_64-w64-mingw32-g++-posix` cross-compile (both `archgame.exe` and `archgame_dev.exe` link identical `libengine.a`) and user Windows DX10 testing feedback.
+
+### Official Maps & Catalog (`src/world/MapCatalog.cpp`, `src/game/Game.cpp`)
+* Promoted **`Djen Djen Port`** (`djen_djen_port`) to the official build so it appears directly in `Select map` and loads its `prefabs.json`, `pureVoxelTerrain`, and `portEntities_` in both `archgame.exe` and `archgame_dev.exe` (scanning `dev_maps/` strictly for `djen_djen_port` if not yet moved to `maps/`).
+* Standardized map display names and descriptions across `MapCatalog.cpp` and `map.json`: `Coastal City`, `Djen Djen Port`, `Desert Base`, `Oil Refinery`, `Proving Ground`, `Oran Tower` (dev), and `Test Range` (dev).
+
+### Cargo Ships (`data/ships/cargo_ship_short.agvox`, `cargo_ship_long.agvox`, `src/game/PortEntities.cpp`)
+* Replaced the legacy harbor tugboat with `cargo_ship_short.agvox` (`129×111×483`, `393,036` solid voxels, `479,265` RLE bytes) and the crane barge with `cargo_ship_long.agvox` (`129×111×627`, `484,299` solid voxels, `606,258` RLE bytes). Both remain non-drivable destructible static props.
+* Fixed odd-dimension rounding stripes by exporting with pure integer math; welded the single empty z-slice seam between hull sections (`z=268` short, `z=412` long).
+* Replaced opaque stone-mapped window voxels (`idx=84`, originally MagicaVoxel `_glass`) with translucent `glass_clear` (`idx=85`, `MAT_GLASS`, `2,881` voxels per ship).
+* Lowered waterline draft from `pr.y = -2.0f` to `pr.y = -2.9f` so propellers and rudder housings sit submerged while the orange hull remains afloat.
+* Restricted `cargo_ship_long` open-water clearance search to the harbor-basin half-space facing `MSG` / `EVER-STUCK` (preventing spawns inside piers or on the outer breakwater side).
+* Corrected AGVX v1 `rleLen` header field to byte count (multiple of 3), verified across all 28 `.agvox` files against `PrefabLoader.cpp`.
+
+### Exact Static Collision & Live Voxel Carving (`src/game/Props.h/.cpp`, `src/game/Tools.cpp`, `src/render/Renderer.h/.cpp`)
+* Switched large non-vehicle static props (`solid >= 20,000`) from capped coarse box decomposition (`maxBoxes = 12` / `cap = 96`) to exact 1:1 `JPH::MeshShape` colliders (`addR = 120m`, `dropR = 145m`).
+* Added `Props::carveAt()` for real-time spherical voxel cratering (with `1.35×` glass radius) on explosions (`Props::blast()` using OBB surface distance + `scanReach >= 48m`), rockets (`r=1.85m`), hammer (`r=0.65m`), and rifle (`r=0.30m`), updating both `MeshShape` physics and GPU meshes live via `meshVersion`.
+* Fixed frustum-culling disappearance after destruction in `Renderer.cpp` by recomputing `bmin`, `bmax`, and `hasBounds = true` on every live prop mesh re-upload.
+
+### Port Vehicles & Physics (`src/game/PortEntities.cpp`, `src/destruction/StructuralGraph.cpp`)
+* Active roster: `semi_tractor`, `semi_tractor_red`, `man_tgx_trailer`, and `forklift_big` (replaces legacy red forklift; `telehandler` removed).
+* Replaced oversized AABB collision with rotated 2D SAT OBB checks (`obbOverlap2D`); enabled destructible unoccupied vehicles/trailers with 10× impact fragility and 3-point directional carving.
+* Enabled forklift vehicle lifting (`maxLiftVolM3 = 68.0f`, fixed `"rail"`/`"trailer"` substring filter, auto-engage lift on `LMB` within `5.5m`, counterweight pitch impulse).
+* Allowed vehicles to shove/pass through detached `BodyTag::VoxelBody` debris rather than stopping abruptly.
+* Tightened `StructuralGraph.cpp` realtime budgets and per-frame dirty-queue caps.
+
 ## Unreleased - phase 2: critical rework (vanishing building, structural model, volumetric smoke)
 
 Same status words as above. **Nothing here is verified on Windows or a GPU, and phase 2 is not declared complete**

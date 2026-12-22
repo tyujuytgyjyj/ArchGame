@@ -46,6 +46,12 @@ struct RigWheel {
     bool steerable = false;
     bool driven = false;
     float spin = 0.0f;            // cumulative spin angle (rad)
+    // Phase 11: Independent per-wheel raycast suspension state (Jolt-ray driven)
+    float suspTravel = 0.24f;     // max suspension travel (m)
+    float compression = 0.5f;     // normalized spring compression [0..1]
+    float prevCompression = 0.5f; // previous frame compression for damper velocity
+    float suspOffset = 0.0f;      // visual vertical wheel offset in chassis local space (m)
+    bool grounded = true;         // true when wheel ray hits ground/curb/rubble
 };
 
 struct RigJoint {
@@ -70,6 +76,8 @@ struct PortEntity {
     float yaw = 0.0f;
     float pitch = 0.0f;
     float roll = 0.0f;
+    float pitchVel = 0.0f;          // spring-damper angular velocity (rad/s)
+    float rollVel = 0.0f;           // spring-damper angular velocity (rad/s)
     float speed = 0.0f;           // signed forward speed (m/s)
     float vx = 0.0f;              // world-space X velocity (momentum + drift)
     float vz = 0.0f;              // world-space Z velocity (momentum + drift)
@@ -89,6 +97,8 @@ struct PortEntity {
     Vec3 kingpinPos{0, 0.8f, 5.2f};
 
     bool hasRig = false;
+    float chassisYOffset = 0.25f;
+    float maxLiftVolM3 = 1000.0f;  // weight/volume capacity limit (m^3) for cargo lifting
     bool airborne = false;
     bool flooded = false;
     float hp = 100.0f;
@@ -143,7 +153,7 @@ public:
               std::string& outNotice, bool& outForceExit, Vec3& outForceExitPos, CrashFn onCrash = {}, PropHitFn onPropHit = {});
 
     // Appends animated wheel / boom / spreader / fork PropDraw instances for the current frame.
-    void emitArticulatedDraws(std::vector<PropDraw>& out) const;
+    void emitArticulatedDraws(std::vector<PropDraw>& out, const Props& props) const;
 
     bool isOccupied() const { return activeIdx_ >= 0; }
     int activeIndex() const { return activeIdx_; }
